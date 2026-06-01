@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מחלות אוזניים — אוטיטיס | Ear Disease & Otitis in Pets</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+    background: #EDE7F6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(106,27,154,0.18);
+    border-radius: 4px;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #4A148C 0%, #6A1B9A 45%, #8E24AA 100%);
+    padding: 28px 36px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px;
+    width: 180px; height: 180px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -30px;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-icon {
+    font-size: 56px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.25));
+  }
+  .header-text { flex: 1; }
+  .header-he {
+    font-size: 30px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+  .header-en {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+  }
+  .header-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1.5px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 6px 14px;
+    color: #F3E5F5;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* BODY */
+  .body {
+    padding: 18px 28px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #4A148C;
+    border-right: 4px solid #6A1B9A;
+    padding-right: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-title .en {
+    font-size: 10px;
+    font-weight: 500;
+    color: #9C4DCC;
+    margin-right: 6px;
+  }
+
+  /* SECTION 1 — L-SHAPE */
+  .section-1 {
+    background: #F3E5F5;
+    border-radius: 10px;
+    padding: 16px 18px;
+    border: 1.5px solid #CE93D8;
+  }
+  .s1-cols {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+  }
+  .s1-text {
+    flex: 1.1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .s1-bullet {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #4A148C;
+    line-height: 1.5;
+  }
+  .s1-bullet .dot {
+    width: 8px; height: 8px;
+    background: #6A1B9A;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+  .s1-diagram-wrap {
+    flex: 0.9;
+    background: #fff;
+    border-radius: 8px;
+    border: 1.5px solid #CE93D8;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .s1-diagram-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: #6A1B9A;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  /* CSS L-shape diagram */
+  .ear-diagram {
+    position: relative;
+    width: 180px;
+    height: 160px;
+    margin: 0 auto;
+  }
+  /* Pinna (outer ear) - top */
+  .ear-pinna {
+    position: absolute;
+    top: 0; right: 50%;
+    transform: translateX(50%);
+    width: 54px; height: 36px;
+    background: linear-gradient(180deg, #CE93D8, #AB47BC);
+    border-radius: 12px 12px 0 0;
+    border: 2px solid #7B1FA2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    line-height: 1.2;
+    z-index: 2;
+  }
+  /* Vertical canal */
+  .ear-vertical {
+    position: absolute;
+    top: 34px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 26px;
+    height: 68px;
+    background: linear-gradient(180deg, #9C27B0, #7B1FA2);
+    border-left: 2px solid #4A148C;
+    border-right: 2px solid #4A148C;
+    z-index: 1;
+  }
+  /* Label: vertical */
+  .label-vertical {
+    position: absolute;
+    top: 60px;
+    right: 6px;
+    font-size: 8.5px;
+    font-weight: 700;
+    color: #4A148C;
+    white-space: nowrap;
+    text-align: right;
+    line-height: 1.3;
+  }
+  /* Corner */
+  .ear-corner {
+    position: absolute;
+    top: 100px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 26px; height: 26px;
+    background: #7B1FA2;
+    border: 2px solid #4A148C;
+    z-index: 1;
+  }
+  /* Horizontal canal */
+  .ear-horizontal {
+    position: absolute;
+    top: 100px;
+    left: 14px;
+    width: 64px;
+    height: 26px;
+    background: linear-gradient(90deg, #6A1B9A, #7B1FA2);
+    border-top: 2px solid #4A148C;
+    border-bottom: 2px solid #4A148C;
+    z-index: 1;
+  }
+  /* Label: horizontal */
+  .label-horizontal {
+    position: absolute;
+    top: 130px;
+    left: 14px;
+    font-size: 8.5px;
+    font-weight: 700;
+    color: #4A148C;
+    white-space: nowrap;
+    line-height: 1.3;
+  }
+  /* Eardrum */
+  .ear-drum {
+    position: absolute;
+    top: 96px;
+    left: 10px;
+    width: 8px; height: 34px;
+    background: linear-gradient(180deg, #FF8F00, #F57F17);
+    border-radius: 4px;
+    border: 1.5px solid #E65100;
+    z-index: 3;
+  }
+  /* Label: eardrum */
+  .label-drum {
+    position: absolute;
+    top: 96px;
+    left: 0px;
+    transform: translateX(-100%);
+    font-size: 8px;
+    font-weight: 700;
+    color: #E65100;
+    white-space: nowrap;
+    text-align: left;
+    line-height: 1.3;
+    padding-left: 2px;
+  }
+  /* Dirt trapped icon */
+  .dirt-blob {
+    position: absolute;
+    top: 108px;
+    left: 26px;
+    width: 28px; height: 14px;
+    background: rgba(121,85,72,0.35);
+    border-radius: 50%;
+    border: 1.5px dashed #795548;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7px;
+    color: #5D4037;
+    font-weight: 700;
+  }
+  .pinna-en {
+    font-size: 7.5px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+
+  /* SECTION 2 — WARNING SIGNS */
+  .section-2 {
+    background: #FFF3E0;
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1.5px solid #FFCC80;
+  }
+  .warning-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+  }
+  .warning-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px 10px 8px;
+    border-right: 3px solid #E53935;
+    border-left: none;
+    box-shadow: 0 2px 6px rgba(229,57,53,0.10);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .warning-card .wc-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+  .warning-card .wc-text {
+    font-size: 11px;
+    font-weight: 700;
+    color: #B71C1C;
+    line-height: 1.3;
+  }
+  .warning-card .wc-en {
+    font-size: 9px;
+    color: #E53935;
+    font-weight: 400;
+  }
+
+  /* SECTION 3 — CAUSES */
+  .section-3 {
+    background: #F3E5F5;
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1.5px solid #CE93D8;
+  }
+  .causes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+  .cause-card {
+    background: #fff;
+    border-radius: 9px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    border-top: 3px solid transparent;
+    box-shadow: 0 2px 8px rgba(106,27,154,0.10);
+  }
+  .cause-card.allergy { border-top-color: #388E3C; }
+  .cause-card.yeast   { border-top-color: #F57C00; }
+  .cause-card.bacteria { border-top-color: #C62828; }
+  .cause-card.mites   { border-top-color: #1565C0; }
+  .cause-card .cc-icon { font-size: 22px; line-height: 1; }
+  .cause-card .cc-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #4A148C;
+    line-height: 1.2;
+  }
+  .cause-card .cc-desc {
+    font-size: 10.5px;
+    color: #555;
+    line-height: 1.4;
+  }
+  .cause-card .cc-badge {
+    display: inline-block;
+    background: #E8F5E9;
+    color: #2E7D32;
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 9px;
+    font-weight: 700;
+    margin-top: 2px;
+    align-self: flex-start;
+  }
+  .allergy-box {
+    background: linear-gradient(135deg, #FF6F00, #F57C00);
+    border-radius: 9px;
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+  }
+  .allergy-box .ab-icon { font-size: 24px; flex-shrink: 0; }
+  .allergy-box .ab-text {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+  .allergy-box .ab-text strong {
+    font-size: 13.5px;
+    font-weight: 900;
+  }
+
+  /* SECTION 4 — COMPLICATIONS */
+  .section-4 {
+    background: #FFEBEE;
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 1.5px solid #EF9A9A;
+  }
+  .comp-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .comp-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #fff;
+    border-radius: 7px;
+    padding: 9px 12px;
+    border-right: 3px solid #C62828;
+    box-shadow: 0 1px 4px rgba(198,40,40,0.08);
+  }
+  .comp-item .ci-icon { font-size: 18px; flex-shrink: 0; line-height: 1.2; }
+  .comp-item .ci-text { font-size: 11.5px; color: #B71C1C; font-weight: 600; line-height: 1.4; }
+  .comp-item .ci-text span {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    color: #666;
+    margin-top: 1px;
+  }
+
+  /* SECTION 5 — EMERGENCY */
+  .section-5 {
+    background: linear-gradient(135deg, #B71C1C 0%, #C62828 100%);
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 2px solid #E53935;
+  }
+  .emergency-title {
+    font-size: 14px;
+    font-weight: 900;
+    color: #fff;
+    border-right: 4px solid rgba(255,255,255,0.6);
+    padding-right: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .emergency-title .en {
+    font-size: 10px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    margin-right: 6px;
+  }
+  .emergency-items {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .emergency-item {
+    background: rgba(255,255,255,0.15);
+    border-radius: 7px;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .emergency-item .ei-icon { font-size: 20px; flex-shrink: 0; }
+  .emergency-item .ei-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.4;
+  }
+  .emergency-item .ei-text .ei-en {
+    display: block;
+    font-size: 9.5px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+    margin-top: 1px;
+  }
+
+  /* TWO-COL LAYOUT sections 4+5 */
+  .row-45 {
+    display: flex;
+    gap: 14px;
+    align-items: stretch;
+  }
+  .row-45 .section-4 { flex: 1.05; }
+  .row-45 .section-5 { flex: 0.95; }
+
+  /* FOOTER */
+  .footer {
+    background: linear-gradient(135deg, #4A148C, #6A1B9A);
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-logo {
+    font-size: 15px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.3px;
+  }
+  .footer-detail {
+    font-size: 10.5px;
+    color: rgba(255,255,255,0.8);
+    text-align: center;
+  }
+  .footer-phone {
+    font-size: 13px;
+    font-weight: 700;
+    color: #F3E5F5;
+    direction: ltr;
+    letter-spacing: 0.5px;
+  }
+
+  @media print {
+    body { background: none; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-icon">👂</div>
+      <div class="header-text">
+        <div class="header-he">מחלות אוזניים — אוטיטיס</div>
+        <div class="header-en">Ear Disease &amp; Otitis in Pets</div>
+      </div>
+      <div class="header-badge">מדריך הורים לחיות מחמד</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- SECTION 1: L-SHAPED CANAL -->
+    <div class="section-1">
+      <div class="section-title">
+        מבנה אוזן הכלב — צורת L
+        <span class="en">The L-Shaped Ear Canal</span>
+      </div>
+      <div class="s1-cols">
+
+        <!-- Text left -->
+        <div class="s1-text">
+          <div class="s1-bullet">
+            <div class="dot"></div>
+            <span>תעלת האוזן אצל כלבים בנויה בצורת <strong>L</strong> — חלק אנכי ואז פנייה אופקית לכיוון עור התוף</span>
+          </div>
+          <div class="s1-bullet">
+            <div class="dot"></div>
+            <span>לכלוך, לחות, ושמרים <strong>נתקעים בקצה האופקי</strong> — מקום חשוך וחמים — גן עדן לחיידקים!</span>
+          </div>
+          <div class="s1-bullet">
+            <div class="dot"></div>
+            <span>קשה לניקוי עצמי — האוזן לא "מנקה את עצמה" כמו שחושבים</span>
+          </div>
+          <div class="s1-bullet">
+            <div class="dot"></div>
+            <span>כלבים עם <strong>אוזניים שטוחות</strong> (קוקר, בסט האונד) — סיכון גבוה עוד יותר</span>
+          </div>
+          <div class="s1-bullet">
+            <div class="dot"></div>
+            <span>חתולים — תעלה ישרה יותר, אך עדיין רגישים לקרדיות</span>
+          </div>
+        </div>
+
+        <!-- Diagram right -->
+        <div class="s1-diagram-wrap">
+          <div class="s1-diagram-title">📐 חתך אוזן כלב (סכמטי)</div>
+          <div class="ear-diagram">
+            <!-- Pinna -->
+            <div class="ear-pinna">
+              <div>
+                <div>כלי חיצוני</div>
+                <div class="pinna-en">Pinna</div>
+              </div>
+            </div>
+            <!-- Vertical canal -->
+            <div class="ear-vertical"></div>
+            <!-- Label vertical -->
+            <div class="label-vertical">
+              תעלה אנכית<br>
+              <span style="font-size:7.5px;font-weight:400;color:#7B1FA2;">Vertical Canal</span>
+            </div>
+            <!-- Corner -->
+            <div class="ear-corner"></div>
+            <!-- Horizontal canal -->
+            <div class="ear-horizontal"></div>
+            <!-- Label horizontal -->
+            <div class="label-horizontal">
+              תעלה אופקית<br>
+              <span style="font-size:7.5px;font-weight:400;color:#7B1FA2;">Horizontal Canal</span>
+            </div>
+            <!-- Eardrum -->
+            <div class="ear-drum"></div>
+            <div class="label-drum">
+              עור התוף<br>
+              <span style="font-size:7px;color:#E65100;">Eardrum</span>
+            </div>
+            <!-- Dirt -->
+            <div class="dirt-blob">לכלוך</div>
+          </div>
+          <div style="font-size:9px;color:#7B1FA2;text-align:center;margin-top:6px;">↳ לחות ולכלוך נתקעים כאן!</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SECTION 2: WARNING SIGNS -->
+    <div class="section-2">
+      <div class="section-title" style="border-right-color:#E53935;color:#B71C1C;">
+        סימני אזהרה
+        <span class="en" style="color:#E53935;">Warning Signs</span>
+      </div>
+      <div class="warning-grid">
+        <div class="warning-card">
+          <div class="wc-icon">🐕</div>
+          <div class="wc-text">גירוד ושריטת האוזן</div>
+          <div class="wc-en">Scratching / Pawing at ear</div>
+        </div>
+        <div class="warning-card">
+          <div class="wc-icon">🔴</div>
+          <div class="wc-text">אדמומיות ונפיחות</div>
+          <div class="wc-en">Redness &amp; Swelling</div>
+        </div>
+        <div class="warning-card">
+          <div class="wc-icon">💧</div>
+          <div class="wc-text">הפרשה (חומה / צהובה / שחורה)</div>
+          <div class="wc-en">Discharge (brown/yellow/black)</div>
+        </div>
+        <div class="warning-card">
+          <div class="wc-icon">🤢</div>
+          <div class="wc-text">ריח רע מהאוזן</div>
+          <div class="wc-en">Foul odor from ear</div>
+        </div>
+        <div class="warning-card">
+          <div class="wc-icon">↩️</div>
+          <div class="wc-text">הטיית ראש לצד אחד</div>
+          <div class="wc-en">Head Tilting</div>
+        </div>
+        <div class="warning-card">
+          <div class="wc-icon">😣</div>
+          <div class="wc-text">כאב בלחיצה על בסיס האוזן</div>
+          <div class="wc-en">Pain at ear base</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: CAUSES -->
+    <div class="section-3">
+      <div class="section-title">
+        הגורמים לאוטיטיס
+        <span class="en">Causes of Otitis</span>
+      </div>
+      <div class="causes-grid">
+        <div class="cause-card allergy">
+          <div class="cc-icon">🌿</div>
+          <div class="cc-title">אלרגיה</div>
+          <div class="cc-desc">הגורם הנפוץ ביותר. פנים, בין האצבעות, ואוזניים — שילוש קלאסי לאלרגיה.</div>
+          <div class="cc-badge">~50% מהמקרים</div>
+        </div>
+        <div class="cause-card yeast">
+          <div class="cc-icon">🍄</div>
+          <div class="cc-title">מלסציה (שמרים)</div>
+          <div class="cc-desc">ריח מתוק–חמצמץ, הפרשה חומה כהה. מתפתח בלחות וחמימות.</div>
+        </div>
+        <div class="cause-card bacteria">
+          <div class="cc-icon">🦠</div>
+          <div class="cc-title">חיידקים</div>
+          <div class="cc-desc">מוגלה, ריח חריף. לעיתים נדרש תרבית + אנטיביוטיקה ממוקדת.</div>
+        </div>
+        <div class="cause-card mites">
+          <div class="cc-icon">🦟</div>
+          <div class="cc-title">קרדית אוזניים</div>
+          <div class="cc-desc">Ear Mites — אבקה שחורה, גירוד עז. נפוץ בחתולים צעירים ורחוב.</div>
+        </div>
+      </div>
+      <!-- Highlight box -->
+      <div class="allergy-box">
+        <div class="ab-icon">⚠️</div>
+        <div class="ab-text">
+          <strong>אוטיטיס שחוזר שוב ושוב</strong> = כמעט תמיד יש <strong>אלרגיה מתחתיו!</strong><br>
+          <span style="font-size:11px;font-weight:400;">ניקוי בלבד לא מספיק — חובה לטפל בשורש הבעיה</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTIONS 4+5 side by side -->
+    <div class="row-45">
+
+      <!-- SECTION 4: COMPLICATIONS -->
+      <div class="section-4">
+        <div class="section-title" style="border-right-color:#C62828;color:#B71C1C;">
+          סיבוכים אם לא מטפלים
+          <span class="en" style="color:#E53935;">Complications</span>
+        </div>
+        <div class="comp-list">
+          <div class="comp-item">
+            <div class="ci-icon">🩸</div>
+            <div class="ci-text">
+              המטומה באפרכסת
+              <span>דם שנצטבר מגירוד — דורשת ניתוח!</span>
+              <span style="color:#9C4DCC;font-size:9.5px;">Aural Hematoma</span>
+            </div>
+          </div>
+          <div class="comp-item">
+            <div class="ci-icon">💥</div>
+            <div class="ci-text">
+              קרע עור התוף
+              <span>אוטיטיס מדיה — זיהום מתפשט לאוזן התיכונה</span>
+              <span style="color:#9C4DCC;font-size:9.5px;">Ruptured Eardrum / Otitis Media</span>
+            </div>
+          </div>
+          <div class="comp-item">
+            <div class="ci-icon">😞</div>
+            <div class="ci-text">
+              כאב כרוני ואובדן שמיעה
+              <span>זיהום ממושך פוגע בעצמות ובעצבים הפנימיים</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: EMERGENCY -->
+      <div class="section-5">
+        <div class="emergency-title">
+          מתי לרופא — מיד!
+          <span class="en">Seek Vet Immediately</span>
+        </div>
+        <div class="emergency-items">
+          <div class="emergency-item">
+            <div class="ei-icon">🚨</div>
+            <div class="ei-text">
+              הטיית ראש + הליכה מעגלית
+              <span class="ei-en">Head tilt + circling = neurological emergency!</span>
+            </div>
+          </div>
+          <div class="emergency-item">
+            <div class="ei-icon">🚨</div>
+            <div class="ei-text">
+              כאב עז שמונע נגיעה
+              <span class="ei-en">Intense pain / won't let you touch the ear</span>
+            </div>
+          </div>
+          <div class="emergency-item">
+            <div class="ei-icon">🚨</div>
+            <div class="ei-text">
+              נפיחות חיצונית פתאומית
+              <span class="ei-en">Sudden swelling of the ear flap (hematoma)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">Pet Care</div>
+    <div class="footer-detail">ד״ר גיל קרן | וטרינר | בת ים<br>מחלות עור ואלרגיות — ייעוץ וטיפול</div>
+    <div class="footer-phone" dir="ltr">03-5513649</div>
+  </div>
+
+</div>
+</body>
+</html>

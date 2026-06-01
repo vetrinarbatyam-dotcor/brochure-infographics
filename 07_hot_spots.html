@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הוט ספוט | Hot Spots (Acute Moist Dermatitis)</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Arial Hebrew', Arial, 'Segoe UI', Tahoma, sans-serif;
+    background: #f5e5e0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(191, 54, 12, 0.18);
+    border-radius: 4px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #BF360C 0%, #FF5722 55%, #FF7043 100%);
+    padding: 34px 40px 28px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -40px;
+    width: 260px; height: 260px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 11px;
+    color: #fff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .header-title-he {
+    font-size: 46px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    letter-spacing: -1px;
+  }
+
+  .header-title-en {
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    font-style: italic;
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  .header-subtitle {
+    margin-top: 10px;
+    font-size: 16px;
+    color: rgba(255,255,255,0.92);
+    font-weight: 600;
+  }
+
+  .header-icon {
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 72px;
+    opacity: 0.85;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+  }
+
+  /* ── MAIN CONTENT ── */
+  .content {
+    padding: 28px 32px 24px 32px;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    margin-top: 22px;
+  }
+
+  .section-title-bar {
+    width: 5px;
+    height: 26px;
+    background: linear-gradient(180deg, #FF5722, #BF360C);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .section-title-text {
+    font-size: 17px;
+    font-weight: 800;
+    color: #BF360C;
+    letter-spacing: -0.3px;
+  }
+
+  .section-title-en {
+    font-size: 11px;
+    color: #999;
+    font-style: italic;
+    margin-right: 6px;
+  }
+
+  /* ── SECTION 1: WHAT IS ── */
+  .what-is-box {
+    background: linear-gradient(135deg, #FBE9E7, #fff);
+    border: 1.5px solid #FFCCBC;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 6px;
+  }
+
+  .what-is-lead {
+    font-size: 15px;
+    color: #37474F;
+    line-height: 1.7;
+    margin-bottom: 8px;
+  }
+
+  .what-is-lead strong {
+    color: #BF360C;
+    font-weight: 800;
+  }
+
+  .what-is-en {
+    font-size: 11.5px;
+    color: #888;
+    font-style: italic;
+    border-top: 1px solid #FFCCBC;
+    padding-top: 8px;
+    margin-top: 4px;
+  }
+
+  /* ── TRAITS GRID ── */
+  .traits-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .trait-card {
+    background: #fff;
+    border: 1.5px solid #FFCCBC;
+    border-radius: 10px;
+    padding: 10px 8px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(255,87,34,0.07);
+  }
+
+  .trait-icon {
+    font-size: 22px;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .trait-text {
+    font-size: 10.5px;
+    color: #4E342E;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  /* ── TWO COLUMNS ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 4px;
+  }
+
+  /* ── RISK FACTOR CARDS ── */
+  .risk-card {
+    background: linear-gradient(135deg, #FBE9E7, #fff5f3);
+    border: 1.5px solid #FFCCBC;
+    border-radius: 10px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .risk-icon {
+    font-size: 26px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .risk-content .risk-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #BF360C;
+    margin-bottom: 3px;
+  }
+
+  .risk-content .risk-body {
+    font-size: 11px;
+    color: #5D4037;
+    line-height: 1.5;
+  }
+
+  /* ── CYCLE ── */
+  .cycle-wrap {
+    background: linear-gradient(135deg, #FBE9E7, #fff);
+    border: 1.5px solid #FFCCBC;
+    border-radius: 12px;
+    padding: 16px 18px;
+    text-align: center;
+  }
+
+  .cycle-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0;
+    margin: 8px 0;
+  }
+
+  .cycle-step {
+    background: #FF5722;
+    color: #fff;
+    border-radius: 8px;
+    padding: 7px 11px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.3;
+    min-width: 80px;
+    box-shadow: 0 2px 6px rgba(255,87,34,0.25);
+  }
+
+  .cycle-arrow {
+    font-size: 18px;
+    color: #FF5722;
+    padding: 0 4px;
+    flex-shrink: 0;
+  }
+
+  .cycle-center {
+    background: #BF360C;
+    color: #fff;
+    border-radius: 50%;
+    width: 78px;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 900;
+    text-align: center;
+    line-height: 1.3;
+    margin: 8px auto;
+    box-shadow: 0 4px 14px rgba(191,54,12,0.35);
+    border: 3px solid #FF5722;
+  }
+
+  /* ── LOCATIONS ── */
+  .locations-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .location-card {
+    background: linear-gradient(135deg, #FBE9E7, #fff);
+    border: 1.5px solid #FFCCBC;
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+
+  .location-icon {
+    font-size: 24px;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .location-text {
+    font-size: 11px;
+    color: #4E342E;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .location-en {
+    font-size: 9px;
+    color: #999;
+    font-style: italic;
+    margin-top: 2px;
+  }
+
+  /* ── TREATMENT ── */
+  .urgent-banner {
+    background: linear-gradient(135deg, #BF360C, #FF5722);
+    border-radius: 10px;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .urgent-icon {
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .urgent-text {
+    font-size: 15px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: 0.3px;
+  }
+
+  .treatment-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .treatment-box {
+    background: linear-gradient(135deg, #FBE9E7, #fff5f3);
+    border: 1.5px solid #FFCCBC;
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .treatment-box-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #BF360C;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1.5px solid #FFCCBC;
+    padding-bottom: 7px;
+  }
+
+  .treatment-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+
+  .step-num {
+    background: #FF5722;
+    color: #fff;
+    border-radius: 50%;
+    width: 19px;
+    height: 19px;
+    font-size: 10px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step-text {
+    font-size: 11.5px;
+    color: #4E342E;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  .home-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+
+  .home-step-icon {
+    font-size: 15px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .home-step-text {
+    font-size: 11.5px;
+    color: #4E342E;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  /* ── PREVENTION ── */
+  .prevention-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .prevention-card {
+    background: linear-gradient(135deg, #FBE9E7, #fff);
+    border: 1.5px solid #FFCCBC;
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(255,87,34,0.06);
+  }
+
+  .prevention-icon {
+    font-size: 22px;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .prevention-text {
+    font-size: 10px;
+    color: #4E342E;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #FFCCBC, transparent);
+    margin: 6px 0 2px 0;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: linear-gradient(135deg, #BF360C 0%, #FF5722 100%);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+  }
+
+  .footer-brand {
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.3px;
+  }
+
+  .footer-contact {
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  .footer-logo {
+    font-size: 28px;
+    opacity: 0.9;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body {
+      background: white;
+      padding: 0;
+    }
+    .page {
+      box-shadow: none;
+      border-radius: 0;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">🩺 דרמטולוגיה וטרינרית</div>
+    <div class="header-title-he">הוט ספוט</div>
+    <div class="header-title-en">Hot Spots — Acute Moist Dermatitis</div>
+    <div class="header-subtitle">דלקת עור חריפה לחה — מופיעה בפתאומיות!</div>
+    <div class="header-icon">🔥</div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- SECTION 1: WHAT IS -->
+    <div class="section-title" style="margin-top:0;">
+      <div class="section-title-bar"></div>
+      <div class="section-title-text">מה זה הוט ספוט?</div>
+      <div class="section-title-en">What is a Hot Spot?</div>
+    </div>
+
+    <div class="what-is-box">
+      <div class="what-is-lead">
+        אזור עור <strong>מודלק, רטוב וכואב</strong> שנוצר כתוצאה מגרד, שריטה או ליקוק כפייתי.
+        הפצע <strong>מתרחב מהר מאוד</strong> — עשוי לגדול ממטבע לגודל כף יד תוך שעות בודדות!
+      </div>
+      <div class="what-is-en">Can grow from coin-sized to palm-sized in hours. Bacteria thrive in the warm, moist environment under the fur.</div>
+    </div>
+
+    <div class="traits-grid">
+      <div class="trait-card">
+        <span class="trait-icon">🔴</span>
+        <div class="trait-text">אדמומיות עזה</div>
+      </div>
+      <div class="trait-card">
+        <span class="trait-icon">💧</span>
+        <div class="trait-text">הפרשה לחה / מוגלתית</div>
+      </div>
+      <div class="trait-card">
+        <span class="trait-icon">🚫</span>
+        <div class="trait-text">נשירת שיער מקומית</div>
+      </div>
+      <div class="trait-card">
+        <span class="trait-icon">💥</span>
+        <div class="trait-text">כאב עז — אינו מרשה נגיעה</div>
+      </div>
+      <div class="trait-card">
+        <span class="trait-icon">🦠</span>
+        <div class="trait-text">ריח רע — זיהום בקטריאלי</div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin-top:18px;"></div>
+
+    <!-- SECTION 2 + 3: RISK FACTORS + CYCLE side by side -->
+    <div class="two-col" style="margin-top:16px;">
+
+      <!-- LEFT: RISK FACTORS -->
+      <div>
+        <div class="section-title" style="margin-top:0;">
+          <div class="section-title-bar"></div>
+          <div class="section-title-text">גורמי סיכון</div>
+          <div class="section-title-en">Risk Factors</div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="risk-card">
+            <span class="risk-icon">🐕</span>
+            <div class="risk-content">
+              <div class="risk-title">גזעים בסיכון</div>
+              <div class="risk-body">גולדן רטריבר, לברדור, רועה גרמני, ברד קוליז — פרוות עבה ולחה</div>
+            </div>
+          </div>
+          <div class="risk-card">
+            <span class="risk-icon">☀️</span>
+            <div class="risk-content">
+              <div class="risk-title">עונה ואקלים</div>
+              <div class="risk-body">קיץ ולחות גבוהה — סביבה אידיאלית לריבוי חיידקים</div>
+            </div>
+          </div>
+          <div class="risk-card">
+            <span class="risk-icon">⚡</span>
+            <div class="risk-content">
+              <div class="risk-title">טריגרים שכיחים</div>
+              <div class="risk-body">פרעושים, אלרגיה, בטחה / שעמום, כאב (אוזן, מפרק)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: CYCLE -->
+      <div>
+        <div class="section-title" style="margin-top:0;">
+          <div class="section-title-bar"></div>
+          <div class="section-title-text">מחזור הוט ספוט</div>
+          <div class="section-title-en">The Hot Spot Cycle</div>
+        </div>
+
+        <div class="cycle-wrap">
+          <div class="cycle-flow">
+            <div class="cycle-step">גרד / כאב<br>שריטה</div>
+            <div class="cycle-arrow">→</div>
+            <div class="cycle-step">ליקוק<br>ונשיכה</div>
+          </div>
+          <div class="cycle-center">⚠️<br>חייבים<br>לשבור!</div>
+          <div class="cycle-flow">
+            <div class="cycle-step">כאב עז<br>← גרד עז</div>
+            <div class="cycle-arrow">←</div>
+            <div class="cycle-step">נזק לעור<br>+ חיידקים</div>
+          </div>
+          <div style="font-size:10px; color:#888; margin-top:8px; font-style:italic;">הטיפול הוטרינרי שובר את המחזור</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin-top:16px;"></div>
+
+    <!-- SECTION 4: LOCATIONS -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <div class="section-title-text">מיקומים נפוצים</div>
+      <div class="section-title-en">Common Locations</div>
+    </div>
+
+    <div class="locations-grid">
+      <div class="location-card">
+        <span class="location-icon">📍</span>
+        <div class="location-text">ראש ואוזן</div>
+        <div class="location-en">Head / Ear area</div>
+      </div>
+      <div class="location-card">
+        <span class="location-icon">📍</span>
+        <div class="location-text">צוואר</div>
+        <div class="location-en">Neck region</div>
+      </div>
+      <div class="location-card">
+        <span class="location-icon">📍</span>
+        <div class="location-text">ירכיים ואגן</div>
+        <div class="location-en">Hips & pelvis<br><span style="font-size:9px;">(לרוב — אלרגיית פרעושים)</span></div>
+      </div>
+      <div class="location-card">
+        <span class="location-icon">📍</span>
+        <div class="location-text">בסיס הזנב</div>
+        <div class="location-en">Tail base<br><span style="font-size:9px;">(flea allergy)</span></div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin-top:16px;"></div>
+
+    <!-- SECTION 5: TREATMENT -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <div class="section-title-text">טיפול</div>
+      <div class="section-title-en">Treatment</div>
+    </div>
+
+    <div class="urgent-banner">
+      <span class="urgent-icon">🚨</span>
+      <div class="urgent-text">דחוף — יש ללכת לוטרינר בו ביום! אל תחכו ל"מחר"</div>
+    </div>
+
+    <div class="treatment-two-col">
+      <div class="treatment-box">
+        <div class="treatment-box-title">🏥 וטרינר — בקליניקה</div>
+
+        <div class="treatment-step">
+          <div class="step-num">1</div>
+          <div class="step-text">גזיזת פרוות מסביב לפצע</div>
+        </div>
+        <div class="treatment-step">
+          <div class="step-num">2</div>
+          <div class="step-text">ניקוי וחיטוי יסודי</div>
+        </div>
+        <div class="treatment-step">
+          <div class="step-num">3</div>
+          <div class="step-text">קורטיקוסטרואיד — עצירת הגרד</div>
+        </div>
+        <div class="treatment-step">
+          <div class="step-num">4</div>
+          <div class="step-text">אנטיביוטיקה (מקומית ± מערכתית)</div>
+        </div>
+        <div class="treatment-step">
+          <div class="step-num">5</div>
+          <div class="step-text" style="color:#BF360C; font-weight:800;">קולר אליזבתי (E-collar) — חובה!</div>
+        </div>
+      </div>
+
+      <div class="treatment-box">
+        <div class="treatment-box-title">🏠 בבית — לאחר הביקור</div>
+
+        <div class="home-step">
+          <span class="home-step-icon">🧴</span>
+          <div class="home-step-text">ניקוי עדין פעמיים ביום</div>
+        </div>
+        <div class="home-step">
+          <span class="home-step-icon">💊</span>
+          <div class="home-step-text">תרופות לפי הנחיית הוטרינר בלבד</div>
+        </div>
+        <div class="home-step">
+          <span class="home-step-icon">🔵</span>
+          <div class="home-step-text">E-collar עד ריפוי מלא — לא להסיר!</div>
+        </div>
+        <div class="home-step">
+          <span class="home-step-icon">🔍</span>
+          <div class="home-step-text">חיפוש וטיפול בגורם המקורי (פרעושים, אלרגיה)</div>
+        </div>
+        <div class="home-step">
+          <span class="home-step-icon">📅</span>
+          <div class="home-step-text">ביקורת מעקב כפי שנקבע</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin-top:16px;"></div>
+
+    <!-- SECTION 6: PREVENTION -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <div class="section-title-text">מניעה</div>
+      <div class="section-title-en">Prevention</div>
+    </div>
+
+    <div class="prevention-grid">
+      <div class="prevention-card">
+        <span class="prevention-icon">🦟</span>
+        <div class="prevention-text">טיפול חודשי נגד פרעושים</div>
+      </div>
+      <div class="prevention-card">
+        <span class="prevention-icon">🪮</span>
+        <div class="prevention-text">גריפה קבועה לפרוות עבה</div>
+      </div>
+      <div class="prevention-card">
+        <span class="prevention-icon">💨</span>
+        <div class="prevention-text">יבוש לאחר שחייה / אמבטיה</div>
+      </div>
+      <div class="prevention-card">
+        <span class="prevention-icon">🧸</span>
+        <div class="prevention-text">טיפול בגירויים — בטחה ולחץ</div>
+      </div>
+      <div class="prevention-card">
+        <span class="prevention-icon">🩺</span>
+        <div class="prevention-text">בדיקות וטרינריות קבועות</div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">🐾</div>
+    <div class="footer-brand">Pet Care | ד״ר גיל קרן | בת ים</div>
+    <div class="footer-contact">03-5513649</div>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>

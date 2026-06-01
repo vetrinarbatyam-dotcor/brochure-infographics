@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ציטולוגיית עור | Skin Cytology</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Arial Hebrew', 'Heebo', Arial, sans-serif;
+    background: #E8EAF6;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(40, 53, 147, 0.22);
+    border-radius: 4px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #1a237e 0%, #283593 55%, #3949ab 100%);
+    padding: 34px 40px 26px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50px; left: -50px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .header-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .header-icon {
+    font-size: 54px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .header-text { flex: 1; }
+  .header-he {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+  .header-en {
+    font-size: 13px;
+    font-weight: 400;
+    color: #C5CAE9;
+    letter-spacing: 0.8px;
+    margin-top: 4px;
+    font-style: italic;
+  }
+  .header-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+
+  /* ── BODY ── */
+  .body { padding: 22px 32px 20px 32px; }
+
+  /* ── INTRO BOX ── */
+  .intro-box {
+    background: linear-gradient(135deg, #E8EAF6 0%, #C5CAE9 100%);
+    border-right: 5px solid #283593;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .intro-icon { font-size: 28px; flex-shrink: 0; }
+  .intro-text {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #1a237e;
+    line-height: 1.5;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    margin-top: 16px;
+  }
+  .section-title-bar {
+    width: 4px;
+    height: 22px;
+    background: #283593;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  .section-title-text {
+    font-size: 15px;
+    font-weight: 800;
+    color: #283593;
+    letter-spacing: -0.3px;
+  }
+  .section-title-en {
+    font-size: 11px;
+    color: #7986CB;
+    font-style: italic;
+    margin-right: 6px;
+  }
+
+  /* ── SECTION 1: SAMPLING CARDS ── */
+  .sampling-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .sample-card {
+    background: #F8F9FF;
+    border: 1.5px solid #C5CAE9;
+    border-radius: 10px;
+    padding: 13px 10px 11px 10px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .sample-card:hover { border-color: #283593; }
+  .sample-icon { font-size: 26px; margin-bottom: 6px; }
+  .sample-name-he {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #1a237e;
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+  .sample-name-en {
+    font-size: 10px;
+    color: #7986CB;
+    font-style: italic;
+    margin-bottom: 6px;
+    display: block;
+  }
+  .sample-desc {
+    font-size: 10.5px;
+    color: #455A64;
+    line-height: 1.45;
+  }
+
+  /* ── SECTION 2: FINDINGS ── */
+  .findings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+  .finding-card {
+    border-radius: 10px;
+    padding: 13px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .finding-card.bacteria { background: #FFF3E0; border: 1.5px solid #FFB300; }
+  .finding-card.yeast    { background: #F3E5F5; border: 1.5px solid #AB47BC; }
+  .finding-card.inflam   { background: #FFEBEE; border: 1.5px solid #EF5350; }
+  .finding-card.tumor    { background: #E8EAF6; border: 1.5px solid #3949AB; }
+  .finding-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+  .finding-body { flex: 1; }
+  .finding-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #1a237e;
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+  .finding-title.bacteria { color: #E65100; }
+  .finding-title.yeast    { color: #6A1B9A; }
+  .finding-title.inflam   { color: #B71C1C; }
+  .finding-title.tumor    { color: #1a237e; }
+  .finding-sub {
+    font-size: 10.5px;
+    color: #546E7A;
+    line-height: 1.5;
+  }
+  .finding-tag {
+    display: inline-block;
+    margin-top: 5px;
+    background: rgba(40,53,147,0.1);
+    color: #283593;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  .finding-card.bacteria .finding-tag { background: rgba(230,81,0,0.12); color: #E65100; }
+  .finding-card.yeast    .finding-tag { background: rgba(106,27,154,0.12); color: #6A1B9A; }
+  .finding-card.inflam   .finding-tag { background: rgba(183,28,28,0.12); color: #B71C1C; }
+
+  /* ── SECTION 3: TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-bottom: 4px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .compare-table thead tr {
+    background: #283593;
+    color: #fff;
+  }
+  .compare-table thead th {
+    padding: 9px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+    letter-spacing: 0.2px;
+  }
+  .compare-table tbody tr:nth-child(odd) { background: #F8F9FF; }
+  .compare-table tbody tr:nth-child(even) { background: #EEF0FB; }
+  .compare-table tbody tr.highlighted { background: #E8EAF6; font-weight: 700; }
+  .compare-table tbody td {
+    padding: 8px 12px;
+    color: #37474F;
+    text-align: right;
+    border-bottom: 1px solid #E8EAF6;
+    line-height: 1.4;
+  }
+  .compare-table tbody td:first-child { font-weight: 700; color: #1a237e; }
+  .badge-low    { background: #E8F5E9; color: #2E7D32; padding: 2px 8px; border-radius: 8px; font-size: 10.5px; font-weight: 700; }
+  .badge-mid    { background: #FFF8E1; color: #F57F17; padding: 2px 8px; border-radius: 8px; font-size: 10.5px; font-weight: 700; }
+  .badge-high   { background: #FFEBEE; color: #C62828; padding: 2px 8px; border-radius: 8px; font-size: 10.5px; font-weight: 700; }
+
+  /* ── SECTION 4: WARNING BOX ── */
+  .warning-box {
+    background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%);
+    border: 2px solid #FB8C00;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 4px;
+  }
+  .warning-headline {
+    font-size: 14px;
+    font-weight: 800;
+    color: #E65100;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .warning-points {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .warning-point {
+    background: rgba(255,255,255,0.7);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 11px;
+    color: #37474F;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .warning-check { color: #43A047; font-weight: 800; font-size: 14px; flex-shrink: 0; }
+
+  /* ── SECTION 5: STEPS ── */
+  .steps-row {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+    margin-bottom: 4px;
+  }
+  .step-item {
+    flex: 1;
+    background: #F8F9FF;
+    border: 1.5px solid #C5CAE9;
+    border-radius: 0;
+    padding: 10px 10px 10px 10px;
+    text-align: center;
+    position: relative;
+  }
+  .step-item:first-child { border-radius: 10px 0 0 10px; border-right-width: 1.5px; }
+  .step-item:last-child  { border-radius: 0 10px 10px 0; border-left-width: 1.5px; }
+  .step-item + .step-item { border-right: none; }
+  .step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px; height: 24px;
+    background: #283593;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .step-icon { font-size: 22px; margin-bottom: 4px; }
+  .step-text {
+    font-size: 11px;
+    color: #37474F;
+    line-height: 1.45;
+    font-weight: 600;
+  }
+  .step-time {
+    margin-top: 5px;
+    font-size: 10px;
+    color: #7986CB;
+    font-style: italic;
+  }
+  /* Arrow between steps */
+  .step-arrow {
+    width: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9FA8DA;
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: -2px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+    padding: 13px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+  }
+  .footer-brand {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+  }
+  .footer-detail {
+    color: #C5CAE9;
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .footer-icon { font-size: 28px; }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-icon">🔬</div>
+      <div class="header-text">
+        <div class="header-he">ציטולוגיית עור — מה רואים תחת המיקרוסקופ</div>
+        <div class="header-en">Skin Cytology — A Quick Diagnostic Tool</div>
+      </div>
+      <div class="header-badge">Pet Care Dermatology</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- INTRO -->
+    <div class="intro-box">
+      <div class="intro-icon">⚡</div>
+      <div class="intro-text">
+        ציטולוגיה = בדיקה מהירה, ללא כאב, שנותנת תשובות תוך דקות במרפאה!
+      </div>
+    </div>
+
+    <!-- SECTION 1: SAMPLING -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <div class="section-title-text">שיטות דגימה <span class="section-title-en">Sampling Methods</span></div>
+    </div>
+
+    <div class="sampling-grid">
+
+      <div class="sample-card">
+        <div class="sample-icon">🏷️</div>
+        <div class="sample-name-he">טביעת סלוטייפ</div>
+        <span class="sample-name-en">Tape Strip</span>
+        <div class="sample-desc">נדבקת לעור, מושכים, מעבירים לזכוכית — אידאלי לחיידקים ושמרים על פני השטח</div>
+      </div>
+
+      <div class="sample-card">
+        <div class="sample-icon">🔹</div>
+        <div class="sample-name-he">מטוש</div>
+        <span class="sample-name-en">Swab</span>
+        <div class="sample-desc">מגע עדין לאוזניים ופצעים לחים — מתאים לאזורים רגישים</div>
+      </div>
+
+      <div class="sample-card">
+        <div class="sample-icon">🔪</div>
+        <div class="sample-name-he">גרידה</div>
+        <span class="sample-name-en">Scraping</span>
+        <div class="sample-desc">לקרדיות וחיידקים עמוקים — כואב מעט, אך מדויק מאוד</div>
+      </div>
+
+      <div class="sample-card">
+        <div class="sample-icon">💉</div>
+        <div class="sample-name-he">שאיפת מחט דקה</div>
+        <span class="sample-name-en">FNA</span>
+        <div class="sample-desc">לגושים, ציסטות וגידולים — דגימה ישירה מרקמת המטרה</div>
+      </div>
+
+    </div>
+
+    <!-- SECTION 2: FINDINGS -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <div class="section-title-text">מה מגלים? <span class="section-title-en">What Do We Find?</span></div>
+    </div>
+
+    <div class="findings-grid">
+
+      <div class="finding-card bacteria">
+        <div class="finding-icon">🦠</div>
+        <div class="finding-body">
+          <div class="finding-title bacteria">חיידקים</div>
+          <div class="finding-sub">
+            <strong>Cocci (כדוריים)</strong> = Staphylococcus — הנפוץ ביותר בעור<br>
+            <strong>Rods (מוטות)</strong> = Gram-negative — זיהום עמוק יותר
+          </div>
+          <span class="finding-tag">חיידקי</span>
+        </div>
+      </div>
+
+      <div class="finding-card yeast">
+        <div class="finding-icon">🍞</div>
+        <div class="finding-body">
+          <div class="finding-title yeast">מלסציה</div>
+          <div class="finding-sub">
+            תאי שמר בצורת <strong>"כדורי בולינג"</strong> או <strong>"נעל"</strong><br>
+            — שגשוג יתר = ריח, גירוד, דלקת כרונית
+          </div>
+          <span class="finding-tag">פטרייתי</span>
+        </div>
+      </div>
+
+      <div class="finding-card inflam">
+        <div class="finding-icon">🔴</div>
+        <div class="finding-body">
+          <div class="finding-title inflam">דלקת</div>
+          <div class="finding-sub">
+            <strong>נויטרופילים</strong> = תגובה חדה, זיהום פעיל<br>
+            <strong>מקרופאגים</strong> = דלקת כרונית ממושכת
+          </div>
+          <span class="finding-tag">דלקתי</span>
+        </div>
+      </div>
+
+      <div class="finding-card tumor">
+        <div class="finding-icon">🔵</div>
+        <div class="finding-body">
+          <div class="finding-title tumor">תאי גידול</div>
+          <div class="finding-sub">
+            שינויים בגרעין, צפיפות גבוהה, יחס גרעין/ציטופלזמה מוגדל<br>
+            — <strong>חשד לממאירות</strong> → ביופסיה
+          </div>
+          <span class="finding-tag">אונקולוגי</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- SECTION 3: COMPARISON TABLE -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <div class="section-title-text">ציטולוגיה vs. בדיקות אחרות <span class="section-title-en">Cytology vs. Other Tests</span></div>
+    </div>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>בדיקה</th>
+          <th>זמן תוצאה</th>
+          <th>מה מגלה</th>
+          <th>עלות יחסית</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="highlighted">
+          <td>🔬 ציטולוגיה</td>
+          <td>דקות</td>
+          <td>חיידקים, שמרים, תאים</td>
+          <td><span class="badge-low">נמוכה ✓</span></td>
+        </tr>
+        <tr>
+          <td>🧫 תרבית (Culture)</td>
+          <td>3–5 ימים</td>
+          <td>סוג חיידק + רגישות לאנטיביוטיקה</td>
+          <td><span class="badge-mid">בינונית</span></td>
+        </tr>
+        <tr>
+          <td>🧬 ביופסיה</td>
+          <td>7–10 ימים</td>
+          <td>מבנה רקמה מלא + היסטולוגיה</td>
+          <td><span class="badge-high">גבוהה</span></td>
+        </tr>
+        <tr>
+          <td>🔬 PCR</td>
+          <td>שבועות</td>
+          <td>DNA פתוגן ספציפי</td>
+          <td><span class="badge-high">גבוהה</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- SECTION 4: WARNING -->
+    <div class="section-title">
+      <div class="section-title-bar" style="background:#FB8C00;"></div>
+      <div class="section-title-text" style="color:#E65100;">למה חשוב לפני אנטיביוטיקה? <span class="section-title-en">Why Before Antibiotics?</span></div>
+    </div>
+
+    <div class="warning-box">
+      <div class="warning-headline">
+        ⚠️ אנטיביוטיקה בלי ציטולוגיה = ירייה בחושך
+      </div>
+      <div class="warning-points">
+        <div class="warning-point">
+          <span class="warning-check">✅</span>
+          <span>ציטולוגיה מגלה: <strong>חיידקים? שמרים? שניהם? ממאירות?</strong></span>
+        </div>
+        <div class="warning-point">
+          <span class="warning-check">✅</span>
+          <span>מונעת <strong>עמידות לאנטיביוטיקה</strong> — בעיה גוברת בוטרינריה</span>
+        </div>
+        <div class="warning-point">
+          <span class="warning-check">✅</span>
+          <span><strong>חוסכת כסף וזמן</strong> — טיפול ממוקד מהיום הראשון</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: STEPS -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <div class="section-title-text">מה הבעלים מרגיש בביקור? <span class="section-title-en">The Owner's Experience</span></div>
+    </div>
+
+    <div class="steps-row">
+
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-icon">🏷️</div>
+        <div class="step-text">הרופא מנגב / מדביק סלוטייפ על העור</div>
+        <div class="step-time">⏱ 10 שניות</div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-icon">🔭</div>
+        <div class="step-text">הצבעה לזכוכית ומשחה</div>
+        <div class="step-time">⏱ 1 דקה</div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-icon">🔬</div>
+        <div class="step-text">בדיקה תחת המיקרוסקופ</div>
+        <div class="step-time">⏱ 5 דקות</div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-icon">📋</div>
+        <div class="step-text">תוצאה ותכנית טיפול מותאמת אישית</div>
+        <div class="step-time">⏱ מייד!</div>
+      </div>
+
+    </div>
+
+  </div><!-- end body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <div class="footer-brand">Pet Care | ד״ר גיל קרן</div>
+      <div class="footer-detail">בת ים &nbsp;|&nbsp; 03-5513649</div>
+    </div>
+    <div class="footer-icon">🐾</div>
+    <div style="color:#C5CAE9; font-size:11px; text-align:left;">
+      Skin Cytology Guide<br>
+      <span style="color:#7986CB;">petcare-dermatology.il</span>
+    </div>
+  </div>
+
+</div><!-- end page -->
+</body>
+</html>

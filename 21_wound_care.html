@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>טיפול בפצעים בבית — מה מותר ומה אסור | Home Wound Care</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 794px;
+    min-height: 1123px;
+    margin: 0 auto;
+    background: #fff;
+    font-family: 'Segoe UI', 'Arial', 'Helvetica Neue', sans-serif;
+    color: #2d2d2d;
+    direction: rtl;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #D84315 0%, #BF360C 50%, #E64A19 100%);
+    padding: 22px 30px 18px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -30px; left: -30px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; right: -20px;
+    width: 90px; height: 90px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header-icon {
+    font-size: 42px;
+    display: block;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+  }
+  .header-title-he {
+    font-size: 26px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    display: block;
+  }
+  .header-title-en {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-top: 3px;
+    display: block;
+  }
+  .header-subtitle {
+    margin-top: 6px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+  }
+
+  /* MAIN BODY */
+  .body-wrap {
+    padding: 16px 22px 14px;
+    background: #FAFAFA;
+  }
+
+  /* SECTION LABEL */
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #D84315;
+    margin-bottom: 8px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #FBE9E7;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-label .dot {
+    width: 8px; height: 8px;
+    background: #D84315;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* DO vs DON'T SPLIT */
+  .dos-donts {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .dos-panel, .donts-panel {
+    flex: 1;
+    border-radius: 12px;
+    padding: 14px 14px 12px;
+    border: 2px solid transparent;
+  }
+  .dos-panel {
+    background: linear-gradient(160deg, #F1FFF4 0%, #E8F5E9 100%);
+    border-color: #A5D6A7;
+  }
+  .donts-panel {
+    background: linear-gradient(160deg, #FFF5F5 0%, #FFEBEE 100%);
+    border-color: #EF9A9A;
+  }
+  .panel-header {
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid rgba(0,0,0,0.08);
+  }
+  .dos-panel .panel-header { color: #2E7D32; }
+  .donts-panel .panel-header { color: #B71C1C; }
+  .panel-header-en {
+    font-size: 10px;
+    font-weight: 400;
+    opacity: 0.7;
+  }
+  .panel-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 7px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  .panel-item:last-child { margin-bottom: 0; }
+  .item-icon {
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .item-text { flex: 1; }
+  .item-sub {
+    font-size: 10px;
+    color: #888;
+    font-style: italic;
+    margin-top: 1px;
+  }
+  .item-warn {
+    font-size: 10px;
+    font-weight: 700;
+    color: #C62828;
+    margin-top: 1px;
+  }
+
+  /* TIMELINE */
+  .timeline-section {
+    background: linear-gradient(135deg, #FFF3E0 0%, #FBE9E7 100%);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border: 2px solid #FFCC80;
+    position: relative;
+  }
+  .timeline-inner {
+    display: flex;
+    gap: 0;
+    margin: 10px 0 8px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .tl-segment {
+    flex: 1;
+    padding: 10px 10px;
+    text-align: center;
+    position: relative;
+  }
+  .tl-segment:not(:last-child)::after {
+    content: '◀';
+    position: absolute;
+    left: -8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    z-index: 2;
+  }
+  .tl-green { background: #2E7D32; }
+  .tl-yellow { background: #F57F17; }
+  .tl-red { background: #B71C1C; }
+  .tl-time {
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    display: block;
+  }
+  .tl-arrow { font-size: 10px; color: rgba(255,255,255,0.8); margin: 2px 0; }
+  .tl-desc { font-size: 10.5px; color: rgba(255,255,255,0.95); line-height: 1.3; }
+  .timeline-cta {
+    background: #D84315;
+    color: #fff;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 6px;
+  }
+
+  /* TWO COLUMNS SECTION */
+  .two-col {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  /* EMERGENCY */
+  .emergency-section {
+    background: linear-gradient(160deg, #B71C1C 0%, #D84315 100%);
+    border-radius: 12px;
+    padding: 14px 16px;
+    color: #fff;
+    flex: 1.1;
+  }
+  .emergency-section .section-label {
+    color: rgba(255,255,255,0.9);
+    border-bottom-color: rgba(255,255,255,0.25);
+  }
+  .emergency-section .section-label .dot { background: #fff; }
+  .emerg-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .emerg-item:last-child { margin-bottom: 0; }
+  .emerg-icon { font-size: 14px; flex-shrink: 0; }
+  .emerg-text { color: rgba(255,255,255,0.95); }
+  .emerg-sub { font-size: 10px; color: rgba(255,255,255,0.7); font-style: italic; }
+
+  /* INFECTION SIGNS */
+  .infection-section {
+    background: #fff;
+    border: 2px solid #EF9A9A;
+    border-radius: 12px;
+    padding: 14px 16px;
+    flex: 1;
+  }
+  .infection-section .section-label { color: #C62828; border-bottom-color: #FFCDD2; }
+  .infection-section .section-label .dot { background: #C62828; }
+  .inf-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .inf-item:last-child { margin-bottom: 0; }
+  .inf-icon { font-size: 14px; flex-shrink: 0; }
+
+  /* KIT BOX */
+  .kit-section {
+    background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border: 2px solid #A5D6A7;
+  }
+  .kit-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .kit-item {
+    background: #fff;
+    border: 1.5px solid #C8E6C9;
+    border-radius: 8px;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #2E7D32;
+  }
+  .kit-icon { font-size: 13px; flex-shrink: 0; }
+  .kit-section .section-label { color: #2E7D32; border-bottom-color: #C8E6C9; }
+  .kit-section .section-label .dot { background: #2E7D32; }
+  .kit-highlight {
+    background: #D84315;
+    color: #fff !important;
+    border-color: #D84315 !important;
+    font-weight: 700 !important;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: linear-gradient(90deg, #BF360C 0%, #D84315 50%, #E64A19 100%);
+    padding: 11px 24px;
+    text-align: center;
+    color: rgba(255,255,255,0.95);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+  .footer-brand {
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 2px;
+  }
+  .footer-divider {
+    color: rgba(255,255,255,0.5);
+    margin: 0 6px;
+  }
+
+  /* DECORATIVE STRIPE */
+  .stripe {
+    height: 4px;
+    background: linear-gradient(90deg, #D84315, #FF7043, #D84315, #FF8A65, #D84315);
+  }
+
+  @media print {
+    body { margin: 0; }
+    .body-wrap { padding: 14px 20px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <span class="header-icon">🩹</span>
+  <span class="header-title-he">טיפול בפצעים בבית — מה מותר ומה אסור</span>
+  <span class="header-title-en">Home Wound Care — Do's &amp; Don'ts</span>
+  <div class="header-subtitle">מדריך לחיות מחמד | First Aid Guide for Pets</div>
+</div>
+<div class="stripe"></div>
+
+<!-- BODY -->
+<div class="body-wrap">
+
+  <!-- SECTION 1: DO vs DON'T -->
+  <div class="section-label" style="margin-bottom:10px;">
+    <span class="dot"></span>
+    עשה / אל תעשה &nbsp;|&nbsp; Do's vs Don'ts
+  </div>
+  <div class="dos-donts">
+
+    <!-- DO -->
+    <div class="dos-panel">
+      <div class="panel-header">
+        ✅ מה מותר
+        <span class="panel-header-en">What to DO</span>
+      </div>
+
+      <div class="panel-item">
+        <span class="item-icon">✅</span>
+        <div class="item-text">
+          לחץ עדין עם בד נקי להפסקת דימום
+          <div class="item-sub">5–10 דקות רצוף | Gentle pressure, 5–10 min</div>
+        </div>
+      </div>
+
+      <div class="panel-item">
+        <span class="item-icon">✅</span>
+        <div class="item-text">
+          שטיפה במי מלח סטריליים
+          <div class="item-sub">Normal Saline 0.9% — הכי בטוח!</div>
+        </div>
+      </div>
+
+      <div class="panel-item">
+        <span class="item-icon">✅</span>
+        <div class="item-text">
+          שטיפה עדינה במים זורמים
+          <div class="item-sub">לפצעים שטחיים בלבד | Superficial wounds only</div>
+        </div>
+      </div>
+
+      <div class="panel-item">
+        <span class="item-icon">✅</span>
+        <div class="item-text">
+          כיסוי קל עם גזה נקייה
+          <div class="item-sub">ללא לחיצה חזקה | Light sterile gauze cover</div>
+        </div>
+      </div>
+
+      <div class="panel-item">
+        <span class="item-icon">✅</span>
+        <div class="item-text">
+          <strong>קולר אליזבתי — למנוע ליקוק!</strong>
+          <div class="item-sub">E-Collar · חובה עד ביקור הרופא</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DON'T -->
+    <div class="donts-panel">
+      <div class="panel-header">
+        ❌ מה אסור — בהחלט!
+        <span class="panel-header-en">Absolute DON'Ts</span>
+      </div>
+
+      <div class="panel-item">
+        <span class="item-icon">❌</span>
+        <div class="item-text">
+          פראוקסיד (Hydrogen Peroxide)
+          <div class="item-warn">הורג תאי ריפוי! Kills healing cells!</div>
+        </div>
+      </div>
+
+      <div class="panel-item">
+        <span class="item-icon">❌</span>
+        <div class="item-text">
+          יוד מרוכז
+          <div class="item-warn">שורף רקמה | Burns tissue</div>
+        </div>
+      </div>
+
+      <div class="panel-item">
+        <span class="item-icon">❌</span>
+        <div class="item-text">
+          אלכוהול / ספירט
+          <div class="item-warn">כואב ופוגע ברקמה | Painful + damages tissue</div>
+        </div>
+      </div>
+
+      <div class="panel-item">
+        <span class="item-icon">❌</span>
+        <div class="item-text">
+          משחת אנטיביוטיקה לבני אדם (Neosporin)
+          <div class="item-warn">רעיל לחתולים! Toxic to cats!</div>
+        </div>
+      </div>
+
+      <div class="panel-item">
+        <span class="item-icon">❌</span>
+        <div class="item-text">
+          שמן זית / תרופות אנושיות
+          <div class="item-warn">ללא אישור רופא | Never without vet approval</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 2: TIMELINE -->
+  <div class="timeline-section">
+    <div class="section-label">
+      <span class="dot"></span>
+      חלון הזמן הקריטי &nbsp;|&nbsp; Critical Time Window
+    </div>
+    <div class="timeline-inner">
+      <div class="tl-segment tl-green">
+        <span class="tl-time">⏰ 0–6 שעות</span>
+        <div class="tl-arrow">↓</div>
+        <div class="tl-desc">ניתן לסגור<br>בתפרים<br><em style="font-size:9px">Can suture ✅</em></div>
+      </div>
+      <div class="tl-segment tl-yellow">
+        <span class="tl-time">⏰ 6–12 שעות</span>
+        <div class="tl-arrow">↓</div>
+        <div class="tl-desc">אולי ניתן<br>תלוי בזיהום<br><em style="font-size:9px">Depends on infection</em></div>
+      </div>
+      <div class="tl-segment tl-red">
+        <span class="tl-time">⏰ מעל 12 שעות</span>
+        <div class="tl-arrow">↓</div>
+        <div class="tl-desc">לרוב לא ניתן<br>לתפור — ריפוי פתוח<br><em style="font-size:9px">Usually open healing</em></div>
+      </div>
+    </div>
+    <div class="timeline-cta">
+      ⚡ פצע עמוק = ללכת לרופא תוך שעות, לא ימים! &nbsp;|&nbsp; Deep wound = hours, not days!
+    </div>
+  </div>
+
+  <!-- SECTION 3+4: TWO COLUMNS -->
+  <div class="two-col">
+
+    <!-- EMERGENCY -->
+    <div class="emergency-section">
+      <div class="section-label">
+        <span class="dot"></span>
+        מתי לרופא — מיד! &nbsp;|&nbsp; Go to Vet NOW
+      </div>
+
+      <div class="emerg-item">
+        <span class="emerg-icon">🚨</span>
+        <div>
+          <div class="emerg-text">דימום שלא נעצר אחרי 10 דקות</div>
+          <div class="emerg-sub">Bleeding not stopping after 10 min</div>
+        </div>
+      </div>
+
+      <div class="emerg-item">
+        <span class="emerg-icon">🚨</span>
+        <div>
+          <div class="emerg-text">פצע עמוק / רחב / בעצם</div>
+          <div class="emerg-sub">Deep / wide / near bone</div>
+        </div>
+      </div>
+
+      <div class="emerg-item">
+        <span class="emerg-icon">🚨</span>
+        <div>
+          <div class="emerg-text">פצע בעין / פה / בית חזה / בטן</div>
+          <div class="emerg-sub">Eye, mouth, chest, or abdomen</div>
+        </div>
+      </div>
+
+      <div class="emerg-item">
+        <span class="emerg-icon">🚨</span>
+        <div>
+          <div class="emerg-text"><strong>נשיכה מחיה אחרת</strong></div>
+          <div class="emerg-sub">נראה קטן אבל עמוק! Looks small, goes deep!</div>
+        </div>
+      </div>
+
+      <div class="emerg-item">
+        <span class="emerg-icon">🚨</span>
+        <div>
+          <div class="emerg-text">חום, נפיחות, ריח אחרי 24–48 שעות</div>
+          <div class="emerg-sub">Fever, swelling, odor after 24–48h</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFECTION SIGNS -->
+    <div class="infection-section">
+      <div class="section-label">
+        <span class="dot"></span>
+        סימני זיהום — לשים לב! &nbsp;|&nbsp; Infection Signs
+      </div>
+
+      <div class="inf-item">
+        <span class="inf-icon">🔴</span>
+        <div>
+          <div>אדמומיות גוברת מסביב לפצע</div>
+          <div style="font-size:10px;color:#999;">Spreading redness</div>
+        </div>
+      </div>
+
+      <div class="inf-item">
+        <span class="inf-icon">🔴</span>
+        <div>
+          <div>נפיחות שגדלה</div>
+          <div style="font-size:10px;color:#999;">Increasing swelling</div>
+        </div>
+      </div>
+
+      <div class="inf-item">
+        <span class="inf-icon">🔴</span>
+        <div>
+          <div>חום מקומי באזור הפצע</div>
+          <div style="font-size:10px;color:#999;">Local warmth / heat</div>
+        </div>
+      </div>
+
+      <div class="inf-item">
+        <span class="inf-icon">💧</span>
+        <div>
+          <div>הפרשה ירוקה / צהובה (מוגלה)</div>
+          <div style="font-size:10px;color:#999;">Green/yellow discharge (pus)</div>
+        </div>
+      </div>
+
+      <div class="inf-item">
+        <span class="inf-icon">🤢</span>
+        <div>
+          <div>ריח רע מהפצע</div>
+          <div style="font-size:10px;color:#999;">Foul odor from wound</div>
+        </div>
+      </div>
+
+      <div style="margin-top:10px; background:#FFEBEE; border-radius:8px; padding:8px 10px; border-right:3px solid #C62828;">
+        <div style="font-size:11px;font-weight:700;color:#B71C1C;">⚠️ כל סימן כזה = ביקור דחוף!</div>
+        <div style="font-size:10px;color:#888;margin-top:2px;">Any of these = urgent vet visit</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 5: KIT -->
+  <div class="kit-section">
+    <div class="section-label">
+      <span class="dot"></span>
+      ערכת עזרה ראשונה ביתית &nbsp;|&nbsp; Home First Aid Kit
+    </div>
+    <div class="kit-grid">
+
+      <div class="kit-item">
+        <span class="kit-icon">🧻</span>
+        גזה סטרילית
+      </div>
+
+      <div class="kit-item">
+        <span class="kit-icon">💧</span>
+        מי מלח סטריליים
+      </div>
+
+      <div class="kit-item">
+        <span class="kit-icon">🎀</span>
+        חבישה גמישה<br>
+        <span style="font-size:9px;font-weight:400;color:#555;">(Vet Wrap)</span>
+      </div>
+
+      <div class="kit-item">
+        <span class="kit-icon">✂️</span>
+        מספריים ופינצטה
+      </div>
+
+      <div class="kit-item">
+        <span class="kit-icon">🔵</span>
+        קולר אליזבתי<br>
+        <span style="font-size:9px;font-weight:400;color:#555;">(גדלים שונים)</span>
+      </div>
+
+      <div class="kit-item kit-highlight">
+        <span class="kit-icon">📞</span>
+        מספר המרפאה!<br>
+        <span style="font-size:10px;font-weight:700;">03-5513649</span>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /body-wrap -->
+
+<!-- FOOTER -->
+<div class="stripe"></div>
+<div class="footer">
+  <div class="footer-brand">🐾 Pet Care — ד״ר גיל קרן</div>
+  <span>בת ים</span>
+  <span class="footer-divider">|</span>
+  <span>טלפון: 03-5513649</span>
+  <span class="footer-divider">|</span>
+  <span>חירום: 03-5513649</span>
+  <span class="footer-divider">|</span>
+  <span style="font-size:10px;opacity:0.8;">Home Wound Care Guide · Not a substitute for veterinary care</span>
+</div>
+
+</body>
+</html>

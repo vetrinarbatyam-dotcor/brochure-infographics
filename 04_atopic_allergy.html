@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=794px">
+<title>אלרגיה אטופית - Pet Care</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  @media print {
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    body {
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+  }
+
+  body {
+    font-family: 'Segoe UI', 'Arial', 'Helvetica Neue', sans-serif;
+    background: #f5f5f5;
+    direction: rtl;
+    width: 794px;
+    margin: 0 auto;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 40%, #4CAF50 100%);
+    padding: 28px 36px 22px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: -40px;
+    width: 180px;
+    height: 180px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    left: 100px;
+    width: 220px;
+    height: 220px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .header-text {
+    flex: 1;
+  }
+
+  .clinic-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    padding: 8px 14px;
+    text-align: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .clinic-badge .clinic-name {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: block;
+  }
+
+  .clinic-badge .clinic-sub {
+    color: rgba(255,255,255,0.75);
+    font-size: 10px;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .header-icon {
+    font-size: 52px;
+    line-height: 1;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .header h1 {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 1.15;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+
+  .header h1 span.en {
+    display: block;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 1px;
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  .header-subtitle {
+    margin-top: 10px;
+    background: rgba(255,255,255,0.12);
+    border-right: 3px solid #A5D6A7;
+    padding: 7px 12px;
+    border-radius: 0 6px 6px 0;
+    color: #E8F5E9;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  /* ===== MAIN CONTENT ===== */
+  .content {
+    padding: 18px 28px 14px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  /* ===== SECTION TITLE ===== */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .section-title .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #4CAF50;
+    flex-shrink: 0;
+  }
+
+  .section-title h2 {
+    color: #1B5E20;
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .section-title h2 span.en {
+    font-size: 10px;
+    font-weight: 400;
+    color: #81C784;
+    margin-right: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to left, transparent, #C8E6C9);
+  }
+
+  /* ===== SECTION 1: TRIGGERS ===== */
+  .triggers-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+  }
+
+  .trigger-card {
+    background: #E8F5E9;
+    border: 1.5px solid #C8E6C9;
+    border-radius: 10px;
+    padding: 10px 6px;
+    text-align: center;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .trigger-card .emoji {
+    font-size: 22px;
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .trigger-card .label-he {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #1B5E20;
+    display: block;
+    line-height: 1.3;
+  }
+
+  .trigger-card .label-en {
+    font-size: 9px;
+    color: #66BB6A;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .trigger-card .badge {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    background: #4CAF50;
+    color: white;
+    font-size: 8px;
+    padding: 1px 5px;
+    border-radius: 8px;
+    font-weight: 700;
+  }
+
+  .trigger-card .badge.year {
+    background: #388E3C;
+  }
+
+  /* ===== SECTION 2 & 3 ROW ===== */
+  .row-2col {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 14px;
+  }
+
+  /* ===== SECTION 2: CLINICAL SIGNS ===== */
+  .clinical-box {
+    background: #F9FBE7;
+    border: 1.5px solid #DCE775;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .body-diagram {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 4px;
+  }
+
+  .sign-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    background: #fff;
+    border-radius: 8px;
+    padding: 7px 9px;
+    border-right: 3px solid #8BC34A;
+  }
+
+  .sign-item .sign-emoji {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .sign-item .sign-text .he {
+    font-size: 11px;
+    font-weight: 700;
+    color: #33691E;
+    display: block;
+  }
+
+  .sign-item .sign-text .desc {
+    font-size: 9.5px;
+    color: #558B2F;
+    display: block;
+    line-height: 1.3;
+    margin-top: 1px;
+  }
+
+  .sign-item.full-width {
+    grid-column: 1 / -1;
+  }
+
+  /* ===== SECTION 3: KEY FEATURES ===== */
+  .features-box {
+    background: #E8F5E9;
+    border: 1.5px solid #A5D6A7;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+
+  .feature-list {
+    list-style: none;
+    margin-top: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 11px;
+    color: #1B5E20;
+    line-height: 1.4;
+  }
+
+  .feature-list li .bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #4CAF50;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .breed-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+    margin-right: 13px;
+  }
+
+  .breed-tag {
+    background: #C8E6C9;
+    color: #1B5E20;
+    font-size: 9px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+
+  .warning-box {
+    background: #FFF3E0;
+    border: 1.5px solid #FFB74D;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .warning-box .warn-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .warning-box .warn-text {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #E65100;
+    line-height: 1.35;
+  }
+
+  /* ===== SECTION 4: DIAGNOSIS ===== */
+  .diagnosis-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .diag-step {
+    flex: 1;
+    background: #F1F8E9;
+    border: 1.5px solid #C5E1A5;
+    border-radius: 10px;
+    padding: 10px 12px;
+    position: relative;
+    padding-top: 22px;
+  }
+
+  .diag-step .step-num {
+    position: absolute;
+    top: -10px;
+    right: 12px;
+    background: #4CAF50;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  .diag-step h3 {
+    font-size: 11px;
+    font-weight: 700;
+    color: #1B5E20;
+    margin-bottom: 4px;
+  }
+
+  .diag-step p {
+    font-size: 10px;
+    color: #33691E;
+    line-height: 1.45;
+  }
+
+  /* ===== SECTION 5: TREATMENT ===== */
+  .treatment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .treatment-box {
+    border-radius: 12px;
+    padding: 13px 13px 12px;
+    border: 2px solid;
+  }
+
+  .treatment-box.meds {
+    background: #E3F2FD;
+    border-color: #90CAF9;
+  }
+
+  .treatment-box.immuno {
+    background: #F3E5F5;
+    border-color: #CE93D8;
+  }
+
+  .treatment-box.maintain {
+    background: #E8F5E9;
+    border-color: #A5D6A7;
+  }
+
+  .treatment-box .tx-header {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+
+  .treatment-box .tx-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .treatment-box .tx-title-he {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #1B5E20;
+    display: block;
+  }
+
+  .treatment-box .tx-title-en {
+    font-size: 9px;
+    color: #81C784;
+    display: block;
+  }
+
+  .treatment-box.meds .tx-title-he { color: #0D47A1; }
+  .treatment-box.meds .tx-title-en { color: #90CAF9; }
+  .treatment-box.immuno .tx-title-he { color: #4A148C; }
+  .treatment-box.immuno .tx-title-en { color: #CE93D8; }
+
+  .tx-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .tx-items li {
+    font-size: 10.5px;
+    color: #333;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    line-height: 1.35;
+  }
+
+  .tx-items li::before {
+    content: '▸';
+    color: #4CAF50;
+    flex-shrink: 0;
+    font-size: 9px;
+    margin-top: 1px;
+  }
+
+  .treatment-box.meds .tx-items li::before { color: #1976D2; }
+  .treatment-box.immuno .tx-items li::before { color: #7B1FA2; }
+
+  .tx-items li .item-en {
+    color: #9E9E9E;
+    font-size: 9px;
+    display: block;
+    font-style: italic;
+  }
+
+  .tx-highlight {
+    background: rgba(76, 175, 80, 0.12);
+    border-radius: 5px;
+    padding: 3px 6px;
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #2E7D32;
+    margin-top: 5px;
+    text-align: center;
+  }
+
+  .treatment-box.immuno .tx-highlight {
+    background: rgba(123, 31, 162, 0.1);
+    color: #4A148C;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 60%, #388E3C 100%);
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-paw {
+    font-size: 26px;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.2));
+  }
+
+  .footer-info {
+    color: #fff;
+  }
+
+  .footer-info .main-name {
+    font-size: 14px;
+    font-weight: 800;
+    display: block;
+    letter-spacing: 0.3px;
+  }
+
+  .footer-info .sub-name {
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    display: block;
+    margin-top: 1px;
+  }
+
+  .footer-contact {
+    text-align: left;
+    color: #fff;
+  }
+
+  .footer-contact .phone {
+    font-size: 16px;
+    font-weight: 800;
+    display: block;
+    letter-spacing: 1px;
+    direction: ltr;
+    text-align: left;
+  }
+
+  .footer-contact .city {
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    display: block;
+    text-align: left;
+    margin-top: 2px;
+  }
+
+  .footer-divider {
+    width: 1px;
+    height: 36px;
+    background: rgba(255,255,255,0.25);
+  }
+
+  .footer-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 5px 14px;
+    color: rgba(255,255,255,0.9);
+    font-size: 10px;
+    text-align: center;
+  }
+
+  .footer-badge .badge-main {
+    font-weight: 700;
+    display: block;
+    font-size: 11px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="header-text">
+        <span class="header-icon">🐾</span>
+        <h1>
+          אלרגיה אטופית (סביבתית)
+          <span class="en">Atopic Dermatitis</span>
+        </h1>
+        <div class="header-subtitle">
+          אלרגיה לחומרים בסביבה &mdash; מחלה כרונית שניתנת לניהול
+        </div>
+      </div>
+      <div class="clinic-badge">
+        <span class="clinic-name">Pet Care</span>
+        <span class="clinic-sub">ד״ר גיל קרן</span>
+        <span class="clinic-sub">בת ים</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="content">
+
+    <!-- SECTION 1: TRIGGERS -->
+    <div>
+      <div class="section-title">
+        <div class="dot"></div>
+        <h2>גורמים מחוללים <span class="en">Triggers</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="triggers-grid">
+        <div class="trigger-card">
+          <span class="badge">עונתי</span>
+          <span class="emoji">🌸</span>
+          <span class="label-he">אבקנים פרחים</span>
+          <span class="label-en">Pollen</span>
+        </div>
+        <div class="trigger-card">
+          <span class="badge year">כל השנה</span>
+          <span class="emoji">🏠</span>
+          <span class="label-he">קרדית אבק</span>
+          <span class="label-en">Dust Mites</span>
+        </div>
+        <div class="trigger-card">
+          <span class="emoji">🍄</span>
+          <span class="label-he">עובש</span>
+          <span class="label-en">Mold</span>
+        </div>
+        <div class="trigger-card">
+          <span class="badge">עונתי</span>
+          <span class="emoji">🌿</span>
+          <span class="label-he">עשב ועצים</span>
+          <span class="label-en">Grass &amp; Trees</span>
+        </div>
+        <div class="trigger-card">
+          <span class="emoji">🐦</span>
+          <span class="label-he">נוצות ציפורים</span>
+          <span class="label-en">Feathers</span>
+        </div>
+        <div class="trigger-card">
+          <span class="emoji">🐱</span>
+          <span class="label-he">קשקשי חתול</span>
+          <span class="label-en">Dander</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW: CLINICAL SIGNS + KEY FEATURES -->
+    <div class="row-2col">
+
+      <!-- SECTION 2: CLINICAL SIGNS -->
+      <div class="clinical-box">
+        <div class="section-title">
+          <div class="dot"></div>
+          <h2>סימנים קליניים <span class="en">Clinical Signs</span></h2>
+          <div class="section-line"></div>
+        </div>
+        <div class="body-diagram">
+          <div class="sign-item">
+            <span class="sign-emoji">👁️</span>
+            <div class="sign-text">
+              <span class="he">עיניים</span>
+              <span class="desc">הפרשה, גרד, אדמומיות</span>
+            </div>
+          </div>
+          <div class="sign-item">
+            <span class="sign-emoji">👂</span>
+            <div class="sign-text">
+              <span class="he">אוזניים</span>
+              <span class="desc">זיהומים חוזרים, הפרשה</span>
+            </div>
+          </div>
+          <div class="sign-item">
+            <span class="sign-emoji">😣</span>
+            <div class="sign-text">
+              <span class="he">פנים</span>
+              <span class="desc">גרד, שפשוף בשטיחים</span>
+            </div>
+          </div>
+          <div class="sign-item">
+            <span class="sign-emoji">🔴</span>
+            <div class="sign-text">
+              <span class="he">בטן ומפשעה</span>
+              <span class="desc">אדמומיות, גרד, פריחה</span>
+            </div>
+          </div>
+          <div class="sign-item full-width">
+            <span class="sign-emoji">🐾</span>
+            <div class="sign-text">
+              <span class="he">כפות הרגליים</span>
+              <span class="desc">ליקוק כפייתי, כתמים חומים-ורודים בין האצבעות, נפיחות</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: KEY FEATURES -->
+      <div class="features-box">
+        <div class="section-title">
+          <div class="dot"></div>
+          <h2>מאפיינים חשובים <span class="en">Key Features</span></h2>
+          <div class="section-line"></div>
+        </div>
+        <ul class="feature-list">
+          <li>
+            <div class="bullet"></div>
+            <span>מתחיל בד"כ בגיל <strong>1–3 שנים</strong></span>
+          </li>
+          <li>
+            <div class="bullet"></div>
+            <span>
+              <strong>גזעים בסיכון גבוה:</strong>
+              <div class="breed-tags">
+                <span class="breed-tag">לברדור</span>
+                <span class="breed-tag">גולדן</span>
+                <span class="breed-tag">בולדוג</span>
+                <span class="breed-tag">שיצו</span>
+                <span class="breed-tag">פודל</span>
+                <span class="breed-tag">דלמטי</span>
+              </div>
+            </span>
+          </li>
+          <li>
+            <div class="bullet"></div>
+            <span><strong>עונתי בהתחלה</strong> ← הופך לכל השנה עם הזמן</span>
+          </li>
+          <li>
+            <div class="bullet"></div>
+            <span>החמרות נפוצות באביב ובסתיו</span>
+          </li>
+          <li>
+            <div class="bullet"></div>
+            <span>לרוב מלווה בזיהומים משניים (חיידק/פטרייה)</span>
+          </li>
+        </ul>
+        <div class="warning-box">
+          <span class="warn-icon">⚠️</span>
+          <span class="warn-text">לא ניתן לריפוי מלא &mdash; המטרה היא <u>ניהול</u> ושיפור איכות חיים!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: DIAGNOSIS -->
+    <div>
+      <div class="section-title">
+        <div class="dot"></div>
+        <h2>אבחנה <span class="en">Diagnosis</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="diagnosis-row">
+        <div class="diag-step">
+          <div class="step-num">1</div>
+          <h3>הוצאת גורמים אחרים</h3>
+          <p>שלילת פרעושים (FAD), אלרגיה למזון, סיבות טפילות, מחלות עור אחרות</p>
+        </div>
+        <div class="diag-step">
+          <div class="step-num">2</div>
+          <h3>קריטריוני פרלי</h3>
+          <p>סט קריטריונים קליניים לאבחון אטופי על פי תמונה ואנמנזה</p>
+        </div>
+        <div class="diag-step">
+          <div class="step-num">3</div>
+          <h3>בדיקת אלרגן</h3>
+          <p>IDST (תוך-עורי) או בדיקת נוגדנים בדם (Serology) — לזיהוי האלרגן הספציפי</p>
+        </div>
+        <div class="diag-step">
+          <div class="step-num">4</div>
+          <h3>תגובה לטיפול</h3>
+          <p>שיפור עם תרופות אנטי-אלרגיות תומכת את האבחנה</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: TREATMENT -->
+    <div>
+      <div class="section-title">
+        <div class="dot"></div>
+        <h2>אפשרויות טיפול <span class="en">Treatment Options</span></h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="treatment-grid">
+
+        <!-- MEDICATIONS -->
+        <div class="treatment-box meds">
+          <div class="tx-header">
+            <span class="tx-icon">💊</span>
+            <div>
+              <span class="tx-title-he">תרופות</span>
+              <span class="tx-title-en">Medications</span>
+            </div>
+          </div>
+          <ul class="tx-items">
+            <li>
+              <div>
+                אפוקוול
+                <span class="item-en">Apoquel (oclacitinib)</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                סיקלוספורין
+                <span class="item-en">Cyclosporine / Atopica</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                קורטיקוסטרואידים
+                <span class="item-en">Prednisolone (לטווח קצר)</span>
+              </div>
+            </li>
+            <li>
+              <div>
+                ציטפוינט
+                <span class="item-en">Cytopoint (injection)</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- IMMUNOTHERAPY -->
+        <div class="treatment-box immuno">
+          <div class="tx-header">
+            <span class="tx-icon">💉</span>
+            <div>
+              <span class="tx-title-he">אימונותרפיה</span>
+              <span class="tx-title-en">Allergen Immunotherapy</span>
+            </div>
+          </div>
+          <ul class="tx-items">
+            <li>"חיסון אלרגיה" מותאם אישית</li>
+            <li>זריקות תת-עוריות תדיריות</li>
+            <li>טיפות תת-לשוניות (SLIT)</li>
+            <li>מחזור טיפול של 12–18 חודש</li>
+          </ul>
+          <div class="tx-highlight">הטיפול הטוב ביותר לטווח ארוך ✓</div>
+        </div>
+
+        <!-- MAINTENANCE -->
+        <div class="treatment-box maintain">
+          <div class="tx-header">
+            <span class="tx-icon">🛁</span>
+            <div>
+              <span class="tx-title-he">תחזוקה יומית</span>
+              <span class="tx-title-en">Maintenance Care</span>
+            </div>
+          </div>
+          <ul class="tx-items">
+            <li>שמפו היפואלרגני כל 1–2 שבועות</li>
+            <li>אומגה 3 — תוסף יומי לעור</li>
+            <li>ניקוי כפות אחרי כל טיול</li>
+            <li>סינון אוויר בבית (HEPA)</li>
+            <li>שינוי מצעים תכוף</li>
+          </ul>
+          <div class="tx-highlight">מפחית גירויים ומאריך רמיסיות ✓</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">
+      <span class="footer-paw">🐾</span>
+      <div class="footer-info">
+        <span class="main-name">Pet Care</span>
+        <span class="sub-name">ד״ר גיל קרן | מרפאה וטרינרית</span>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-badge">
+      <span class="badge-main">בת ים</span>
+      <span>דרמטולוגיה וטרינרית</span>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-contact">
+      <span class="phone" dir="ltr">03-5513649</span>
+      <span class="city">Bat Yam, Israel</span>
+    </div>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>

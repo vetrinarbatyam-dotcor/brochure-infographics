@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>כשהורמונים פוגעים בעור | Hormonal Skin Disease</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Arial Hebrew', 'Heebo', Arial, sans-serif;
+    background: #FCE4EC;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(173, 20, 87, 0.22);
+    border-radius: 4px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #880E4F 0%, #AD1457 55%, #C2185B 100%);
+    padding: 32px 40px 24px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50px; left: -50px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .header-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .header-icon {
+    font-size: 52px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+    flex-shrink: 0;
+  }
+  .header-text { flex: 1; }
+  .header-he {
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .header-en {
+    font-size: 13px;
+    color: rgba(255,255,255,0.82);
+    margin-top: 4px;
+    font-style: italic;
+    letter-spacing: 0.3px;
+  }
+  .header-badge {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    padding: 5px 14px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  /* ── KEY MESSAGE ── */
+  .key-message {
+    background: linear-gradient(135deg, #FCE4EC 0%, #F8BBD0 100%);
+    border-right: 5px solid #AD1457;
+    margin: 18px 28px 14px 28px;
+    padding: 14px 18px 14px 14px;
+    border-radius: 0 10px 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .key-message-icon {
+    font-size: 30px;
+    flex-shrink: 0;
+  }
+  .key-message-text {
+    font-size: 16.5px;
+    font-weight: 800;
+    color: #880E4F;
+    line-height: 1.35;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #AD1457;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0 28px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-title::before {
+    content: '';
+    display: block;
+    width: 4px;
+    height: 16px;
+    background: #AD1457;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ── DISEASE CARDS ROW ── */
+  .cards-row {
+    display: flex;
+    gap: 14px;
+    padding: 0 28px;
+    margin-bottom: 14px;
+  }
+
+  .disease-card {
+    flex: 1;
+    border-radius: 12px;
+    padding: 16px 15px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Hypothyroid — blue */
+  .card-hypo {
+    background: linear-gradient(160deg, #E3F2FD 0%, #BBDEFB 100%);
+    border: 2px solid #1976D2;
+  }
+  .card-hypo .card-accent { color: #1565C0; }
+  .card-hypo .card-header-bar { background: #1976D2; }
+  .card-hypo .symptom-dot { background: #1976D2; }
+  .card-hypo .diag-box { background: rgba(25,118,210,0.1); border-color: #1976D2; color: #0D47A1; }
+
+  /* Cushing — orange */
+  .card-cushing {
+    background: linear-gradient(160deg, #FFF3E0 0%, #FFE0B2 100%);
+    border: 2px solid #E65100;
+  }
+  .card-cushing .card-accent { color: #BF360C; }
+  .card-cushing .card-header-bar { background: #E65100; }
+  .card-cushing .symptom-dot { background: #E65100; }
+  .card-cushing .diag-box { background: rgba(230,81,0,0.1); border-color: #E65100; color: #BF360C; }
+
+  .card-header-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+  }
+  .card-header-bar .card-icon { font-size: 20px; }
+  .card-header-bar .card-name-he {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+  }
+  .card-header-bar .card-name-en {
+    font-size: 10px;
+    color: rgba(255,255,255,0.85);
+    font-style: italic;
+  }
+
+  .card-subtitle {
+    font-size: 11.5px;
+    color: #555;
+    margin-bottom: 8px;
+    line-height: 1.4;
+    padding: 0 2px;
+  }
+  .card-subtitle strong {
+    color: #333;
+  }
+
+  .breeds-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 20px;
+    padding: 3px 9px;
+    margin-bottom: 9px;
+    color: #444;
+    font-weight: 600;
+  }
+
+  .symptoms-list {
+    list-style: none;
+    margin-bottom: 10px;
+  }
+  .symptoms-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 11.5px;
+    color: #333;
+    padding: 3px 0;
+    line-height: 1.35;
+  }
+  .symptom-emoji {
+    font-size: 13px;
+    flex-shrink: 0;
+    margin-top: 0px;
+  }
+
+  .diag-box {
+    border: 1.5px solid;
+    border-radius: 8px;
+    padding: 7px 10px;
+    margin-top: 4px;
+  }
+  .diag-box .diag-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+  }
+  .diag-box .diag-val {
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #333;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .table-section {
+    padding: 0 28px;
+    margin-bottom: 14px;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 12px;
+    box-shadow: 0 2px 8px rgba(173,20,87,0.1);
+  }
+  .comparison-table thead tr {
+    background: linear-gradient(135deg, #880E4F, #AD1457);
+  }
+  .comparison-table thead th {
+    color: #fff;
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+  }
+  .comparison-table thead th:not(:first-child) {
+    text-align: center;
+  }
+  .comparison-table tbody tr:nth-child(odd) {
+    background: #fff;
+  }
+  .comparison-table tbody tr:nth-child(even) {
+    background: #FFF5F8;
+  }
+  .comparison-table tbody td {
+    padding: 9px 14px;
+    color: #333;
+    border-bottom: 1px solid #F8BBD0;
+    vertical-align: middle;
+  }
+  .comparison-table tbody td:first-child {
+    font-weight: 700;
+    color: #880E4F;
+    text-align: right;
+  }
+  .comparison-table tbody td:not(:first-child) {
+    text-align: center;
+    font-size: 13px;
+  }
+  .comparison-table tfoot tr {
+    background: #FCE4EC;
+  }
+  .comparison-table tfoot td {
+    padding: 7px 14px;
+    font-size: 10.5px;
+    color: #AD1457;
+    font-style: italic;
+  }
+
+  /* ── GOOD NEWS ── */
+  .good-news-section {
+    padding: 0 28px;
+    margin-bottom: 18px;
+  }
+  .good-news-box {
+    background: linear-gradient(135deg, #E8F5E9 0%, #C8E6C9 100%);
+    border: 2px solid #388E3C;
+    border-radius: 12px;
+    padding: 14px 18px;
+  }
+  .good-news-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #1B5E20;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .good-news-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .good-news-items li {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 12.5px;
+    color: #2E7D32;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+  .good-news-items li::before {
+    content: '✅';
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: linear-gradient(135deg, #880E4F 0%, #AD1457 100%);
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+  .footer-logo {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.3px;
+  }
+  .footer-details {
+    font-size: 11px;
+    color: rgba(255,255,255,0.88);
+    text-align: left;
+  }
+  .footer-phone {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    direction: ltr;
+    display: block;
+    text-align: left;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; padding: 0; }
+    .page {
+      box-shadow: none;
+      border-radius: 0;
+      width: 794px;
+      min-height: 1123px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-icon">⚖️</div>
+      <div class="header-text">
+        <div class="header-he">כשהורמונים פוגעים בעור — תת-תריס וקושינג</div>
+        <div class="header-en">Hormonal Skin Disease — Hypothyroidism &amp; Cushing's Syndrome</div>
+      </div>
+      <div class="header-badge">🔬 אנדוקרינולוגיה</div>
+    </div>
+  </div>
+
+  <!-- KEY MESSAGE -->
+  <div class="key-message">
+    <div class="key-message-icon">🚩</div>
+    <div class="key-message-text">
+      נשירת שיער ללא גרד = דגל אדום הורמונלי — לבדיקת דם!
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section-title">שני מצבים — סימנים דומים</div>
+
+  <div class="cards-row">
+
+    <!-- HYPOTHYROID -->
+    <div class="disease-card card-hypo">
+      <div class="card-header-bar">
+        <div class="card-icon">🔵</div>
+        <div>
+          <div class="card-name-he">תת-פעילות בלוטת התריס</div>
+          <div class="card-name-en">Hypothyroidism</div>
+        </div>
+      </div>
+
+      <div class="card-subtitle">
+        הגוף לא מייצר מספיק <strong>תירוקסין (T4)</strong> — המטבוליזם מואט
+      </div>
+
+      <div class="breeds-tag">🐾 גולדן, לברדור, דוברמן, בוקסר</div>
+
+      <ul class="symptoms-list">
+        <li>
+          <span class="symptom-emoji">🪮</span>
+          <span><strong>נשירה סימטרית</strong> — צדדים, גב, זנב</span>
+        </li>
+        <li>
+          <span class="symptom-emoji">⚖️</span>
+          <span><strong>עלייה במשקל</strong> ללא שינוי תזונה</span>
+        </li>
+        <li>
+          <span class="symptom-emoji">🥱</span>
+          <span><strong>עייפות קיצונית</strong> — אין רצון לזוז</span>
+        </li>
+        <li>
+          <span class="symptom-emoji">❄️</span>
+          <span><strong>רגישות לקור</strong> — מחפש חום</span>
+        </li>
+        <li>
+          <span class="symptom-emoji">🐘</span>
+          <span>עור <strong>עבה ו"מאובן"</strong> — Myxedema</span>
+        </li>
+        <li>
+          <span class="symptom-emoji">🐾</span>
+          <span>כריות רגליים <strong>שמנוניות ועבות</strong></span>
+        </li>
+      </ul>
+
+      <div class="diag-box">
+        <div class="diag-label">🔬 אבחון</div>
+        <div class="diag-val">TSH + T4 — בדיקת דם</div>
+      </div>
+      <div class="diag-box" style="margin-top:6px; background:rgba(25,118,210,0.07); border-color:#1976D2;">
+        <div class="diag-label">💊 טיפול</div>
+        <div class="diag-val">Levothyroxine יומי — לכל החיים</div>
+      </div>
+    </div>
+
+    <!-- CUSHING -->
+    <div class="disease-card card-cushing">
+      <div class="card-header-bar">
+        <div class="card-icon">🟠</div>
+        <div>
+          <div class="card-name-he">קושינג — עודף קורטיזול</div>
+          <div class="card-name-en">Hyperadrenocorticism (Cushing's)</div>
+        </div>
+      </div>
+
+      <div class="card-subtitle">
+        עודף <strong>קורטיזול</strong> (הורמון לחץ) — גורם לשינויים בכל הגוף
+      </div>
+
+      <div class="breeds-tag">🐾 פודל, מלטז, דאשהונד — כלבים מבוגרים</div>
+
+      <ul class="symptoms-list">
+        <li>
+          <span class="symptom-emoji">🍺</span>
+          <span><strong>בטן "תפוחה"</strong> (Pot Belly)</span>
+        </li>
+        <li>
+          <span class="symptom-emoji">💧</span>
+          <span><strong>צמא מוגבר</strong> + השתנה מרובה (PU/PD)</span>
+        </li>
+        <li>
+          <span class="symptom-emoji">😴</span>
+          <span><strong>עייפות</strong> וחולשת שרירים</span>
+        </li>
+        <li>
+          <span class="symptom-emoji">🔴</span>
+          <span>עור <strong>דק כנייר</strong>, שביר — נקרע בקלות</span>
+        </li>
+        <li>
+          <span class="symptom-emoji">🪮</span>
+          <span><strong>נשירה סימטרית</strong> — בטן וצדדים</span>
+        </li>
+        <li>
+          <span class="symptom-emoji">⬛</span>
+          <span><strong>כתמים כהים</strong> (Calcinosis Cutis)</span>
+        </li>
+        <li>
+          <span class="symptom-emoji">🦠</span>
+          <span><strong>זיהומי עור חוזרים</strong></span>
+        </li>
+      </ul>
+
+      <div class="diag-box">
+        <div class="diag-label">🔬 אבחון</div>
+        <div class="diag-val">Low-dose Dex Suppression Test / ACTH Stim</div>
+      </div>
+      <div class="diag-box" style="margin-top:6px; background:rgba(230,81,0,0.07); border-color:#E65100;">
+        <div class="diag-label">💊 טיפול</div>
+        <div class="diag-val">Trilostane / Mitotane</div>
+      </div>
+    </div>
+
+  </div><!-- /cards-row -->
+
+  <!-- SECTION 2 — COMPARISON TABLE -->
+  <div class="section-title">הסימן המשותף — השוואה</div>
+
+  <div class="table-section">
+    <table class="comparison-table">
+      <thead>
+        <tr>
+          <th>סימן</th>
+          <th>🔵 תת-תריס</th>
+          <th>🟠 קושינג</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>נשירת שיער</td>
+          <td>✅ סימטרית</td>
+          <td>✅ סימטרית</td>
+        </tr>
+        <tr>
+          <td>גרד</td>
+          <td>❌ בדרך כלל לא</td>
+          <td>❌ בדרך כלל לא</td>
+        </tr>
+        <tr>
+          <td>שינוי במשקל</td>
+          <td>⬆️ עולה</td>
+          <td>⬆️ עולה (בטן בולטת)</td>
+        </tr>
+        <tr>
+          <td>עייפות</td>
+          <td>✅ קיצונית</td>
+          <td>✅ + חולשת שרירים</td>
+        </tr>
+        <tr>
+          <td>שתייה</td>
+          <td>— רגיל</td>
+          <td>⬆️⬆️ מוגבר מאוד</td>
+        </tr>
+        <tr>
+          <td>מצב עור</td>
+          <td>עבה, myxedema</td>
+          <td>דק, שביר, כתמים כהים</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3">* שני המצבים דורשים בדיקת דם לאבחון מדויק — לא ניתן להבדיל ביניהם על פי מראה בלבד</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <!-- SECTION 3 — GOOD NEWS -->
+  <div class="section-title">החדשות הטובות! 🎉</div>
+
+  <div class="good-news-section">
+    <div class="good-news-box">
+      <div class="good-news-title">🌟 עם טיפול נכון — התמונה משתנה לחלוטין!</div>
+      <ul class="good-news-items">
+        <li>עם טיפול נכון — הפרווה חוזרת תוך <strong>3–6 חודשים</strong></li>
+        <li>חיות המחמד מרגישות <strong>הרבה יותר טוב ואנרגטיות</strong></li>
+        <li>טיפול מוקדם <strong>מונע סיבוכים חמורים</strong> (לב, כליות, זיהומים)</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">🐾 Pet Care</div>
+    <div style="text-align:center; color:rgba(255,255,255,0.85); font-size:11px; font-style:italic;">
+      כל שאלה — אנחנו כאן
+    </div>
+    <div class="footer-details">
+      <span style="color:rgba(255,255,255,0.8); font-size:10.5px;">ד"ר גיל קרן | בת ים</span>
+      <span class="footer-phone">03-5513649</span>
+    </div>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>

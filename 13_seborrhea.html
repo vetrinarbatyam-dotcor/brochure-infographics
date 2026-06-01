@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סבוריאה — קשקשים ועור שמנוני | Seborrhea</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Arial Hebrew', 'David', Arial, sans-serif;
+    background: #B2EBF2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #E0F7FA;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,131,143,0.22);
+    border-radius: 4px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #004D56 0%, #00838F 55%, #00ACC1 100%);
+    padding: 30px 40px 24px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .header-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .header-icon {
+    font-size: 62px;
+    line-height: 1;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.22));
+  }
+
+  .header-text { flex: 1; }
+
+  .header-he {
+    font-size: 32px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.22);
+    line-height: 1.15;
+  }
+
+  .header-en {
+    font-size: 15px;
+    color: rgba(255,255,255,0.82);
+    font-style: italic;
+    margin-top: 3px;
+    letter-spacing: 0.3px;
+  }
+
+  .header-tagline {
+    margin-top: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.5;
+  }
+
+  /* ── BODY ── */
+  .body {
+    padding: 20px 30px 24px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 14.5px;
+    font-weight: 900;
+    color: #004D56;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-bottom: 2.5px solid #00838F;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+  }
+
+  /* ── SECTION 1: Two Type Cards ── */
+  .types-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .type-card {
+    flex: 1;
+    border-radius: 10px;
+    padding: 14px 16px;
+    border: 2px solid transparent;
+  }
+
+  .type-card.sicca {
+    background: #FFF9F0;
+    border-color: #A0785A;
+  }
+
+  .type-card.oleosa {
+    background: #FFFDE7;
+    border-color: #C8A000;
+  }
+
+  .type-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .type-icon {
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  .type-title-he {
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .type-title-he.sicca { color: #7B4F2E; }
+  .type-title-he.oleosa { color: #7A6000; }
+
+  .type-title-en {
+    font-size: 10.5px;
+    font-style: italic;
+    opacity: 0.72;
+    margin-top: 1px;
+  }
+
+  .type-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .type-list li {
+    font-size: 12.5px;
+    color: #333;
+    padding-right: 16px;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .type-list li::before {
+    content: '◆';
+    position: absolute;
+    right: 0;
+    font-size: 7px;
+    top: 4px;
+    color: #00838F;
+  }
+
+  .mixed-banner {
+    background: linear-gradient(90deg, #A0785A22 0%, #00838F18 50%, #C8A00022 100%);
+    border: 1.5px dashed #00838F;
+    border-radius: 8px;
+    padding: 9px 16px;
+    text-align: center;
+    font-size: 12.5px;
+    color: #004D56;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  /* ── SECTION 2: Primary vs Secondary ── */
+  .primary-secondary-row {
+    display: flex;
+    gap: 12px;
+  }
+
+  .ps-card {
+    flex: 1;
+    border-radius: 10px;
+    padding: 13px 15px;
+  }
+
+  .ps-card.primary {
+    background: #E3F2FD;
+    border: 2px solid #1976D2;
+  }
+
+  .ps-card.secondary {
+    background: #FCE4EC;
+    border: 2px solid #C62828;
+  }
+
+  .ps-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 9px;
+  }
+
+  .ps-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #fff;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .ps-dot.blue { background: #1976D2; }
+  .ps-dot.red  { background: #C62828; }
+
+  .ps-title-he {
+    font-size: 14px;
+    font-weight: 900;
+  }
+
+  .ps-title-he.blue { color: #0D47A1; }
+  .ps-title-he.red  { color: #B71C1C; }
+
+  .ps-title-en {
+    font-size: 10px;
+    font-style: italic;
+    opacity: 0.7;
+    margin-top: 1px;
+  }
+
+  .ps-body {
+    font-size: 12px;
+    color: #333;
+    line-height: 1.55;
+  }
+
+  .ps-body .sub {
+    font-size: 11px;
+    color: #555;
+    margin-top: 3px;
+  }
+
+  .ps-note {
+    margin-top: 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 5px;
+    padding: 5px 10px;
+    text-align: center;
+  }
+
+  .ps-note.blue {
+    background: #BBDEFB;
+    color: #0D47A1;
+  }
+
+  .ps-note.red {
+    background: #FFCDD2;
+    color: #B71C1C;
+  }
+
+  .causes-list {
+    list-style: none;
+    margin-top: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .causes-list li {
+    font-size: 12px;
+    color: #444;
+    padding-right: 14px;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .causes-list li::before {
+    content: '▸';
+    position: absolute;
+    right: 0;
+    color: #C62828;
+    font-size: 9px;
+    top: 3px;
+  }
+
+  /* ── SECTION 3: Diagnosis Steps ── */
+  .steps-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+  }
+
+  .step-box {
+    flex: 1;
+    background: #fff;
+    border: 1.5px solid #B2EBF2;
+    border-radius: 9px;
+    padding: 11px 10px;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-num {
+    width: 26px;
+    height: 26px;
+    background: #00838F;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 7px auto;
+  }
+
+  .step-text {
+    font-size: 11.5px;
+    color: #004D56;
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  .step-sub {
+    font-size: 10.5px;
+    color: #666;
+    margin-top: 3px;
+    font-style: italic;
+    line-height: 1.35;
+  }
+
+  /* ── SECTION 4: Treatment 4 columns ── */
+  .treatment-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .treat-card {
+    flex: 1;
+    background: #fff;
+    border-radius: 10px;
+    border-top: 4px solid #00838F;
+    padding: 12px 10px;
+    box-shadow: 0 2px 8px rgba(0,131,143,0.10);
+  }
+
+  .treat-icon {
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .treat-title {
+    font-size: 13px;
+    font-weight: 900;
+    color: #004D56;
+    text-align: center;
+    margin-bottom: 7px;
+    border-bottom: 1px solid #E0F7FA;
+    padding-bottom: 5px;
+  }
+
+  .treat-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .treat-list li {
+    font-size: 11px;
+    color: #333;
+    padding-right: 12px;
+    position: relative;
+    line-height: 1.4;
+  }
+
+  .treat-list li::before {
+    content: '•';
+    position: absolute;
+    right: 0;
+    color: #00838F;
+    font-weight: 900;
+  }
+
+  .treat-highlight {
+    margin-top: 7px;
+    background: #E0F7FA;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #004D56;
+    text-align: center;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: linear-gradient(90deg, #004D56 0%, #00838F 100%);
+    padding: 11px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+
+  .footer-text {
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.92);
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  .footer-logo {
+    font-size: 18px;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: none; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; min-height: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-icon">❄️</div>
+      <div class="header-text">
+        <div class="header-he">סבוריאה — קשקשים ועור שמנוני</div>
+        <div class="header-en">Seborrhea — Flaky &amp; Greasy Skin</div>
+        <div class="header-tagline">הפרעה בייצור שומן העור — גורמת לקשקשים, ריח ועור מגורה</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- SECTION 1 -->
+    <div>
+      <div class="section-title">שני סוגי סבוריאה</div>
+      <div class="types-row">
+
+        <!-- DRY -->
+        <div class="type-card sicca">
+          <div class="type-card-header">
+            <div class="type-icon">🟤</div>
+            <div>
+              <div class="type-title-he sicca">סבוריאה יבשה</div>
+              <div class="type-title-en">Seborrhea Sicca</div>
+            </div>
+          </div>
+          <ul class="type-list">
+            <li>קשקשים לבנים-אפורים יבשים</li>
+            <li>עור סדוק ומתקלף</li>
+            <li>שיער עמום ויבש</li>
+            <li>דומה לקשקש אנושי</li>
+          </ul>
+        </div>
+
+        <!-- OILY -->
+        <div class="type-card oleosa">
+          <div class="type-card-header">
+            <div class="type-icon">🟡</div>
+            <div>
+              <div class="type-title-he oleosa">סבוריאה שמנונית</div>
+              <div class="type-title-en">Seborrhea Oleosa</div>
+            </div>
+          </div>
+          <ul class="type-list">
+            <li>עור מבריק, שמנוני, דביק</li>
+            <li>שיער מגובש ומצומד</li>
+            <li>ריח "מחסן ישן" אופייני</li>
+            <li>קרקע פורייה למלסציה</li>
+          </ul>
+        </div>
+
+      </div>
+      <div class="mixed-banner">
+        ⚡ סבוריאה מעורבת — שתי הצורות יחד (הנפוצה ביותר!)
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div>
+      <div class="section-title">ראשונית מול משנית</div>
+      <div class="primary-secondary-row">
+
+        <!-- PRIMARY -->
+        <div class="ps-card primary">
+          <div class="ps-card-header">
+            <div class="ps-dot blue">ר׳</div>
+            <div>
+              <div class="ps-title-he blue">סבוריאה ראשונית</div>
+              <div class="ps-title-en">Primary Seborrhea</div>
+            </div>
+          </div>
+          <div class="ps-body">
+            גנטית — הגוף מייצר יותר מדי שומן עור
+            <div class="sub">גזעים נפגעים:</div>
+            <div class="sub">קוקר ספניאל (מאוד!), באסט האונד,<br>שפי, קינג צ׳ארלס ספניאל</div>
+          </div>
+          <div class="ps-note blue">ניהול לכל החיים — לא ניתן לריפוי</div>
+        </div>
+
+        <!-- SECONDARY -->
+        <div class="ps-card secondary">
+          <div class="ps-card-header">
+            <div class="ps-dot red">מ׳</div>
+            <div>
+              <div class="ps-title-he red">סבוריאה משנית — הנפוצה!</div>
+              <div class="ps-title-en">Secondary Seborrhea</div>
+            </div>
+          </div>
+          <div class="ps-body">
+            תוצאה של מחלה אחרת — גורמים שכיחים:
+            <ul class="causes-list">
+              <li>אלרגיה — הנפוצה ביותר!</li>
+              <li>תת-בלוטת תריס (Hypothyroid)</li>
+              <li>קושינג (Cushing's)</li>
+              <li>מלסציה</li>
+              <li>תזונה לקויה</li>
+            </ul>
+          </div>
+          <div class="ps-note red">לטפל בגורם = סבוריאה משתפרת!</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div>
+      <div class="section-title">אבחון</div>
+      <div class="steps-row">
+
+        <div class="step-box">
+          <div class="step-num">1</div>
+          <div class="step-text">בדיקת עור ופרווה</div>
+          <div class="step-sub">ויזואלי + מישוש</div>
+        </div>
+
+        <div class="step-box">
+          <div class="step-num">2</div>
+          <div class="step-text">ציטולוגיה</div>
+          <div class="step-sub">לשלול מלסציה ובקטריה</div>
+        </div>
+
+        <div class="step-box">
+          <div class="step-num">3</div>
+          <div class="step-text">בדיקות דם</div>
+          <div class="step-sub">T4, קורטיזול, כימיה כללית</div>
+        </div>
+
+        <div class="step-box">
+          <div class="step-num">4</div>
+          <div class="step-text">ניסיון טיפולי</div>
+          <div class="step-sub">תגובה לשמפו + תוספים</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div>
+      <div class="section-title">ניהול וטיפול</div>
+      <div class="treatment-row">
+
+        <!-- SHAMPOO -->
+        <div class="treat-card">
+          <span class="treat-icon">🛁</span>
+          <div class="treat-title">שמפו רפואי</div>
+          <ul class="treat-list">
+            <li>Selenium / Sulfur — לשמנונית</li>
+            <li>Salicylic Acid — ליבשה</li>
+            <li>Oatmeal + Ceramide — שמירת לחות</li>
+          </ul>
+          <div class="treat-highlight">10 דק׳ השהיה — חובה!</div>
+        </div>
+
+        <!-- OMEGA -->
+        <div class="treat-card">
+          <span class="treat-icon">🐟</span>
+          <div class="treat-title">אומגה-3</div>
+          <ul class="treat-list">
+            <li>תוסף יומי לשיפור שכבת השומן</li>
+            <li>דג, פשתן, כמוסות</li>
+          </ul>
+          <div class="treat-highlight">6–12 שבועות עד לאפקט</div>
+        </div>
+
+        <!-- VITAMINS -->
+        <div class="treat-card">
+          <span class="treat-icon">💊</span>
+          <div class="treat-title">ויטמינים A / E</div>
+          <ul class="treat-list">
+            <li>תמיכה בבנייה מחדש של העור</li>
+            <li>ייצוב שכבת הקרן</li>
+            <li>ברוב התכשירים לעור</li>
+          </ul>
+          <div class="treat-highlight">חלק מפרוטוקול שמנוע</div>
+        </div>
+
+        <!-- ROOT CAUSE -->
+        <div class="treat-card" style="border-top-color:#C62828;">
+          <span class="treat-icon">🔍</span>
+          <div class="treat-title" style="color:#B71C1C;">גורם בסיסי</div>
+          <ul class="treat-list">
+            <li>אלרגיה → אנטי-אלרגי</li>
+            <li>תת-תריס → Levothyroxine</li>
+            <li>קושינג → Trilostane</li>
+            <li>מלסציה → אנטי-פטרייתי</li>
+          </ul>
+          <div class="treat-highlight" style="background:#FFCDD2; color:#B71C1C;">הטיפול החשוב ביותר!</div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-text">Pet Care | ד״ר גיל קרן | בת ים | 03-5513649</div>
+    <div class="footer-logo">🐾</div>
+  </div>
+
+</div>
+</body>
+</html>

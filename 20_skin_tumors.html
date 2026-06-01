@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>גושים וגידולי עור | Skin Lumps & Tumors</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Arial Hebrew', Arial, sans-serif;
+    background: #f9e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(198,40,40,0.18);
+    border-radius: 4px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #B71C1C 0%, #C62828 45%, #E53935 100%);
+    padding: 32px 40px 26px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 180px; height: 180px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 8px;
+  }
+
+  .header-icon {
+    font-size: 54px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.25));
+  }
+
+  .header-text { flex: 1; }
+
+  .header-en {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.75);
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+
+  .header-he {
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.25;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+
+  .header-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.82);
+    font-weight: 400;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── BIG MESSAGE ── */
+  .big-message {
+    background: linear-gradient(135deg, #FFEBEE 0%, #fff5f5 100%);
+    border-right: 6px solid #C62828;
+    margin: 0 32px;
+    margin-top: 22px;
+    border-radius: 0 10px 10px 0;
+    padding: 16px 20px 16px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .big-message-icon { font-size: 30px; }
+
+  .big-message-text {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #B71C1C;
+    line-height: 1.4;
+  }
+
+  /* ── BODY ── */
+  .body { padding: 18px 32px 20px 32px; }
+
+  /* ── SECTION HEADER ── */
+  .section-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    display: inline-block;
+    letter-spacing: 0.2px;
+  }
+
+  .section-title.green { background: #2E7D32; }
+  .section-title.red   { background: #C62828; }
+  .section-title.orange{ background: #E65100; }
+  .section-title.blue  { background: #1565C0; }
+  .section-title.teal  { background: #00695C; }
+
+  /* ── BENIGN SECTION ── */
+  .benign-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .benign-card {
+    background: #F1F8E9;
+    border: 1.5px solid #A5D6A7;
+    border-radius: 10px;
+    padding: 12px 14px;
+    position: relative;
+  }
+
+  .benign-card-icon { font-size: 22px; margin-bottom: 4px; }
+
+  .benign-card-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1B5E20;
+    margin-bottom: 3px;
+  }
+
+  .benign-card-en {
+    font-size: 10px;
+    color: #4CAF50;
+    font-style: italic;
+    margin-bottom: 5px;
+  }
+
+  .benign-card-desc {
+    font-size: 11.5px;
+    color: #33691E;
+    line-height: 1.5;
+  }
+
+  .benign-badge {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    background: #43A047;
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 10px;
+    letter-spacing: 0.3px;
+  }
+
+  /* ── WARNING FLAGS ── */
+  .warning-section {
+    background: linear-gradient(135deg, #FFF3E0 0%, #fff8f0 100%);
+    border: 2px solid #FF6F00;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .warning-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+    margin-top: 8px;
+  }
+
+  .warning-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,111,0,0.08);
+    border-radius: 7px;
+    padding: 7px 10px;
+  }
+
+  .warning-flag { font-size: 16px; }
+
+  .warning-text {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #BF360C;
+    line-height: 1.4;
+  }
+
+  .warning-cat {
+    grid-column: 1 / -1;
+    background: #FFCCBC;
+    border-radius: 7px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-right: 4px solid #C62828;
+  }
+
+  .warning-cat-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: #B71C1C;
+  }
+
+  /* ── SERIOUS TUMORS ── */
+  .tumor-card {
+    background: #FFEBEE;
+    border-right: 5px solid #C62828;
+    border-radius: 0 10px 10px 0;
+    padding: 12px 14px 12px 12px;
+    margin-bottom: 9px;
+  }
+
+  .tumor-card.dark {
+    background: #212121;
+    border-right-color: #757575;
+  }
+
+  .tumor-card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+
+  .tumor-icon { font-size: 18px; }
+
+  .tumor-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #B71C1C;
+  }
+
+  .tumor-card.dark .tumor-title { color: #E0E0E0; }
+
+  .tumor-en {
+    font-size: 10px;
+    color: #EF9A9A;
+    font-style: italic;
+    margin-right: 4px;
+  }
+
+  .tumor-card.dark .tumor-en { color: #9E9E9E; }
+
+  .tumor-desc {
+    font-size: 11.5px;
+    color: #7B1FA2;
+    line-height: 1.5;
+    color: #6D1C1C;
+  }
+
+  .tumor-card.dark .tumor-desc { color: #BDBDBD; }
+
+  .tumor-breeds {
+    font-size: 10.5px;
+    color: #C62828;
+    font-weight: 600;
+    margin-top: 3px;
+  }
+
+  .tumor-urgent {
+    display: inline-block;
+    background: #C62828;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-top: 6px;
+  }
+
+  /* ── DIAGNOSIS STEPS ── */
+  .steps-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .step-card {
+    flex: 1;
+    background: #E3F2FD;
+    border-radius: 10px;
+    padding: 13px 12px;
+    text-align: center;
+    border-top: 4px solid #1565C0;
+    position: relative;
+  }
+
+  .step-num {
+    position: absolute;
+    top: -14px;
+    right: 50%;
+    transform: translateX(50%);
+    background: #1565C0;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .step-icon { font-size: 26px; margin-bottom: 6px; margin-top: 4px; }
+
+  .step-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #0D47A1;
+    margin-bottom: 4px;
+  }
+
+  .step-en {
+    font-size: 10px;
+    color: #1565C0;
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+
+  .step-desc {
+    font-size: 10.5px;
+    color: #1565C0;
+    line-height: 1.45;
+  }
+
+  /* ── ACTION ITEMS ── */
+  .action-section {
+    background: linear-gradient(135deg, #E8F5E9 0%, #f4fff4 100%);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    border: 1.5px solid #A5D6A7;
+  }
+
+  .action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .action-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    background: rgba(255,255,255,0.75);
+    border-radius: 8px;
+    padding: 9px 11px;
+  }
+
+  .action-icon { font-size: 20px; flex-shrink: 0; }
+
+  .action-text {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #1B5E20;
+    line-height: 1.45;
+  }
+
+  .action-item.gold-rule {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #FFF9C4, #FFFDE7);
+    border: 2px solid #F9A825;
+    border-radius: 8px;
+  }
+
+  .action-item.gold-rule .action-text { color: #E65100; }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: linear-gradient(135deg, #B71C1C 0%, #C62828 100%);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .footer-detail {
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    margin-top: 2px;
+  }
+
+  .footer-phone {
+    font-size: 15px;
+    font-weight: 700;
+    color: #FFCDD2;
+    letter-spacing: 0.5px;
+  }
+
+  .footer-tag {
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
+    text-align: left;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; width: 210mm; min-height: 297mm; }
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to left, transparent, #FFCDD2, transparent);
+    margin: 14px 0;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="header-icon">🔴</div>
+      <div class="header-text">
+        <div class="header-en">Skin Lumps &amp; Tumors — Know the Warning Signs</div>
+        <div class="header-he">גושים וגידולי עור<br>מה מסוכן ומה לא?</div>
+      </div>
+    </div>
+    <div class="header-sub">Pet Care Veterinary | ד״ר גיל קרן | מדריך לבעלי חיות מחמד</div>
+  </div>
+
+  <!-- BIG MESSAGE -->
+  <div class="big-message">
+    <div class="big-message-icon">💡</div>
+    <div class="big-message-text">לא כל גוש מסוכן — אבל כל גוש חדש ראוי לבדיקה!</div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- SECTION 1: BENIGN -->
+    <span class="section-title green">✅ גושים שכיחים — לרוב שפירים</span>
+
+    <div class="benign-grid">
+      <div class="benign-card">
+        <div class="benign-badge">שפיר בד״כ</div>
+        <div class="benign-card-icon">💛</div>
+        <div class="benign-card-title">ליפומה</div>
+        <div class="benign-card-en">Lipoma</div>
+        <div class="benign-card-desc">גוש שומן רך וניידת<br>שכיחה בכלבים מבוגרים, לרוב שפירה לחלוטין</div>
+      </div>
+
+      <div class="benign-card">
+        <div class="benign-badge">שכיחה</div>
+        <div class="benign-card-icon">⬜</div>
+        <div class="benign-card-title">ציסטה סבוריאה</div>
+        <div class="benign-card-en">Sebaceous Cyst</div>
+        <div class="benign-card-desc">שק של חומר גבינתי<br>יכולה להתמלא ולהתרוקן לאורך זמן</div>
+      </div>
+
+      <div class="benign-card">
+        <div class="benign-badge">ויראלית</div>
+        <div class="benign-card-icon">🟫</div>
+        <div class="benign-card-title">יבלת</div>
+        <div class="benign-card-en">Papilloma</div>
+        <div class="benign-card-desc">ויראלית — בגורים וכלבים זקנים<br>נעלמת מעצמה בדרך כלל</div>
+      </div>
+
+      <div class="benign-card">
+        <div class="benign-badge">נעלם לבד</div>
+        <div class="benign-card-icon">🔵</div>
+        <div class="benign-card-title">היסטיוציטומה</div>
+        <div class="benign-card-en">Histiocytoma</div>
+        <div class="benign-card-desc">כפתור אדום-ורדרד<br>שכיח בכלבים עד גיל 3, נסוג לבד</div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: RED FLAGS -->
+    <div class="warning-section">
+      <span class="section-title red" style="margin-bottom:0;">⚠️ דגלים אדומים — גש לוטרינר מיד!</span>
+      <div class="warning-grid">
+        <div class="warning-item">
+          <span class="warning-flag">🚩</span>
+          <span class="warning-text">גדל מהר — כפל גודל תוך חודש</span>
+        </div>
+        <div class="warning-item">
+          <span class="warning-flag">🚩</span>
+          <span class="warning-text">מדמם, מתפרץ או יש כיב</span>
+        </div>
+        <div class="warning-item">
+          <span class="warning-flag">🚩</span>
+          <span class="warning-text">קשה ומחובר לרקמה עמוקה (לא ניידת)</span>
+        </div>
+        <div class="warning-item">
+          <span class="warning-flag">🚩</span>
+          <span class="warning-text">שינוי צבע פתאומי</span>
+        </div>
+        <div class="warning-item">
+          <span class="warning-flag">🚩</span>
+          <span class="warning-text">כואב בלחיצה</span>
+        </div>
+        <div class="warning-item" style="background:rgba(255,111,0,0.08);">
+          <span class="warning-flag">⚡</span>
+          <span class="warning-text">גוש חדש שלא זזה תוך 2 שבועות</span>
+        </div>
+        <div class="warning-cat">
+          <span style="font-size:20px;">🐱</span>
+          <span class="warning-cat-text">כלל מיוחד לחתולים: כל גוש חדש = בדיקה מיידית — ללא יוצא מן הכלל!</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: SERIOUS TUMORS -->
+    <span class="section-title orange">🔴 גידולים שדורשים תשומת לב</span>
+
+    <div class="tumor-card">
+      <div class="tumor-card-header">
+        <span class="tumor-icon">🔴</span>
+        <span class="tumor-title">Mast Cell Tumor (MCT) — "המחקה הגדול"</span>
+      </div>
+      <div class="tumor-desc">יכול להיראות כמו <strong>כל דבר</strong> — ורדרד, כיבי, רגיל לחלוטין. הגידול הממאיר הנפוץ ביותר בכלבים!</div>
+      <div class="tumor-breeds">⬥ גזעים בסיכון: בוקסר, לברדור, גולדן רטריבר, שיצו</div>
+      <span class="tumor-urgent">⚠️ אל תדחה — טיפול מוקדם = סיכוי ריפוי גבוה!</span>
+    </div>
+
+    <div class="tumor-card">
+      <div class="tumor-card-header">
+        <span class="tumor-icon">🔴</span>
+        <span class="tumor-title">קרצינומה של תאי קשקש</span>
+        <span class="tumor-en">Squamous Cell Carcinoma</span>
+      </div>
+      <div class="tumor-desc">נפוץ בחתולים בהירים עם חשיפה לשמש — נגעים קרקפתיים בפנים ובקצות האוזניים. ניתן למניעה: הגנה מהשמש!</div>
+    </div>
+
+    <div class="tumor-card dark">
+      <div class="tumor-card-header">
+        <span class="tumor-icon">⬛</span>
+        <span class="tumor-title" style="color:#E0E0E0;">מלנומה</span>
+        <span class="tumor-en" style="color:#9E9E9E;">Melanoma</span>
+      </div>
+      <div class="tumor-desc" style="color:#BDBDBD;">מופיעה בעיקר בפה, בציפורניים ובחיך — מיקום לא שגרתי. כל שינוי כהה בפה = בדיקה!</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 4: DIAGNOSIS -->
+    <span class="section-title blue">🔬 שלבי אבחון</span>
+
+    <div class="steps-row">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <div class="step-icon">🔍</div>
+        <div class="step-title">בדיקה ידנית</div>
+        <div class="step-desc">גודל, עקביות, ניידות, גבולות — תמונה קלינית ראשונית</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <div class="step-icon">💉</div>
+        <div class="step-title">FNA — שאיפת מחט דקה</div>
+        <div class="step-en">Fine Needle Aspiration</div>
+        <div class="step-desc">תאים לבדיקה ציטולוגית — ללא הרדמה, מהיר ולא כואב</div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <div class="step-icon">🔪</div>
+        <div class="step-title">ביופסיה</div>
+        <div class="step-en">Biopsy</div>
+        <div class="step-desc">אם FNA לא חד-משמעי — דגימת רקמה לבדיקה היסטולוגית</div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: OWNER ACTIONS -->
+    <div class="action-section">
+      <span class="section-title teal" style="margin-bottom:0;">🐾 מה הבעלים יכולים לעשות?</span>
+      <div class="action-grid">
+        <div class="action-item">
+          <span class="action-icon">📏</span>
+          <span class="action-text">מדוד ורשום את גודל הגוש + תאריך הגילוי</span>
+        </div>
+        <div class="action-item">
+          <span class="action-icon">📸</span>
+          <span class="action-text">צלם את הגוש פעם בחודש למעקב חזותי</span>
+        </div>
+        <div class="action-item">
+          <span class="action-icon">✅</span>
+          <span class="action-text">בדיקה וטרינרית לכל גוש חדש — אל תחכה!</span>
+        </div>
+        <div class="action-item">
+          <span class="action-icon">📋</span>
+          <span class="action-text">שמור רישום מעודכן: גודל, מיקום, שינויים</span>
+        </div>
+        <div class="action-item gold-rule">
+          <span class="action-icon">🔑</span>
+          <span class="action-text"><strong>כלל זהב לחתולים:</strong> כל גוש = בדיקה מיידית — ללא יוצא מן הכלל!</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <div class="footer-logo">Pet Care Veterinary Clinic</div>
+      <div class="footer-detail">ד״ר גיל קרן | רפואה וטרינרית | בת ים</div>
+    </div>
+    <div style="text-align:center;">
+      <div style="font-size:11px; color:rgba(255,255,255,0.7);">לתיאום בדיקה</div>
+      <div class="footer-phone">📞 03-5513649</div>
+    </div>
+    <div style="text-align:left;">
+      <div class="footer-tag">מסמך זה הוא למידע כללי בלבד</div>
+      <div class="footer-tag">ואינו תחליף לייעוץ וטרינרי מקצועי</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

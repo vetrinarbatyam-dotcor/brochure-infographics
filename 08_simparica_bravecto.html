@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הדברה יעילה: סימפריקה וברבקטו | Simparica & Bravecto</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Arial Hebrew', Arial, 'Segoe UI', Tahoma, sans-serif;
+    background: #BBDEFB;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(21, 101, 192, 0.22);
+    border-radius: 4px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0D47A1 0%, #1565C0 55%, #1976D2 100%);
+    padding: 34px 40px 28px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: -40px;
+    width: 220px;
+    height: 220px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    right: -20px;
+    width: 280px;
+    height: 280px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #E3F2FD;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .header-title {
+    font-size: 34px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 6px;
+    position: relative;
+  }
+
+  .header-subtitle {
+    font-size: 14px;
+    color: #90CAF9;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    margin-bottom: 16px;
+  }
+
+  .header-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .header-pill {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #E3F2FD;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 14px;
+    border-radius: 20px;
+  }
+
+  /* ── BODY ── */
+  .body {
+    padding: 28px 36px 24px 36px;
+    background: #F8FBFF;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    margin-top: 8px;
+  }
+
+  .section-label-text {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0D47A1;
+  }
+
+  .section-label-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to left, transparent, #1565C0);
+    border-radius: 2px;
+  }
+
+  .section-label-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #1565C0;
+    flex-shrink: 0;
+  }
+
+  /* ── DRUG CARDS ── */
+  .drug-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 26px;
+  }
+
+  .drug-card {
+    border-radius: 14px;
+    padding: 22px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .drug-card-simparica {
+    background: linear-gradient(145deg, #1565C0 0%, #1976D2 100%);
+    color: white;
+    box-shadow: 0 6px 24px rgba(21, 101, 192, 0.35);
+  }
+
+  .drug-card-bravecto {
+    background: linear-gradient(145deg, #0277BD 0%, #0288D1 100%);
+    color: white;
+    box-shadow: 0 6px 24px rgba(2, 119, 189, 0.35);
+  }
+
+  .drug-card::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    left: -30px;
+    width: 130px;
+    height: 130px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+
+  .drug-icon {
+    font-size: 26px;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .drug-name {
+    font-size: 20px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 2px;
+  }
+
+  .drug-generic {
+    font-size: 11px;
+    color: rgba(255,255,255,0.72);
+    margin-bottom: 14px;
+    font-style: italic;
+  }
+
+  .drug-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.93);
+    line-height: 1.4;
+  }
+
+  .drug-feature-icon {
+    font-size: 15px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .drug-highlight {
+    background: rgba(255,255,255,0.18);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: 12px;
+    font-size: 12.5px;
+    color: #E3F2FD;
+    border-right: 3px solid rgba(255,255,255,0.5);
+  }
+
+  .drug-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #E3F2FD;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    margin-top: 10px;
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .comparison-section {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 18px rgba(21,101,192,0.1);
+    margin-bottom: 22px;
+    border: 1px solid #BBDEFB;
+  }
+
+  .comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .comparison-table thead tr {
+    background: linear-gradient(135deg, #0D47A1, #1565C0);
+  }
+
+  .comparison-table thead th {
+    padding: 12px 18px;
+    text-align: right;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .comparison-table thead th:first-child {
+    text-align: right;
+    width: 38%;
+  }
+
+  .comparison-table thead th:not(:first-child) {
+    text-align: center;
+    width: 31%;
+  }
+
+  .comparison-table tbody tr {
+    border-bottom: 1px solid #E3F2FD;
+    transition: background 0.2s;
+  }
+
+  .comparison-table tbody tr:nth-child(even) {
+    background: #F5F9FF;
+  }
+
+  .comparison-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .comparison-table tbody td {
+    padding: 11px 18px;
+    font-size: 13px;
+    color: #1A237E;
+    text-align: right;
+  }
+
+  .comparison-table tbody td:not(:first-child) {
+    text-align: center;
+    font-size: 15px;
+  }
+
+  .td-label {
+    font-weight: 700;
+    color: #0D47A1;
+    font-size: 13.5px;
+  }
+
+  .check-yes { color: #2E7D32; font-size: 17px; }
+  .check-no  { color: #C62828; font-size: 17px; }
+  .check-text { font-size: 12px; color: #37474F; font-weight: 600; }
+
+  /* ── HOW IT WORKS ── */
+  .mechanism-section {
+    background: white;
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 18px rgba(21,101,192,0.08);
+    border: 1px solid #BBDEFB;
+  }
+
+  .mechanism-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .mechanism-card {
+    background: linear-gradient(145deg, #E3F2FD, #F8FBFF);
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+    border: 1px solid #BBDEFB;
+    position: relative;
+  }
+
+  .mechanism-step {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #1565C0;
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px auto;
+  }
+
+  .mechanism-icon {
+    font-size: 22px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .mechanism-text {
+    font-size: 11.5px;
+    color: #1A237E;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .mechanism-group-label {
+    background: #1565C0;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── WARNING BOX ── */
+  .warning-box {
+    background: linear-gradient(135deg, #FFF8E1, #FFFDE7);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+    border: 2px solid #FFB300;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .warning-box::before {
+    content: '⚠';
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 52px;
+    opacity: 0.08;
+  }
+
+  .warning-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #E65100;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .warning-body {
+    font-size: 13px;
+    color: #4E342E;
+    line-height: 1.65;
+    margin-bottom: 10px;
+  }
+
+  .warning-link {
+    display: inline-block;
+    background: #E65100;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 14px;
+    border-radius: 20px;
+    text-decoration: none;
+  }
+
+  /* ── TIPS SECTION ── */
+  .tips-section {
+    background: white;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 18px rgba(21,101,192,0.08);
+    border: 1px solid #BBDEFB;
+  }
+
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #F0F7FF;
+    border-radius: 10px;
+    padding: 12px 14px;
+    border-right: 4px solid #1565C0;
+  }
+
+  .tip-item.warning-tip {
+    background: #FFF3E0;
+    border-right-color: #FF6F00;
+  }
+
+  .tip-icon {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .tip-text {
+    font-size: 12.5px;
+    color: #1A237E;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  .tip-item.warning-tip .tip-text {
+    color: #BF360C;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: linear-gradient(135deg, #0D47A1 0%, #1565C0 100%);
+    padding: 16px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .footer-sub {
+    font-size: 12px;
+    color: #90CAF9;
+    margin-top: 2px;
+  }
+
+  .footer-contact {
+    text-align: left;
+    font-size: 13px;
+    color: #BBDEFB;
+    font-weight: 600;
+  }
+
+  .footer-phone {
+    font-size: 16px;
+    font-weight: 800;
+    color: white;
+    direction: ltr;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">Flea &amp; Tick Prevention · Isoxazolines</div>
+    <div class="header-title">הדברה יעילה: סימפריקה וברבקטו</div>
+    <div class="header-subtitle">Effective Prevention: Simparica &amp; Bravecto</div>
+    <div class="header-pills">
+      <span class="header-pill">💊 טבלייה דרך הפה</span>
+      <span class="header-pill">🐕 לכלבים ולחתולים</span>
+      <span class="header-pill">🦟 נגד פרעושים וקרציות</span>
+      <span class="header-pill">🧬 Isoxazolines</span>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- SECTION 1: TWO DRUG CARDS -->
+    <div class="section-label">
+      <div class="section-label-dot"></div>
+      <div class="section-label-text">שתי תרופות מובילות</div>
+      <div class="section-label-line"></div>
+    </div>
+
+    <div class="drug-cards">
+
+      <!-- SIMPARICA -->
+      <div class="drug-card drug-card-simparica">
+        <span class="drug-icon">💊</span>
+        <div class="drug-name">סימפריקה</div>
+        <div class="drug-generic">Simparica · Sarolaner</div>
+
+        <div class="drug-feature">
+          <span class="drug-feature-icon">📅</span>
+          <span>טבלייה <strong>פעם בחודש</strong></span>
+        </div>
+        <div class="drug-feature">
+          <span class="drug-feature-icon">🛡️</span>
+          <span>מגן מפני: <strong>פרעושים, קרציות (6 סוגים), קרדיות</strong></span>
+        </div>
+        <div class="drug-feature">
+          <span class="drug-feature-icon">⚡</span>
+          <span>מתחיל לפעול: <strong>תוך 3 שעות!</strong></span>
+        </div>
+        <div class="drug-feature">
+          <span class="drug-feature-icon">✅</span>
+          <span>מתאים גם לכלבים עם אפילפסיה <em>(בזהירות)</em></span>
+        </div>
+
+        <div class="drug-highlight">
+          <strong>גיל מינימלי:</strong> 8 שבועות &nbsp;|&nbsp; <strong>משקל מינימלי:</strong> 1.3 ק"ג
+        </div>
+
+        <div class="drug-badge">✦ הרחב ביותר — 6 סוגי קרציות + קרדיות</div>
+      </div>
+
+      <!-- BRAVECTO -->
+      <div class="drug-card drug-card-bravecto">
+        <span class="drug-icon">💊</span>
+        <div class="drug-name">ברבקטו</div>
+        <div class="drug-generic">Bravecto · Fluralaner</div>
+
+        <div class="drug-feature">
+          <span class="drug-feature-icon">📅</span>
+          <span>טבלייה <strong>פעם ב-3 חודשים!</strong></span>
+        </div>
+        <div class="drug-feature">
+          <span class="drug-feature-icon">🛡️</span>
+          <span>מגן מפני: <strong>פרעושים, קרציות (4 סוגים)</strong></span>
+        </div>
+        <div class="drug-feature">
+          <span class="drug-feature-icon">⚡</span>
+          <span>פרעושים תוך <strong>2 שעות</strong>, קרציות תוך <strong>12 שעות</strong></span>
+        </div>
+        <div class="drug-feature">
+          <span class="drug-feature-icon">✅</span>
+          <span><strong>נוח במיוחד</strong> — רק 4 פעמים בשנה</span>
+        </div>
+
+        <div class="drug-highlight">
+          <strong>גיל מינימלי:</strong> 8 שבועות &nbsp;|&nbsp; <strong>משקל מינימלי:</strong> 2 ק"ג
+        </div>
+
+        <div class="drug-badge">✦ גם בתמיסת ספוט-און לחתולים!</div>
+      </div>
+
+    </div>
+
+    <!-- SECTION 2: COMPARISON TABLE -->
+    <div class="section-label">
+      <div class="section-label-dot"></div>
+      <div class="section-label-text">מה הן מכסות?</div>
+      <div class="section-label-line"></div>
+    </div>
+
+    <div class="comparison-section">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>קריטריון</th>
+            <th>💊 סימפריקה</th>
+            <th>💊 ברבקטו</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-label">🦟 פרעושים</td>
+            <td><span class="check-yes">✅</span></td>
+            <td><span class="check-yes">✅</span></td>
+          </tr>
+          <tr>
+            <td class="td-label">🕷️ קרציות</td>
+            <td><span class="check-yes">✅</span><br><span class="check-text">6 סוגים</span></td>
+            <td><span class="check-yes">✅</span><br><span class="check-text">4 סוגים</span></td>
+          </tr>
+          <tr>
+            <td class="td-label">🔬 קרדיות</td>
+            <td><span class="check-yes">✅</span></td>
+            <td><span class="check-no">❌</span></td>
+          </tr>
+          <tr>
+            <td class="td-label">📅 תדירות מתן</td>
+            <td><span class="check-text">חודשי (12×/שנה)</span></td>
+            <td><span class="check-text">3 חודשים (4×/שנה)</span></td>
+          </tr>
+          <tr>
+            <td class="td-label">💊 צורת מתן</td>
+            <td><span class="check-text">טבלייה בלבד</span></td>
+            <td><span class="check-text">טבלייה / ספוט-און</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 3: HOW IT WORKS -->
+    <div class="section-label">
+      <div class="section-label-dot"></div>
+      <div class="section-label-text">איך הן עובדות?</div>
+      <div class="section-label-line"></div>
+    </div>
+
+    <div class="mechanism-section">
+      <div style="text-align:center; margin-bottom:4px;">
+        <span class="mechanism-group-label">שתיהן משתייכות לקבוצת ה-Isoxazolines</span>
+      </div>
+      <div style="font-size:12px; color:#546E7A; text-align:center; margin-bottom:4px;">
+        מנגנון פעולה זהה — הבדל עיקרי: משך השפעה ורוחב הכיסוי
+      </div>
+      <div class="mechanism-cards">
+        <div class="mechanism-card">
+          <div class="mechanism-step">1</div>
+          <span class="mechanism-icon">💊</span>
+          <div class="mechanism-text">הכלב בולע את הטבלייה עם האוכל</div>
+        </div>
+        <div class="mechanism-card">
+          <div class="mechanism-step">2</div>
+          <span class="mechanism-icon">🩸</span>
+          <div class="mechanism-text">החומר נספג לזרם הדם במהירות</div>
+        </div>
+        <div class="mechanism-card">
+          <div class="mechanism-step">3</div>
+          <span class="mechanism-icon">🦟</span>
+          <div class="mechanism-text">הטפיל נושך ובולע חומר פעיל מהדם</div>
+        </div>
+        <div class="mechanism-card">
+          <div class="mechanism-step">4</div>
+          <span class="mechanism-icon">⚡</span>
+          <div class="mechanism-text">שיתוק ומוות של הטפיל — בטוח לגוף הכלב</div>
+        </div>
+      </div>
+      <div style="background:#EDE7F6; border-radius:8px; padding:10px 14px; margin-top:12px; font-size:12px; color:#4527A0; text-align:center; font-weight:600;">
+        ✦ פועלות על מערכת העצבים של הטפיל בלבד (GABA-gated chloride channels) &nbsp;·&nbsp; בטוחות לגוף הכלב/חתול בכמות הנכונה
+      </div>
+    </div>
+
+    <!-- SECTION 4: WARNING -->
+    <div class="section-label">
+      <div class="section-label-dot"></div>
+      <div class="section-label-text" style="color:#E65100;">שימו לב: הדברה לא תמיד מספיקה!</div>
+      <div class="section-label-line" style="background: linear-gradient(to left, transparent, #E65100);"></div>
+    </div>
+
+    <div class="warning-box">
+      <div class="warning-title">
+        ⚠️ הדברה לבד לא מספיקה!
+      </div>
+      <div class="warning-body">
+        אם הכלב או החתול גרד <strong>לפני הטיפול</strong> ועדיין גרד <strong>אחריו</strong> —<br>
+        ייתכן שמדובר ב<strong>אלרגיה לעקיצת פרעוש (FAD)</strong> או <strong>אלרגיה אטופית</strong> שדורשת טיפול נוסף!<br>
+        ההדברה מסירה את הגורם, אבל לא מרפאה דלקת עור קיימת.
+      </div>
+      <span class="warning-link">← ראה: למה הדברה לבד לא עוצרת גרד</span>
+    </div>
+
+    <!-- SECTION 5: TIPS -->
+    <div class="section-label">
+      <div class="section-label-dot"></div>
+      <div class="section-label-text">טיפים חשובים למתן</div>
+      <div class="section-label-line"></div>
+    </div>
+
+    <div class="tips-section">
+      <div class="tips-grid">
+        <div class="tip-item">
+          <span class="tip-icon">🍖</span>
+          <div class="tip-text">לתת עם אוכל להגברת ספיגה ומניעת בחילה</div>
+        </div>
+        <div class="tip-item">
+          <span class="tip-icon">📆</span>
+          <div class="tip-text">לא להחסיר מנה — כיסוי מלא ורציף חיוני למניעה</div>
+        </div>
+        <div class="tip-item">
+          <span class="tip-icon">🐾</span>
+          <div class="tip-text">לטפל בכל בעלי החיים בבית באותו זמן</div>
+        </div>
+        <div class="tip-item warning-tip">
+          <span class="tip-icon">⚠️</span>
+          <div class="tip-text">לדווח לוטרינר על היסטוריה של פרכוסים לפני מתן</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <div class="footer-brand">Pet Care · ד"ר גיל קרן</div>
+      <div class="footer-sub">מרפאה וטרינרית · בת ים</div>
+    </div>
+    <div style="color:#64B5F6; font-size:22px; opacity:0.4;">⚕</div>
+    <div class="footer-contact">
+      <div style="font-size:11px; margin-bottom:2px; color:#90CAF9;">לפגישה ויעוץ</div>
+      <div class="footer-phone">03-5513649</div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>

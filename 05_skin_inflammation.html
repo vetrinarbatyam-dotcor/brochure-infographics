@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>דלקות עור בחיות מחמד | Skin Inflammations in Pets</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Segoe UI', 'Arial Hebrew', Arial, sans-serif;
+    background: #b2dfdb;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+    direction: rtl;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0, 77, 64, 0.22);
+    border-radius: 4px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #004D40 0%, #00695C 55%, #00897B 100%);
+    padding: 34px 40px 28px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50px; left: -50px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -70px; right: -40px;
+    width: 240px; height: 240px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .header-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  .header-icon {
+    font-size: 52px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+  }
+
+  .header-text {
+    flex: 1;
+  }
+
+  .header-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #A7FFEB;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .header h1 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: 5px;
+  }
+
+  .header h1 span {
+    font-size: 14px;
+    font-weight: 400;
+    color: #B2DFDB;
+    display: block;
+    margin-top: 3px;
+    letter-spacing: 0.5px;
+  }
+
+  .header-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px;
+    color: #E0F2F1;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ── BODY ── */
+  .body {
+    padding: 0 32px 24px 32px;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 22px 0 14px 0;
+  }
+
+  .section-title .num {
+    width: 30px;
+    height: 30px;
+    background: #00897B;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title h2 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #004D40;
+  }
+
+  .section-title h2 span {
+    font-size: 12px;
+    font-weight: 400;
+    color: #80CBC4;
+    margin-right: 6px;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to left, transparent, #B2DFDB);
+  }
+
+  /* ── TYPE CARDS (Section 1) ── */
+  .type-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .type-card {
+    border-radius: 12px;
+    padding: 14px 10px 12px 10px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .type-card::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0; left: 0;
+    height: 4px;
+    border-radius: 12px 12px 0 0;
+  }
+
+  .type-card.pyoderma  { background: #FBE9E7; }
+  .type-card.pyoderma::before { background: #FF5722; }
+
+  .type-card.fungal    { background: #FFF3E0; }
+  .type-card.fungal::before { background: #FF9800; }
+
+  .type-card.parasitic { background: #F3E5F5; }
+  .type-card.parasitic::before { background: #9C27B0; }
+
+  .type-card.allergic  { background: #E3F2FD; }
+  .type-card.allergic::before { background: #2196F3; }
+
+  .type-card .tc-icon {
+    font-size: 30px;
+    margin-bottom: 6px;
+  }
+
+  .type-card .tc-name-he {
+    font-size: 13px;
+    font-weight: 800;
+    color: #212121;
+    margin-bottom: 2px;
+    line-height: 1.2;
+  }
+
+  .type-card .tc-name-en {
+    font-size: 10px;
+    color: #757575;
+    margin-bottom: 6px;
+    font-style: italic;
+  }
+
+  .type-card .tc-desc {
+    font-size: 11px;
+    color: #424242;
+    line-height: 1.4;
+  }
+
+  .type-badge {
+    display: inline-block;
+    margin-top: 7px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .pyoderma  .type-badge { background: #FF5722; }
+  .fungal    .type-badge { background: #FF9800; }
+  .parasitic .type-badge { background: #9C27B0; }
+  .allergic  .type-badge { background: #2196F3; }
+
+  /* ── PYODERMA SECTION ── */
+  .pyoderma-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .info-box {
+    background: #E0F2F1;
+    border-radius: 10px;
+    padding: 14px 16px;
+    border-right: 4px solid #00897B;
+  }
+
+  .info-box h3 {
+    font-size: 13px;
+    font-weight: 800;
+    color: #004D40;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .info-box ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .info-box ul li {
+    font-size: 12px;
+    color: #37474F;
+    padding: 3px 0;
+    border-bottom: 1px solid rgba(0,137,123,0.12);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.4;
+  }
+
+  .info-box ul li:last-child { border-bottom: none; }
+
+  .info-box ul li::before {
+    content: '◆';
+    color: #00897B;
+    font-size: 8px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+
+  .layers-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .layer-badge {
+    flex: 1;
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .layer-badge .lb-dot {
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .layer-badge .lb-he {
+    font-size: 12px;
+    font-weight: 800;
+    color: #212121;
+    margin-bottom: 2px;
+  }
+
+  .layer-badge .lb-en {
+    font-size: 10px;
+    color: #757575;
+    font-style: italic;
+    margin-bottom: 4px;
+  }
+
+  .layer-badge .lb-desc {
+    font-size: 10px;
+    color: #546E7A;
+    line-height: 1.3;
+  }
+
+  .layer-badge.superficial { background: #E3F2FD; border: 1.5px solid #64B5F6; }
+  .layer-badge.deep        { background: #FFF3E0; border: 1.5px solid #FFB74D; }
+  .layer-badge.follicle    { background: #FCE4EC; border: 1.5px solid #F48FB1; }
+
+  /* ── ITCH CYCLE ── */
+  .cycle-container {
+    background: linear-gradient(135deg, #E0F2F1, #B2DFDB);
+    border-radius: 12px;
+    padding: 18px 20px;
+    text-align: center;
+  }
+
+  .cycle-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    flex-wrap: nowrap;
+    margin: 10px 0;
+  }
+
+  .cycle-step {
+    background: #ffffff;
+    border: 2px solid #00897B;
+    border-radius: 10px;
+    padding: 10px 10px;
+    text-align: center;
+    min-width: 100px;
+    flex: 1;
+    position: relative;
+  }
+
+  .cycle-step .cs-icon { font-size: 22px; margin-bottom: 3px; }
+
+  .cycle-step .cs-text {
+    font-size: 12px;
+    font-weight: 700;
+    color: #004D40;
+    line-height: 1.3;
+  }
+
+  .cycle-arrow {
+    font-size: 20px;
+    color: #FF5722;
+    font-weight: 900;
+    padding: 0 4px;
+    flex-shrink: 0;
+  }
+
+  .cycle-warning {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #FF5722;
+    color: #fff;
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 8px;
+  }
+
+  /* ── DIAGNOSIS & TREATMENT ── */
+  .dt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .dt-box {
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+
+  .dt-box.diagnosis {
+    background: #F3E5F5;
+    border-right: 4px solid #9C27B0;
+  }
+
+  .dt-box.treatment {
+    background: #E8F5E9;
+    border-right: 4px solid #43A047;
+  }
+
+  .dt-box h3 {
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .dt-box.diagnosis h3 { color: #6A1B9A; }
+  .dt-box.treatment h3 { color: #2E7D32; }
+
+  .dt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+    font-size: 12px;
+    color: #37474F;
+    line-height: 1.4;
+  }
+
+  .dt-item:last-child { border-bottom: none; }
+
+  .dt-item .di-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 0px;
+  }
+
+  .dt-item .di-text strong {
+    display: block;
+    font-weight: 700;
+    color: #212121;
+    font-size: 12px;
+  }
+
+  .dt-item .di-text small {
+    font-size: 10.5px;
+    color: #757575;
+    font-style: italic;
+  }
+
+  /* ── WARNING BOX ── */
+  .warning-box {
+    background: #FFF8E1;
+    border: 2px solid #FFC107;
+    border-radius: 10px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .warning-box .wb-icon { font-size: 24px; }
+
+  .warning-box .wb-text {
+    font-size: 12.5px;
+    color: #5D4037;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .warning-box .wb-text strong {
+    color: #E65100;
+    font-size: 13px;
+  }
+
+  /* ── SKIN DIAGRAM ── */
+  .skin-diagram {
+    background: #FAFAFA;
+    border: 1.5px solid #B2DFDB;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 10px;
+  }
+
+  .skin-diagram h3 {
+    font-size: 13px;
+    font-weight: 800;
+    color: #004D40;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .bacteria-fact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #E0F2F1;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-bottom: 6px;
+  }
+
+  .bacteria-fact .bf-icon { font-size: 22px; }
+  .bacteria-fact .bf-text {
+    font-size: 12px;
+    color: #004D40;
+    line-height: 1.4;
+  }
+  .bacteria-fact .bf-text strong {
+    font-weight: 800;
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  /* ── STAT STRIP ── */
+  .stat-strip {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .stat-item {
+    flex: 1;
+    background: #004D40;
+    border-radius: 8px;
+    padding: 10px 8px;
+    text-align: center;
+    color: #fff;
+  }
+
+  .stat-item .si-num {
+    font-size: 22px;
+    font-weight: 800;
+    color: #A7FFEB;
+    line-height: 1;
+    margin-bottom: 3px;
+  }
+
+  .stat-item .si-label {
+    font-size: 10.5px;
+    color: #B2DFDB;
+    line-height: 1.3;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: linear-gradient(135deg, #004D40, #00695C);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-logo .fl-icon { font-size: 28px; }
+
+  .footer-logo .fl-text {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .footer-logo .fl-text small {
+    display: block;
+    font-size: 11px;
+    font-weight: 400;
+    color: #B2DFDB;
+  }
+
+  .footer-contact {
+    text-align: left;
+    color: #A7FFEB;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .footer-contact .fc-phone {
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+    direction: ltr;
+    display: block;
+  }
+
+  .footer-divider {
+    width: 1px;
+    height: 36px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  .footer-note {
+    font-size: 10px;
+    color: #80CBC4;
+    text-align: center;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: none; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-icon">🔬</div>
+      <div class="header-text">
+        <div class="header-tag">Dermatology · Veterinary Guide</div>
+        <h1>דלקות עור בחיות מחמד
+          <span>Skin Inflammations in Pets</span>
+        </h1>
+      </div>
+      <div class="header-badge">מדריך קליני</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- SECTION 1: Types -->
+    <div class="section-title">
+      <div class="num">1</div>
+      <h2>סוגי דלקות עור <span>Types of Skin Inflammations</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="type-cards">
+      <div class="type-card pyoderma">
+        <div class="tc-icon">🦠</div>
+        <div class="tc-name-he">פיודרמה</div>
+        <div class="tc-name-en">Pyoderma</div>
+        <div class="tc-desc">דלקת עור בקטריאלית<br>הנפוצה ביותר בכלבים</div>
+        <div class="type-badge">הכי שכיחה</div>
+      </div>
+      <div class="type-card fungal">
+        <div class="tc-icon">🍄</div>
+        <div class="tc-name-he">דרמטיטיס פטרייתית</div>
+        <div class="tc-name-en">Fungal Dermatitis</div>
+        <div class="tc-desc">מלסציה, קנדידה<br>לעיתים משנית</div>
+        <div class="type-badge">פטריות</div>
+      </div>
+      <div class="type-card parasitic">
+        <div class="tc-icon">🦟</div>
+        <div class="tc-name-he">דרמטיטיס טפילית</div>
+        <div class="tc-name-en">Parasitic Dermatitis</div>
+        <div class="tc-desc">קרדיות, פרעושים<br>כינים וטפילים</div>
+        <div class="type-badge">טפילים</div>
+      </div>
+      <div class="type-card allergic">
+        <div class="tc-icon">⚡</div>
+        <div class="tc-name-he">דרמטיטיס אלרגית</div>
+        <div class="tc-name-en">Allergic Dermatitis</div>
+        <div class="tc-desc">תגובה לאלרגן<br>אטופיה, מזון, פרעושים</div>
+        <div class="type-badge">אלרגיה</div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: Pyoderma -->
+    <div class="section-title">
+      <div class="num">2</div>
+      <h2>פיודרמה — הנפוצה ביותר <span>Pyoderma — Most Common</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="bacteria-fact">
+      <div class="bf-icon">🧫</div>
+      <div class="bf-text">
+        הגורם העיקרי: <strong>Staphylococcus pseudintermedius</strong> — חיידק קומנסלי שהופך לפתוגן כשהגנת העור נשברת
+      </div>
+    </div>
+
+    <div class="pyoderma-grid">
+      <div class="info-box">
+        <h3>⚠️ גורמים מסייעים</h3>
+        <ul>
+          <li>שבר בהגנת העור — גרד ושריטות</li>
+          <li>לחות מתמשכת וקפלי עור</li>
+          <li>אלרגיה בסיסית (אטופיה)</li>
+          <li>הפרעות הורמונליות (היפותירואיד)</li>
+          <li>חסר חיסוני</li>
+        </ul>
+      </div>
+      <div class="info-box">
+        <h3>🔍 סימנים קליניים</h3>
+        <ul>
+          <li>פצעונים <small style="color:#888">(Pustules)</small></li>
+          <li>גלדים ועור פתיתי <small style="color:#888">(Crusts / Scales)</small></li>
+          <li>אדמומיות ונפיחות</li>
+          <li>ריח רע מהעור</li>
+          <li>נשירת שיער <small style="color:#888">(Alopecia)</small></li>
+          <li>גרד ואי-נוחות</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="layers-row">
+      <div class="layer-badge superficial">
+        <div class="lb-dot">🔵</div>
+        <div class="lb-he">שטחית</div>
+        <div class="lb-en">Superficial</div>
+        <div class="lb-desc">שכבה עליונה בלבד — קלה יחסית</div>
+      </div>
+      <div class="layer-badge deep">
+        <div class="lb-dot">🟠</div>
+        <div class="lb-he">עמוקה</div>
+        <div class="lb-en">Deep</div>
+        <div class="lb-desc">חמורה יותר — כואבת, דורשת טיפול ממושך</div>
+      </div>
+      <div class="layer-badge follicle">
+        <div class="lb-dot">🔴</div>
+        <div class="lb-he">פוליקוליטיס</div>
+        <div class="lb-en">Folliculitis</div>
+        <div class="lb-desc">זיהום בזקיקי שיער — נפוץ בגב הכלב</div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: Itch Cycle -->
+    <div class="section-title">
+      <div class="num">3</div>
+      <h2>מחזור הגרד <span>The Itch-Scratch Cycle</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="cycle-container">
+      <div class="cycle-steps">
+        <div class="cycle-step">
+          <div class="cs-icon">😣</div>
+          <div class="cs-text">גרד<br><small style="font-size:10px;color:#80CBC4;">Itch</small></div>
+        </div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step">
+          <div class="cs-icon">✋</div>
+          <div class="cs-text">שריטה<br><small style="font-size:10px;color:#80CBC4;">Scratch</small></div>
+        </div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step">
+          <div class="cs-icon">🩹</div>
+          <div class="cs-text">נזק לעור<br><small style="font-size:10px;color:#80CBC4;">Skin damage</small></div>
+        </div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step">
+          <div class="cs-icon">🦠</div>
+          <div class="cs-text">זיהום<br><small style="font-size:10px;color:#80CBC4;">Infection</small></div>
+        </div>
+        <div class="cycle-arrow">→</div>
+        <div class="cycle-step" style="border-color:#FF5722;">
+          <div class="cs-icon">🔄</div>
+          <div class="cs-text" style="color:#FF5722;">עוד גרד!<br><small style="font-size:10px;color:#FFCCBC;">More itch</small></div>
+        </div>
+      </div>
+      <div class="cycle-warning">
+        <span>⛔</span>
+        <span>חייבים לשבור את המחזור — טיפול מקיף ולא רק סימפטומטי!</span>
+      </div>
+    </div>
+
+    <!-- SECTION 4: Diagnosis & Treatment -->
+    <div class="section-title">
+      <div class="num">4</div>
+      <h2>אבחנה וטיפול <span>Diagnosis &amp; Treatment</span></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="dt-grid">
+      <div class="dt-box diagnosis">
+        <h3>🔬 אבחנה</h3>
+        <div class="dt-item">
+          <div class="di-icon">🧪</div>
+          <div class="di-text">
+            <strong>בדיקה ציטולוגית</strong>
+            <small>Cytology — זיהוי חיידקים ותאים</small>
+          </div>
+        </div>
+        <div class="dt-item">
+          <div class="di-icon">🌱</div>
+          <div class="di-text">
+            <strong>תרבית ורגישות</strong>
+            <small>Culture &amp; Sensitivity — בחירת אנטיביוטיקה</small>
+          </div>
+        </div>
+        <div class="dt-item">
+          <div class="di-icon">🔦</div>
+          <div class="di-text">
+            <strong>ביופסיה עור</strong>
+            <small>Skin Biopsy — לאבחנות מורכבות</small>
+          </div>
+        </div>
+        <div class="dt-item">
+          <div class="di-icon">📋</div>
+          <div class="di-text">
+            <strong>היסטוריה מלאה</strong>
+            <small>גיל, גזע, תרופות, חשיפה</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="dt-box treatment">
+        <h3>💊 טיפול</h3>
+        <div class="dt-item">
+          <div class="di-icon">💊</div>
+          <div class="di-text">
+            <strong>אנטיביוטיקה מערכתית</strong>
+            <small>3–8 שבועות לפי עומק הזיהום</small>
+          </div>
+        </div>
+        <div class="dt-item">
+          <div class="di-icon">🛁</div>
+          <div class="di-text">
+            <strong>שמפו אנטיבקטריאלי</strong>
+            <small>Chlorhexidine 2–4% — 2-3×/שבוע</small>
+          </div>
+        </div>
+        <div class="dt-item">
+          <div class="di-icon">🔍</div>
+          <div class="di-text">
+            <strong>טיפול בגורם הבסיסי</strong>
+            <small>אלרגיה, הורמונים, טפילים</small>
+          </div>
+        </div>
+        <div class="dt-item">
+          <div class="di-icon">🏠</div>
+          <div class="di-text">
+            <strong>טיפול מקומי</strong>
+            <small>ג'ל, תרסיס, קרם אנטיבקטריאלי</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <div class="wb-icon">⚠️</div>
+      <div class="wb-text">
+        <strong>חשוב ביותר:</strong> לא להפסיק אנטיביוטיקה מוקדם מדי! סיום מוקדם גורם לעמידות ולחזרת המחלה. יש להמשיך לפחות שבועיים לאחר היעלמות הסימנים.
+      </div>
+    </div>
+
+    <!-- STAT STRIP -->
+    <div class="stat-strip">
+      <div class="stat-item">
+        <div class="si-num">75%</div>
+        <div class="si-label">מהכלבים יחוו פיודרמה לפחות פעם אחת</div>
+      </div>
+      <div class="stat-item">
+        <div class="si-num">3–8</div>
+        <div class="si-label">שבועות טיפול אנטיביוטי לפיודרמה עמוקה</div>
+      </div>
+      <div class="stat-item">
+        <div class="si-num">2×</div>
+        <div class="si-label">שבועיים אחרי הבראה — ממשיכים טיפול</div>
+      </div>
+      <div class="stat-item">
+        <div class="si-num">90%</div>
+        <div class="si-label">מחלימים עם טיפול נכון ומציאת גורם</div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">
+      <div class="fl-icon">🐾</div>
+      <div class="fl-text">
+        Pet Care
+        <small>ד״ר גיל קרן | בת ים</small>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-note">
+      מידע מקצועי לצוות הרפואי<br>
+      Skin Inflammations · Clinical Reference
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-contact">
+      <span>לייעוץ ופגישה</span>
+      <span class="fc-phone">03-5513649</span>
+    </div>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>

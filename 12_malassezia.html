@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מלסציה — שמרי העור | Malassezia Yeast Overgrowth</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Arial Hebrew', 'David', Arial, sans-serif;
+    background: #F5E6C8;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #FFF8E1;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(230, 150, 0, 0.22);
+    border-radius: 4px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #E65100 0%, #F57F17 50%, #F9A825 100%);
+    padding: 32px 40px 26px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .header-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .header-icon {
+    font-size: 64px;
+    line-height: 1;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.18));
+  }
+
+  .header-text { flex: 1; }
+
+  .header-he {
+    font-size: 34px;
+    font-weight: 900;
+    color: #fff;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    line-height: 1.15;
+  }
+
+  .header-en {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    font-style: italic;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .header-tag {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    color: #fff;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 8px;
+    display: inline-block;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* ── BODY ── */
+  .body { padding: 18px 28px 18px 28px; }
+
+  /* ── INTRO BOX ── */
+  .intro-box {
+    background: linear-gradient(135deg, #FFF3E0, #FFF8E1);
+    border: 2px solid #F9A825;
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 16px;
+    text-align: center;
+    box-shadow: 0 2px 10px rgba(249, 168, 37, 0.15);
+  }
+
+  .intro-box p {
+    font-size: 15px;
+    color: #4E342E;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .intro-box strong {
+    color: #E65100;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .section-title-bar {
+    width: 5px;
+    height: 26px;
+    background: linear-gradient(180deg, #F9A825, #E65100);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .section-title h2 {
+    font-size: 17px;
+    font-weight: 800;
+    color: #4E342E;
+    line-height: 1.2;
+  }
+
+  .section-title span.en {
+    font-size: 11px;
+    color: #8D6E63;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* ── SMELL BOX ── */
+  .smell-box {
+    background: linear-gradient(135deg, #FF6F00, #F9A825);
+    border-radius: 14px;
+    padding: 18px 24px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-shadow: 0 4px 18px rgba(249, 168, 37, 0.35);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .smell-box::before {
+    content: '';
+    position: absolute;
+    top: -30px; left: -30px;
+    width: 120px; height: 120px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+
+  .smell-icon {
+    font-size: 52px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    position: relative;
+    z-index: 1;
+  }
+
+  .smell-text {
+    flex: 1;
+    position: relative;
+    z-index: 1;
+  }
+
+  .smell-text .main {
+    font-size: 18px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.3;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.15);
+  }
+
+  .smell-text .main em {
+    background: rgba(255,255,255,0.25);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-style: normal;
+  }
+
+  .smell-text .sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.92);
+    margin-top: 8px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .smell-pill {
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-weight: 600;
+    font-size: 12px;
+  }
+
+  /* ── BODY MAP ── */
+  .body-map {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .location-card {
+    background: #fff;
+    border: 1.5px solid #FFE082;
+    border-radius: 10px;
+    padding: 10px 6px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(249, 168, 37, 0.12);
+    transition: transform 0.2s;
+  }
+
+  .location-card .loc-icon {
+    font-size: 26px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .location-card .loc-name {
+    font-size: 12px;
+    font-weight: 800;
+    color: #4E342E;
+    display: block;
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+
+  .location-card .loc-desc {
+    font-size: 10px;
+    color: #795548;
+    line-height: 1.4;
+  }
+
+  /* ── TWO COLUMN ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .col-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+
+  .col-card.left-col {
+    border-top: 4px solid #F9A825;
+  }
+
+  .col-card.right-col {
+    border-top: 4px solid #E65100;
+    background: linear-gradient(135deg, #FFF3E0, #fff);
+  }
+
+  .col-card h3 {
+    font-size: 13px;
+    font-weight: 800;
+    color: #4E342E;
+    margin-bottom: 10px;
+  }
+
+  .col-card ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .col-card ul li {
+    font-size: 12px;
+    color: #5D4037;
+    padding: 4px 0;
+    border-bottom: 1px dashed #FFE082;
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    line-height: 1.4;
+  }
+
+  .col-card ul li:last-child { border-bottom: none; }
+
+  .col-card ul li::before {
+    content: '●';
+    color: #F9A825;
+    font-size: 8px;
+    margin-top: 4px;
+    flex-shrink: 0;
+  }
+
+  /* ── SECONDARY CAUSE ── */
+  .secondary-box {
+    text-align: center;
+    padding: 10px;
+  }
+
+  .arrow-chain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 10px 0;
+    flex-direction: row-reverse;
+  }
+
+  .arrow-node {
+    background: #F9A825;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  .arrow-node.secondary {
+    background: #E65100;
+  }
+
+  .arrow-symbol {
+    font-size: 20px;
+    color: #F9A825;
+    font-weight: 900;
+  }
+
+  .secondary-note {
+    font-size: 11px;
+    color: #E65100;
+    font-weight: 700;
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* ── DIAGNOSIS STEPS ── */
+  .diag-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .diag-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 12px 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    border-right: 4px solid #F9A825;
+  }
+
+  .step-num {
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(135deg, #F9A825, #E65100);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 900;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .step-content { flex: 1; }
+
+  .step-content .step-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #4E342E;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 3px;
+  }
+
+  .step-content .step-title .step-icon { font-size: 16px; }
+  .step-content .step-title .step-en {
+    font-size: 11px;
+    color: #8D6E63;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .step-content .step-desc {
+    font-size: 11.5px;
+    color: #6D4C41;
+    line-height: 1.5;
+  }
+
+  .step-content .step-note {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 10.5px;
+    color: #E65100;
+    background: #FFF3E0;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-style: italic;
+  }
+
+  /* ── TREATMENT ── */
+  .treat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .treat-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+
+  .treat-card h3 {
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, #F9A825, #FF8F00);
+    border-radius: 8px;
+    padding: 6px 12px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+
+  .treat-card.systemic h3 {
+    background: linear-gradient(135deg, #E65100, #BF360C);
+  }
+
+  .treat-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px dashed #FFE082;
+    font-size: 12px;
+    color: #5D4037;
+    line-height: 1.4;
+  }
+
+  .treat-item:last-child { border-bottom: none; }
+
+  .treat-item .t-icon { font-size: 16px; flex-shrink: 0; }
+
+  .treat-item strong { color: #E65100; }
+
+  /* ── WARNING BOX ── */
+  .warning-box {
+    background: linear-gradient(135deg, #BF360C, #E64A19);
+    border-radius: 12px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(191, 54, 12, 0.3);
+  }
+
+  .warning-icon { font-size: 36px; flex-shrink: 0; }
+
+  .warning-text {
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.5;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: linear-gradient(90deg, #F57F17, #F9A825, #FFB300);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+
+  .footer-logo {
+    font-size: 22px;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: none; padding: 0; }
+    .page {
+      box-shadow: none;
+      border-radius: 0;
+      width: 794px;
+      min-height: 1123px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-icon">🍞</div>
+      <div class="header-text">
+        <div class="header-he">מלסציה — שמרי העור</div>
+        <div class="header-en">Malassezia Yeast Overgrowth</div>
+        <span class="header-tag">עור וגרד | Dermatology</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- INTRO -->
+    <div class="intro-box">
+      <p>מלסציה היא שמר (פטרייה) שחי על עור בריא — <strong>הבעיה מתחילה כשהוא מתרבה יתר על המידה</strong></p>
+    </div>
+
+    <!-- SECTION 1: SMELL -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <h2>הסימן הכי אופייני <span class="en">| Classic Sign</span></h2>
+    </div>
+
+    <div class="smell-box">
+      <div class="smell-icon">👃</div>
+      <div class="smell-text">
+        <div class="main">ריח <em>צ'יפס / פופקורן</em> מתקתק מהעור — זה המלסציה!</div>
+        <div class="sub">
+          <span class="smell-pill">עור שמנוני</span>
+          <span class="smell-pill">גרד עז</span>
+          <span class="smell-pill">כהות עור (Hyperpigmentation)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2: BODY MAP -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <h2>איפה זה מופיע? <span class="en">| Common Locations</span></h2>
+    </div>
+
+    <div class="body-map">
+      <div class="location-card">
+        <span class="loc-icon">🐾</span>
+        <span class="loc-name">בין האצבעות</span>
+        <span class="loc-desc">כתמים חומים-חלודים, ליקוק כפייתי</span>
+      </div>
+      <div class="location-card">
+        <span class="loc-icon">👂</span>
+        <span class="loc-name">אוזניים</span>
+        <span class="loc-desc">חומר חום כהה, ריח אופייני</span>
+      </div>
+      <div class="location-card">
+        <span class="loc-icon">🔵</span>
+        <span class="loc-name">קפלי עור</span>
+        <span class="loc-desc">צוואר, בית שחי, מפשעה</span>
+      </div>
+      <div class="location-card">
+        <span class="loc-icon">🐶</span>
+        <span class="loc-name">שפתיים ופה</span>
+        <span class="loc-desc">כתמים ושחור סביב הפה</span>
+      </div>
+      <div class="location-card">
+        <span class="loc-icon">💨</span>
+        <span class="loc-name">תחת הזנב</span>
+        <span class="loc-desc">אזור חם ולח — פריחה ושמנוניות</span>
+      </div>
+    </div>
+
+    <!-- SECTION 3: WHY -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <h2>למה זה קורה? <span class="en">| Causes</span></h2>
+    </div>
+
+    <div class="two-col">
+      <div class="col-card left-col">
+        <h3>הגורמים העיקריים</h3>
+        <ul>
+          <li>אלרגיה (הכי נפוץ!) — שמן עור מוגבר</li>
+          <li>עור לח (אחרי שחייה, קפלים)</li>
+          <li>סבוריאה — עור שמנוני מולד</li>
+          <li>מחלות הורמונליות (קושינג, תת-תריס)</li>
+          <li>שימוש ממושך בסטרואידים / אנטיביוטיקה</li>
+        </ul>
+      </div>
+      <div class="col-card right-col">
+        <h3>⚠️ זה כמעט תמיד בעיה משנית!</h3>
+        <div class="secondary-box">
+          <div class="arrow-chain">
+            <div class="arrow-node secondary">מלסציה</div>
+            <div class="arrow-symbol">←</div>
+            <div class="arrow-node">בעיה בסיסית</div>
+          </div>
+          <div class="secondary-note">
+            אי אפשר לרפא מלסציה לצמיתות<br>
+            בלי לטפל בגורם הבסיסי!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: DIAGNOSIS -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <h2>אבחון <span class="en">| Diagnosis</span></h2>
+    </div>
+
+    <div class="diag-steps">
+      <div class="diag-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">
+            <span class="step-icon">🔬</span>
+            ציטולוגיה
+            <span class="step-en">Cytology</span>
+          </div>
+          <div class="step-desc">סלוטייפ + מיקרוסקופ — תוצאה תוך דקות</div>
+          <span class="step-note">מלסציה נראית כמו "כדורי בולינג בזוגות" (bipolar budding yeast)</span>
+        </div>
+      </div>
+      <div class="diag-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">
+            <span class="step-icon">💡</span>
+            מנורת Wood's Lamp
+            <span class="step-en">Wood's Lamp</span>
+          </div>
+          <div class="step-desc">בדיקת פלואורסנציה — לא תמיד חיובי עם מלסציה</div>
+        </div>
+      </div>
+      <div class="diag-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">
+            <span class="step-icon">💊</span>
+            תגובה לטיפול
+            <span class="step-en">Treatment Response</span>
+          </div>
+          <div class="step-desc">שיפור מהיר לאחר שמפו אנטי-פטרייתי מאשש את האבחנה</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 5: TREATMENT -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <h2>טיפול <span class="en">| Treatment</span></h2>
+    </div>
+
+    <div class="treat-grid">
+      <div class="treat-card">
+        <h3>🧴 טיפול מקומי</h3>
+        <div class="treat-item">
+          <span class="t-icon">🧴</span>
+          <div>שמפו <strong>Miconazole / Chlorhexidine</strong> — פעמיים בשבוע, <strong>10 דקות השהיה!</strong></div>
+        </div>
+        <div class="treat-item">
+          <span class="t-icon">🧴</span>
+          <div>קרם / ג'ל לאזורים קטנים וממוקדים</div>
+        </div>
+        <div class="treat-item">
+          <span class="t-icon">🐾</span>
+          <div>ספריי לבין האצבעות (Miconazole spray)</div>
+        </div>
+      </div>
+      <div class="treat-card systemic">
+        <h3>💊 טיפול מערכתי (חמור)</h3>
+        <div class="treat-item">
+          <span class="t-icon">💊</span>
+          <div><strong>Ketoconazole</strong> — אנטי-פטרייתי פומי</div>
+        </div>
+        <div class="treat-item">
+          <span class="t-icon">💊</span>
+          <div><strong>Itraconazole</strong> — חלופה בטוחה יותר</div>
+        </div>
+        <div class="treat-item">
+          <span class="t-icon">📅</span>
+          <div>משך טיפול: <strong>4–8 שבועות</strong> + חיפוש הגורם</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WARNING -->
+    <div class="warning-box">
+      <div class="warning-icon">⚠️</div>
+      <div class="warning-text">
+        הטיפול עובד — אבל בלי טיפול בגורם הבסיסי, המלסציה תחזור!
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-text">Pet Care | ד״ר גיל קרן | בת ים | 03-5513649</div>
+    <div class="footer-logo">🐾</div>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>

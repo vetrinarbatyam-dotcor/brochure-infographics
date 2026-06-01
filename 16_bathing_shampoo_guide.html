@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מדריך אמבטיה ושמפו רפואי | Bathing & Medicated Shampoo Guide</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Arial Hebrew', Arial, 'Segoe UI', sans-serif;
+    background: #B2EBF2;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,172,193,0.22);
+    border-radius: 4px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #006064 0%, #00838F 45%, #00ACC1 100%);
+    padding: 30px 40px 24px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50px; left: -50px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    z-index: 1;
+  }
+  .header-icon {
+    font-size: 56px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+  }
+  .header-text { flex: 1; }
+  .header-title-he {
+    font-size: 30px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .header-title-en {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.8);
+    margin-top: 3px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .header-badge {
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 6px 16px;
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  /* ── BODY ── */
+  .body {
+    padding: 18px 32px 20px 32px;
+  }
+
+  /* ── GOLDEN RULE ── */
+  .golden-rule {
+    background: linear-gradient(135deg, #006064 0%, #00ACC1 100%);
+    border-radius: 14px;
+    padding: 16px 22px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 4px 16px rgba(0,172,193,0.35);
+    position: relative;
+    overflow: hidden;
+  }
+  .golden-rule::before {
+    content: '';
+    position: absolute;
+    top: -20px; left: -20px;
+    width: 100px; height: 100px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  .golden-rule-icon {
+    font-size: 36px;
+    line-height: 1;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .golden-rule-text {
+    position: relative;
+    z-index: 1;
+  }
+  .golden-rule-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .golden-rule-content {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.4;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .golden-rule-highlight {
+    background: rgba(255,255,255,0.25);
+    border-radius: 6px;
+    padding: 1px 7px;
+    font-size: 15.5px;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    margin-top: 18px;
+  }
+  .section-title-bar {
+    width: 4px;
+    height: 22px;
+    background: linear-gradient(180deg, #00ACC1 0%, #006064 100%);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .section-title-he {
+    font-size: 16px;
+    font-weight: 800;
+    color: #006064;
+  }
+  .section-title-en {
+    font-size: 10px;
+    font-weight: 400;
+    color: #78909C;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-right: auto;
+  }
+
+  /* ── SHAMPOO CARDS GRID ── */
+  .shampoo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .shampoo-card {
+    border-radius: 12px;
+    padding: 13px 15px;
+    position: relative;
+    overflow: hidden;
+  }
+  .shampoo-card::after {
+    content: '';
+    position: absolute;
+    bottom: -15px; left: -15px;
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    opacity: 0.12;
+  }
+
+  /* Purple — antibacterial */
+  .card-purple {
+    background: linear-gradient(135deg, #F3E5F5 0%, #EDE7F6 100%);
+    border: 1.5px solid #CE93D8;
+  }
+  .card-purple .card-accent { color: #7B1FA2; }
+  .card-purple .card-tag { background: #7B1FA2; }
+  .card-purple::after { background: #7B1FA2; }
+
+  /* Yellow — antifungal */
+  .card-yellow {
+    background: linear-gradient(135deg, #FFFDE7 0%, #FFF8E1 100%);
+    border: 1.5px solid #FFD54F;
+  }
+  .card-yellow .card-accent { color: #F57F17; }
+  .card-yellow .card-tag { background: #F57F17; }
+  .card-yellow::after { background: #F9A825; }
+
+  /* Green — soothing */
+  .card-green {
+    background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+    border: 1.5px solid #A5D6A7;
+  }
+  .card-green .card-accent { color: #2E7D32; }
+  .card-green .card-tag { background: #2E7D32; }
+  .card-green::after { background: #388E3C; }
+
+  /* Blue — anti-seborrhea */
+  .card-blue {
+    background: linear-gradient(135deg, #E3F2FD 0%, #E8EAF6 100%);
+    border: 1.5px solid #90CAF9;
+  }
+  .card-blue .card-accent { color: #1565C0; }
+  .card-blue .card-tag { background: #1565C0; }
+  .card-blue::after { background: #1976D2; }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .card-emoji { font-size: 22px; line-height: 1; }
+  .card-title-he {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+  .card-title-en {
+    font-size: 9.5px;
+    font-weight: 400;
+    opacity: 0.7;
+    margin-top: 1px;
+  }
+  .card-tag {
+    display: inline-block;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 10px;
+    margin-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+  .card-indication {
+    font-size: 11.5px;
+    color: #37474F;
+    line-height: 1.5;
+    margin-bottom: 6px;
+  }
+  .card-freq {
+    font-size: 10.5px;
+    color: #546E7A;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .card-freq-icon { font-size: 12px; }
+  .card-freq-note {
+    font-size: 10px;
+    font-weight: 700;
+    color: #F57F17;
+    margin-right: 4px;
+  }
+
+  /* ── WARNING BAR ── */
+  .warning-bar {
+    background: linear-gradient(135deg, #FFEBEE 0%, #FCE4EC 100%);
+    border: 1.5px solid #EF9A9A;
+    border-radius: 10px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .warning-icon { font-size: 24px; flex-shrink: 0; }
+  .warning-text { font-size: 12px; color: #B71C1C; font-weight: 600; line-height: 1.5; }
+  .warning-text strong { font-size: 13px; }
+  .warning-ph {
+    background: #B71C1C;
+    color: #fff;
+    border-radius: 8px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 0 3px;
+  }
+
+  /* ── STEPS FLOW ── */
+  .steps-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .step-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #E0F7FA;
+    border-radius: 10px;
+    padding: 9px 14px;
+    border-right: 4px solid #00ACC1;
+    position: relative;
+  }
+  .step-row.step-special {
+    background: linear-gradient(135deg, #E0F7FA 0%, #B2EBF2 100%);
+    border-right-color: #006064;
+  }
+  .step-num {
+    width: 26px;
+    height: 26px;
+    background: linear-gradient(135deg, #00ACC1, #006064);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(0,172,193,0.4);
+  }
+  .step-emoji { font-size: 20px; flex-shrink: 0; }
+  .step-text { font-size: 12.5px; color: #004D40; font-weight: 600; line-height: 1.4; flex: 1; }
+  .step-text em {
+    font-style: normal;
+    background: rgba(0,96,100,0.12);
+    border-radius: 4px;
+    padding: 0 5px;
+    font-weight: 700;
+  }
+  .step-connector {
+    width: 2px;
+    height: 7px;
+    background: linear-gradient(180deg, #00ACC1, #B2EBF2);
+    margin: 0 auto;
+    border-radius: 2px;
+    margin-right: 19px;
+  }
+
+  /* ── FREQUENCY TABLE ── */
+  .freq-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,172,193,0.12);
+  }
+  .freq-table thead tr {
+    background: linear-gradient(135deg, #006064, #00ACC1);
+    color: #fff;
+  }
+  .freq-table thead th {
+    padding: 9px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+  }
+  .freq-table thead th:last-child {
+    text-align: left;
+    border-right: 1.5px solid rgba(255,255,255,0.3);
+  }
+  .freq-table tbody tr:nth-child(odd) { background: #E0F7FA; }
+  .freq-table tbody tr:nth-child(even) { background: #ffffff; }
+  .freq-table tbody tr:hover { background: #B2EBF2; }
+  .freq-table tbody tr.row-warning { background: #FFF3E0 !important; }
+  .freq-table tbody td {
+    padding: 8px 14px;
+    font-size: 12px;
+    color: #263238;
+    border-bottom: 1px solid rgba(0,172,193,0.1);
+    text-align: right;
+  }
+  .freq-table tbody td:last-child {
+    font-weight: 700;
+    color: #006064;
+    border-right: 1.5px solid rgba(0,172,193,0.2);
+    text-align: left;
+  }
+  .freq-table tbody tr.row-warning td { color: #E65100; }
+  .freq-table tbody tr.row-warning td:last-child { color: #BF360C; }
+
+  /* ── TIPS GRID ── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .tip-card {
+    background: linear-gradient(135deg, #E0F7FA 0%, #F1F8E9 100%);
+    border: 1.5px solid #80DEEA;
+    border-radius: 11px;
+    padding: 11px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .tip-emoji { font-size: 22px; flex-shrink: 0; line-height: 1.2; }
+  .tip-content { flex: 1; }
+  .tip-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #006064;
+    margin-bottom: 3px;
+  }
+  .tip-desc {
+    font-size: 11px;
+    color: #37474F;
+    line-height: 1.5;
+  }
+  .tip-desc em {
+    font-style: normal;
+    color: #00838F;
+    font-weight: 700;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: linear-gradient(135deg, #004D40 0%, #006064 100%);
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 16px;
+  }
+  .footer-brand {
+    font-size: 14px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+  }
+  .footer-details {
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+    text-align: left;
+  }
+  .footer-phone {
+    font-size: 13px;
+    font-weight: 700;
+    color: #80DEEA;
+    direction: ltr;
+    display: block;
+    text-align: left;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #B2EBF2, transparent);
+    margin: 4px 0;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-icon">🛁</div>
+      <div class="header-text">
+        <div class="header-title-he">מדריך אמבטיה ושמפו רפואי</div>
+        <div class="header-title-en">Bathing &amp; Medicated Shampoo Guide</div>
+      </div>
+      <div class="header-badge">🐾 Pet Care</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- GOLDEN RULE -->
+    <div class="golden-rule">
+      <div class="golden-rule-icon">⏱️</div>
+      <div class="golden-rule-text">
+        <div class="golden-rule-label">כלל הזהב | Golden Rule</div>
+        <div class="golden-rule-content">
+          השמפו חייב להישאר על העור
+          <span class="golden-rule-highlight">10 דקות</span>
+          לפני שטיפה — אחרת לא עובד!
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: SHAMPOO TYPES -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <div class="section-title-he">סוגי שמפו רפואי</div>
+      <div class="section-title-en">Types of Medicated Shampoo</div>
+    </div>
+
+    <div class="shampoo-grid">
+
+      <!-- Purple: Antibacterial -->
+      <div class="shampoo-card card-purple">
+        <div class="card-header">
+          <div class="card-emoji">🟣</div>
+          <div>
+            <div class="card-title-he card-accent">אנטי-בקטריאלי</div>
+            <div class="card-title-en">Antibacterial · Chlorhexidine 2–4%</div>
+          </div>
+        </div>
+        <span class="card-tag">Chlorhexidine 2–4%</span>
+        <div class="card-indication">לפיודרמה ודלקות חיידקיות בעור</div>
+        <div class="card-freq">
+          <span class="card-freq-icon">📅</span>
+          <span>2–3x/שבוע בחריף &nbsp;|&nbsp; x1/שבוע בתחזוקה</span>
+        </div>
+      </div>
+
+      <!-- Yellow: Antifungal -->
+      <div class="shampoo-card card-yellow">
+        <div class="card-header">
+          <div class="card-emoji">🟡</div>
+          <div>
+            <div class="card-title-he card-accent">אנטי-פטרייתי</div>
+            <div class="card-title-en">Antifungal · Miconazole + Chlorhexidine</div>
+          </div>
+        </div>
+        <span class="card-tag">Miconazole + Chlorhexidine</span>
+        <div class="card-indication">למלסציה ודרמטופיטים (גזזת)</div>
+        <div class="card-freq">
+          <span class="card-freq-icon">📅</span>
+          <span>2x/שבוע</span>
+          <span class="card-freq-note">— 10 דקות חובה!</span>
+        </div>
+      </div>
+
+      <!-- Green: Soothing -->
+      <div class="shampoo-card card-green">
+        <div class="card-header">
+          <div class="card-emoji">🟢</div>
+          <div>
+            <div class="card-title-he card-accent">מרגיע / לחות</div>
+            <div class="card-title-en">Soothing · Oatmeal, Ceramide</div>
+          </div>
+        </div>
+        <span class="card-tag">Oatmeal · Ceramide</span>
+        <div class="card-indication">לעור יבש, אלרגיות קלות, לאחר גזזת</div>
+        <div class="card-freq">
+          <span class="card-freq-icon">📅</span>
+          <span>לפי הצורך הקליני</span>
+        </div>
+      </div>
+
+      <!-- Blue: Anti-seborrhea -->
+      <div class="shampoo-card card-blue">
+        <div class="card-header">
+          <div class="card-emoji">🔵</div>
+          <div>
+            <div class="card-title-he card-accent">אנטי-סבוריאה</div>
+            <div class="card-title-en">Anti-seborrhea · Salicylic + Sulfur / Selenium</div>
+          </div>
+        </div>
+        <span class="card-tag">Salicylic + Sulfur / Selenium</span>
+        <div class="card-indication">לקשקשים ועור שמנוני מוגזם</div>
+        <div class="card-freq">
+          <span class="card-freq-icon">📅</span>
+          <span>x1–2/שבוע</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- WARNING: Human shampoo -->
+    <div class="warning-bar">
+      <div class="warning-icon">❌</div>
+      <div class="warning-text">
+        <strong>אסור: שמפו אנושי!</strong> — pH
+        <span class="warning-ph">4.5–5.5</span>
+        לאדם לעומת
+        <span class="warning-ph">7.0</span>
+        לכלב — פוגע במחסום העור ומזמין זיהומים
+      </div>
+    </div>
+
+    <!-- SECTION 2: BATHING STEPS -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <div class="section-title-he">שלבי אמבטיה נכונה</div>
+      <div class="section-title-en">Step-by-Step Bathing Protocol</div>
+    </div>
+
+    <div class="steps-flow">
+
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-emoji">🚿</div>
+        <div class="step-text">הרטב עם <em>מים פושרים</em> — לא חמים! מהגוף קדימה, ראש אחרון</div>
+      </div>
+      <div class="step-connector"></div>
+
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-emoji">🐾</div>
+        <div class="step-text">הרחק שמפו מעיניים ואוזניים — הכנס <em>פד כותנה</em> לאוזניים לפני</div>
+      </div>
+      <div class="step-connector"></div>
+
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-emoji">🧴</div>
+        <div class="step-text">הכנס שמפו ועסה <em>עדין בכיוון השיער</em> — כל האזורים</div>
+      </div>
+      <div class="step-connector"></div>
+
+      <div class="step-row step-special">
+        <div class="step-num">4</div>
+        <div class="step-emoji">⏱️</div>
+        <div class="step-text"><em>10 דקות המתנה</em> — שחקו, ניגבו עצמכם, אל תשטפו!</div>
+      </div>
+      <div class="step-connector"></div>
+
+      <div class="step-row">
+        <div class="step-num">5</div>
+        <div class="step-emoji">💧</div>
+        <div class="step-text">שטיפה ממושכת ויסודית — <em>שאריות שמפו גורמות גירוד</em></div>
+      </div>
+      <div class="step-connector"></div>
+
+      <div class="step-row">
+        <div class="step-num">6</div>
+        <div class="step-emoji">🏻</div>
+        <div class="step-text">ייבוש עדין — <em>לנגב בלי לחכוך</em>, לא ללחוץ חזק על העור</div>
+      </div>
+
+    </div>
+
+    <!-- SECTION 3: FREQUENCY TABLE -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <div class="section-title-he">כמה פעמים לרחוץ?</div>
+      <div class="section-title-en">Bathing Frequency by Condition</div>
+    </div>
+
+    <table class="freq-table">
+      <thead>
+        <tr>
+          <th>מצב / מחלה</th>
+          <th style="text-align:left; padding-right:14px;">תדירות מומלצת</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>כלב בריא, עור רגיל</td>
+          <td>פעם בחודש</td>
+        </tr>
+        <tr>
+          <td>אלרגיה פעילה</td>
+          <td>כל שבוע (לפי הוראת רופא)</td>
+        </tr>
+        <tr>
+          <td>פיודרמה / מלסציה</td>
+          <td>2–3x/שבוע</td>
+        </tr>
+        <tr>
+          <td>דרמטופיטים (גזזת)</td>
+          <td>2x/שבוע</td>
+        </tr>
+        <tr class="row-warning">
+          <td>⚠️ רחצה יתרה על המידה</td>
+          <td>מייבש ומכלה שומנים טבעיים!</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- SECTION 4: TIPS -->
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <div class="section-title-he">טיפים חשובים</div>
+      <div class="section-title-en">Important Tips</div>
+    </div>
+
+    <div class="tips-grid">
+
+      <div class="tip-card">
+        <div class="tip-emoji">🌡️</div>
+        <div class="tip-content">
+          <div class="tip-title">מים פושרים בלבד</div>
+          <div class="tip-desc">מים חמים מרחיבים נקבוביות ומסייעים <em>להתפשטות מלסציה</em> — תמיד פושרים</div>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-emoji">👂</div>
+        <div class="tip-content">
+          <div class="tip-title">הגנה על אוזניים ועיניים</div>
+          <div class="tip-desc">פד כותנה לאוזניים <em>לפני</em> הרחצה — מונע אוטיטיס מתכבד</div>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-emoji">💨</div>
+        <div class="tip-content">
+          <div class="tip-title">ייבוש יסודי תמיד</div>
+          <div class="tip-desc">לחות שנשארת = <em>קרקע לגידול מלסציה</em> — מייבש שיער חם–נמוך או מגבת</div>
+        </div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-emoji">📋</div>
+        <div class="tip-content">
+          <div class="tip-title">לפי הוראות הרופא</div>
+          <div class="tip-desc">אל תשנו תדירות לבד — <em>רחצה מועטה מדי</em> מכשילה את הטיפול</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div><!-- end .body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-brand">Pet Care 🐾 ד״ר גיל קרן</div>
+    <div class="footer-details">
+      <span>בת ים</span>
+      <span class="footer-phone">03-5513649</span>
+    </div>
+  </div>
+
+</div><!-- end .page -->
+</body>
+</html>

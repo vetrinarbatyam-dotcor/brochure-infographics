@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אלרגיית פרעושים (FAD) - Pet Care</title>
+<style>
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    width: 794px;
+    min-height: 1123px;
+    margin: 0 auto;
+    background: #fff;
+    font-family: 'Segoe UI', 'Arial Hebrew', Arial, sans-serif;
+    direction: rtl;
+    color: #1a1a1a;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #B71C1C 0%, #F44336 60%, #E53935 100%);
+    padding: 28px 36px 22px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px;
+    width: 180px; height: 180px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: -30px;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.9);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .header h1 {
+    font-size: 40px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  .header h1 .en-title {
+    display: block;
+    font-size: 15px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 1px;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .header-subtitle {
+    margin-top: 10px;
+    font-size: 15px;
+    color: rgba(255,255,255,0.88);
+    font-weight: 400;
+  }
+
+  /* MAIN LAYOUT */
+  .main {
+    padding: 20px 28px 0 28px;
+  }
+
+  /* IMPORTANT FACT BOX */
+  .fact-box {
+    background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%);
+    border: 2.5px solid #F44336;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fact-box::before {
+    content: '⚠️';
+    position: absolute;
+    left: 18px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 36px;
+    opacity: 0.15;
+  }
+
+  .fact-box .section-label {
+    color: #B71C1C;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .fact-box .section-label .icon {
+    font-size: 14px;
+  }
+
+  .fact-box .fact-main {
+    font-size: 18px;
+    font-weight: 800;
+    color: #B71C1C;
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+
+  .fact-box .fact-en {
+    font-size: 11.5px;
+    color: #C62828;
+    font-style: italic;
+    font-weight: 400;
+    opacity: 0.8;
+  }
+
+  /* SECTION STYLES */
+  .section {
+    margin-bottom: 16px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #FFCDD2;
+  }
+
+  .section-icon {
+    width: 32px; height: 32px;
+    background: #F44336;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #B71C1C;
+  }
+
+  .section-title-en {
+    font-size: 10px;
+    color: #E57373;
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  /* LIFE CYCLE */
+  .lifecycle {
+    background: #FFEBEE;
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+
+  .lifecycle-stages {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-direction: row-reverse;
+  }
+
+  .lifecycle-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    text-align: center;
+  }
+
+  .stage-bubble {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: #fff;
+    border: 2.5px solid #F44336;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(244,67,54,0.18);
+  }
+
+  .stage-emoji {
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .stage-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #B71C1C;
+    line-height: 1.1;
+  }
+
+  .stage-label-en {
+    font-size: 9px;
+    color: #E57373;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .lifecycle-arrow {
+    font-size: 20px;
+    color: #F44336;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .lifecycle-note {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #B71C1C;
+    background: rgba(244,67,54,0.1);
+    border-radius: 6px;
+    padding: 6px 12px;
+  }
+
+  /* TWO COLUMN LAYOUT */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  /* SIGNS GRID */
+  .signs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .sign-card {
+    background: #FFEBEE;
+    border-radius: 10px;
+    padding: 10px 12px;
+    border-right: 3px solid #F44336;
+  }
+
+  .sign-card.warning {
+    background: #FFF3E0;
+    border-right-color: #FF9800;
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .sign-card.warning .warn-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .sign-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #B71C1C;
+    line-height: 1.2;
+  }
+
+  .sign-en {
+    font-size: 10px;
+    color: #EF9A9A;
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  .sign-card.warning .sign-title {
+    color: #E65100;
+    font-size: 12px;
+  }
+
+  /* DIAGNOSIS */
+  .diag-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .diag-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    color: #2d2d2d;
+    line-height: 1.4;
+  }
+
+  .diag-dot {
+    width: 20px; height: 20px;
+    background: #F44336;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .diag-note {
+    background: #FFEBEE;
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #B71C1C;
+    font-style: italic;
+    margin-top: 8px;
+    border-right: 3px solid #EF9A9A;
+  }
+
+  /* TREATMENT CARDS */
+  .treatment-col {
+    background: #FFEBEE;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+
+  .treatment-col.prevention {
+    background: #E8F5E9;
+  }
+
+  .treatment-col-header {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #B71C1C;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid rgba(183,28,28,0.2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .treatment-col.prevention .treatment-col-header {
+    color: #2E7D32;
+    border-bottom-color: rgba(46,125,50,0.2);
+  }
+
+  .treat-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .treat-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12px;
+    color: #2d2d2d;
+    line-height: 1.4;
+  }
+
+  .treat-list li::before {
+    content: '•';
+    color: #F44336;
+    font-size: 16px;
+    line-height: 1;
+    flex-shrink: 0;
+    margin-top: -1px;
+  }
+
+  .treatment-col.prevention .treat-list li::before {
+    color: #4CAF50;
+  }
+
+  .treat-list li .key-tag {
+    background: #F44336;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .treatment-col.prevention .treat-list li .key-tag {
+    background: #4CAF50;
+  }
+
+  /* SECTION BOX */
+  .section-box {
+    background: #fff;
+    border-radius: 12px;
+    border: 1.5px solid #FFCDD2;
+    padding: 14px 16px;
+  }
+
+  /* FOOTER */
+  .footer {
+    background: #B71C1C;
+    margin-top: 20px;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    direction: rtl;
+  }
+
+  .footer-brand {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .footer-brand span {
+    opacity: 0.7;
+    font-weight: 400;
+    margin-right: 8px;
+  }
+
+  .footer-contact {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    direction: ltr;
+    text-align: left;
+  }
+
+  .footer-tagline {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    font-style: italic;
+  }
+
+  /* DECORATIVE DIVIDER */
+  .divider {
+    height: 3px;
+    background: linear-gradient(to left, #F44336, #FFCDD2, #F44336);
+    border-radius: 2px;
+    margin: 16px 0;
+    opacity: 0.3;
+  }
+
+  @media print {
+    body {
+      margin: 0;
+    }
+    .footer {
+      position: relative;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">מדריך קליני לבעלי חיים</div>
+  <h1>
+    🦟 אלרגיית פרעושים (FAD)
+    <span class="en-title">Flea Allergy Dermatitis</span>
+  </h1>
+  <div class="header-subtitle">המחלת עור הנפוצה ביותר בכלבים וחתולים</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- SECTION 1: IMPORTANT FACT -->
+  <div class="fact-box" style="margin-top: 18px;">
+    <div class="section-label">
+      <span class="icon">⚠️</span>
+      עובדה חשובה
+    </div>
+    <div class="fact-main">
+      עקיצה אחת בלבד של פרעוש מספיקה לגרור תגובה אלרגית חמורה!
+    </div>
+    <div class="fact-en">Just ONE flea bite can trigger a severe allergic reaction</div>
+  </div>
+
+  <!-- SECTION 2: LIFE CYCLE -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🔄</div>
+      <div>
+        <div class="section-title">מחזור חיי הפרעוש</div>
+        <div class="section-title-en">Flea Life Cycle</div>
+      </div>
+    </div>
+
+    <div class="lifecycle">
+      <div class="lifecycle-stages">
+        <div class="lifecycle-stage">
+          <div class="stage-bubble">
+            <div class="stage-emoji">🥚</div>
+          </div>
+          <div class="stage-label">ביצים</div>
+          <div class="stage-label-en">Eggs</div>
+        </div>
+        <div class="lifecycle-arrow">←</div>
+        <div class="lifecycle-stage">
+          <div class="stage-bubble">
+            <div class="stage-emoji">🐛</div>
+          </div>
+          <div class="stage-label">זחלים</div>
+          <div class="stage-label-en">Larvae</div>
+        </div>
+        <div class="lifecycle-arrow">←</div>
+        <div class="lifecycle-stage">
+          <div class="stage-bubble">
+            <div class="stage-emoji">💤</div>
+          </div>
+          <div class="stage-label">גלם</div>
+          <div class="stage-label-en">Pupae</div>
+        </div>
+        <div class="lifecycle-arrow">←</div>
+        <div class="lifecycle-stage">
+          <div class="stage-bubble">
+            <div class="stage-emoji">🦟</div>
+          </div>
+          <div class="stage-label">פרעוש בוגר</div>
+          <div class="stage-label-en">Adult Flea</div>
+        </div>
+      </div>
+      <div class="lifecycle-note">
+        🏠 95% מהפרעושים חיים בסביבה — לא על החיה!
+      </div>
+    </div>
+  </div>
+
+  <!-- TWO COLUMN: SIGNS + DIAGNOSIS -->
+  <div class="two-col">
+
+    <!-- SECTION 3: CLINICAL SIGNS -->
+    <div class="section" style="margin-bottom: 0;">
+      <div class="section-header">
+        <div class="section-icon">🔍</div>
+        <div>
+          <div class="section-title">סימנים קליניים</div>
+          <div class="section-title-en">Clinical Signs</div>
+        </div>
+      </div>
+
+      <div class="signs-grid">
+        <div class="sign-card">
+          <div class="sign-title">גרד עז</div>
+          <div class="sign-en">Intense pruritis — tail, groin, belly</div>
+        </div>
+        <div class="sign-card">
+          <div class="sign-title">שריטות עד דם</div>
+          <div class="sign-en">Self-trauma</div>
+        </div>
+        <div class="sign-card">
+          <div class="sign-title">נשירת שיער</div>
+          <div class="sign-en">Alopecia</div>
+        </div>
+        <div class="sign-card">
+          <div class="sign-title">הוט ספוטס</div>
+          <div class="sign-en">Hot Spots</div>
+        </div>
+        <div class="sign-card" style="grid-column: span 2;">
+          <div class="sign-title">עור עבה ומקומט</div>
+          <div class="sign-en">Lichenification — chronic inflammation</div>
+        </div>
+        <div class="sign-card warning">
+          <div class="warn-icon">⚠️</div>
+          <div class="sign-title">גם אם לא רואים פרעושים — לא מוציאים מהאבחנה!</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: DIAGNOSIS -->
+    <div class="section" style="margin-bottom: 0;">
+      <div class="section-header">
+        <div class="section-icon">🩺</div>
+        <div>
+          <div class="section-title">אבחנה</div>
+          <div class="section-title-en">Diagnosis</div>
+        </div>
+      </div>
+
+      <div class="section-box">
+        <ul class="diag-list">
+          <li>
+            <div class="diag-dot">1</div>
+            <div>בדיקה קלינית על ידי וטרינר</div>
+          </li>
+          <li>
+            <div class="diag-dot">2</div>
+            <div>חיפוש <strong>"אבק פרעושים"</strong> (flea dirt) — כתמים שחורים קטנים בעור</div>
+          </li>
+          <li>
+            <div class="diag-dot">3</div>
+            <div>בדיקת תגובה לטיפול נגד פרעושים</div>
+          </li>
+        </ul>
+        <div class="diag-note">
+          💡 אבק פרעושים על ניר לח — הופך לאדום (כי מכיל דם)
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end two-col -->
+
+  <!-- SECTION 5: TREATMENT & PREVENTION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">💊</div>
+      <div>
+        <div class="section-title">טיפול ומניעה</div>
+        <div class="section-title-en">Treatment &amp; Prevention</div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-bottom: 0;">
+      <div class="treatment-col">
+        <div class="treatment-col-header">
+          💊 טיפול
+        </div>
+        <ul class="treat-list">
+          <li>נוגדי גרד — קורטיקוסטרואידים, אפוקוול (Apoquel)</li>
+          <li>אנטיביוטיקה אם יש זיהום משני</li>
+          <li>שמפו מרגיע ותחבושות לפצעים</li>
+          <li>טיפול סביבתי מלא בבית ובחצר</li>
+        </ul>
+      </div>
+      <div class="treatment-col prevention">
+        <div class="treatment-col-header" style="color: #2E7D32;">
+          🔑 מניעה
+        </div>
+        <ul class="treat-list">
+          <li><span class="key-tag">חובה</span> טיפול חודשי קבוע בכל בעלי החיים בבית</li>
+          <li>ניקוי הבית — שואב אבק, כביסת מצעים בחום גבוה</li>
+          <li>ספוט-און (Frontline, Advocate)</li>
+          <li>טבליות (Bravecto, Nexgard)</li>
+          <li>צווארון נגד פרעושים (Seresto)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end main -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-brand">
+    🐾 Pet Care
+    <span>| ד״ר גיל קרן | בת ים</span>
+  </div>
+  <div class="footer-tagline">טיפול מקצועי, חמלה אמיתית</div>
+  <div class="footer-contact">📞 03-5513649</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אומגה-3 ובריאות העור והפרווה | Omega-3 for Skin & Coat Health</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Arial Hebrew', Arial, 'Segoe UI', sans-serif;
+    background: #E0F2F1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0, 137, 123, 0.2);
+    border-radius: 4px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #00695C 0%, #00897B 55%, #26A69A 100%);
+    padding: 34px 44px 28px 44px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; right: -50px;
+    width: 190px; height: 190px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .header-icon {
+    font-size: 60px;
+    line-height: 1;
+    filter: drop-shadow(0 3px 8px rgba(0,0,0,0.2));
+  }
+  .header-text { flex: 1; }
+  .header-he {
+    font-size: 28px;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    line-height: 1.2;
+  }
+  .header-en {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.82);
+    margin-top: 5px;
+    letter-spacing: 0.5px;
+  }
+  .header-badge {
+    background: rgba(255,255,255,0.18);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    border-radius: 20px;
+    padding: 6px 16px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+  }
+
+  /* ── BODY ── */
+  .body {
+    padding: 22px 36px 24px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #00695C;
+    border-right: 4px solid #00897B;
+    padding-right: 10px;
+    margin-bottom: 12px;
+    letter-spacing: -0.2px;
+  }
+  .section-title .en {
+    font-size: 10px;
+    font-weight: 500;
+    color: #80CBC4;
+    margin-right: 8px;
+    font-weight: 400;
+  }
+
+  /* ── SECTION 1: מה זה אומגה-3 ── */
+  .omega-types {
+    display: flex;
+    gap: 10px;
+  }
+  .omega-card {
+    flex: 1;
+    border-radius: 10px;
+    padding: 14px 14px 12px 14px;
+    text-align: center;
+    position: relative;
+  }
+  .omega-card.fish {
+    background: linear-gradient(145deg, #E0F7FA, #B2EBF2);
+    border: 1.5px solid #80DEEA;
+  }
+  .omega-card.plant {
+    background: linear-gradient(145deg, #FFF8E1, #FFECB3);
+    border: 1.5px solid #FFD54F;
+  }
+  .omega-card .type-icon { font-size: 26px; margin-bottom: 6px; }
+  .omega-card .type-name {
+    font-size: 14px;
+    font-weight: 900;
+    color: #004D40;
+    margin-bottom: 2px;
+  }
+  .omega-card .type-full {
+    font-size: 8.5px;
+    color: #546E7A;
+    margin-bottom: 8px;
+    font-style: italic;
+    line-height: 1.3;
+  }
+  .omega-card .type-desc {
+    font-size: 11.5px;
+    color: #37474F;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .omega-badge {
+    display: inline-block;
+    border-radius: 12px;
+    padding: 3px 10px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .badge-best { background: #00897B; color: #fff; }
+  .badge-good { background: #26A69A; color: #fff; }
+  .badge-warn { background: #FFB300; color: #fff; }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #004D40, #00695C);
+    border-radius: 10px;
+    padding: 13px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .highlight-box .hl-icon { font-size: 28px; flex-shrink: 0; }
+  .highlight-box .hl-text {
+    font-size: 13px;
+    font-weight: 800;
+    color: #ffffff;
+    line-height: 1.45;
+  }
+  .highlight-box .hl-text span {
+    color: #A7FFEB;
+  }
+
+  /* ── SECTION 2: תועלות ── */
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .benefit-card {
+    background: #F1FFFE;
+    border: 1.5px solid #B2DFDB;
+    border-radius: 10px;
+    padding: 13px 14px 11px 14px;
+    position: relative;
+  }
+  .benefit-card .b-icon { font-size: 24px; margin-bottom: 5px; }
+  .benefit-card .b-title {
+    font-size: 13px;
+    font-weight: 900;
+    color: #00695C;
+    margin-bottom: 3px;
+  }
+  .benefit-card .b-desc {
+    font-size: 11px;
+    color: #546E7A;
+    line-height: 1.45;
+  }
+  .benefit-card .b-arrow {
+    font-size: 10px;
+    color: #00897B;
+    margin-top: 4px;
+    font-weight: 700;
+  }
+
+  /* ── SECTION 3: מינון ── */
+  .dosage-section { display: flex; gap: 14px; align-items: flex-start; }
+  .dosage-table-wrap { flex: 1.4; }
+  .dosage-side { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+
+  table.dosage {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    font-size: 12px;
+  }
+  table.dosage thead tr {
+    background: #00897B;
+    color: #fff;
+  }
+  table.dosage thead th {
+    padding: 9px 12px;
+    text-align: right;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  table.dosage tbody tr:nth-child(odd) { background: #E0F2F1; }
+  table.dosage tbody tr:nth-child(even) { background: #F1FFFE; }
+  table.dosage tbody td {
+    padding: 9px 12px;
+    color: #004D40;
+    font-weight: 600;
+    font-size: 12px;
+    border-bottom: 1px solid #B2DFDB;
+  }
+  table.dosage tbody tr:last-child td { border-bottom: none; }
+  .dosage-dog-label {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 800; color: #004D40;
+    margin-bottom: 7px;
+  }
+  .cat-box {
+    background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+    border: 1.5px solid #A5D6A7;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 12px;
+    color: #1B5E20;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .cat-box .cat-label {
+    font-size: 13px;
+    font-weight: 900;
+    margin-bottom: 3px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .warning-box {
+    background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+    border: 1.5px solid #FFCC02;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 11.5px;
+    color: #E65100;
+    font-weight: 700;
+    line-height: 1.5;
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .warning-box .w-icon { font-size: 20px; flex-shrink: 0; }
+
+  /* ── SECTION 4: מקורות ── */
+  .sources-list { display: flex; flex-direction: column; gap: 8px; }
+  .source-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid;
+  }
+  .source-card.gold { background: #FFFDE7; border-color: #FFD600; }
+  .source-card.silver { background: #F5F5F5; border-color: #BDBDBD; }
+  .source-card.bronze { background: #FBE9E7; border-color: #FFAB91; }
+  .source-card.plant { background: #F1F8E9; border-color: #AED581; }
+  .source-card .s-rank { font-size: 22px; flex-shrink: 0; }
+  .source-card .s-info { flex: 1; }
+  .source-card .s-name {
+    font-size: 13px;
+    font-weight: 900;
+    color: #212121;
+    margin-bottom: 2px;
+  }
+  .source-card .s-desc {
+    font-size: 10.5px;
+    color: #546E7A;
+  }
+  .source-card .s-stars {
+    font-size: 11px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+
+  /* ── SECTION 5: ציפיות ── */
+  .timeline {
+    display: flex;
+    gap: 0;
+    position: relative;
+    padding: 0 8px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    right: 36px;
+    left: 36px;
+    height: 3px;
+    background: linear-gradient(to left, #00897B, #B2DFDB);
+    border-radius: 2px;
+    z-index: 1;
+  }
+  .tl-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+  .tl-dot {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 10px;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 8px rgba(0,137,123,0.25);
+  }
+  .tl-dot.d1 { background: #B2DFDB; }
+  .tl-dot.d2 { background: #4DB6AC; }
+  .tl-dot.d3 { background: #00897B; }
+  .tl-weeks {
+    font-size: 11px;
+    font-weight: 900;
+    color: #004D40;
+    margin-bottom: 4px;
+  }
+  .tl-desc {
+    font-size: 10.5px;
+    color: #546E7A;
+    line-height: 1.4;
+    max-width: 100px;
+  }
+
+  .big-message {
+    background: linear-gradient(135deg, #00695C 0%, #00897B 100%);
+    border-radius: 12px;
+    padding: 16px 22px;
+    text-align: center;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.6;
+    margin-top: 4px;
+    box-shadow: 0 4px 16px rgba(0,137,123,0.3);
+  }
+  .big-message .bm-highlight {
+    color: #A7FFEB;
+    font-size: 16px;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .big-message .bm-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    font-weight: 400;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #004D40;
+    padding: 13px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 4px;
+  }
+  .footer-logo {
+    font-size: 13px;
+    font-weight: 900;
+    color: #A7FFEB;
+    letter-spacing: -0.2px;
+  }
+  .footer-info {
+    font-size: 11px;
+    color: rgba(255,255,255,0.75);
+  }
+  .footer-phone {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    direction: ltr;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to left, transparent, #B2DFDB, transparent);
+    margin: 0;
+  }
+
+  @media print {
+    body { padding: 0; background: #fff; }
+    .page { box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-icon">🐟</div>
+      <div class="header-text">
+        <div class="header-he">אומגה-3 ובריאות העור והפרווה</div>
+        <div class="header-en">Omega-3 for Skin &amp; Coat Health</div>
+      </div>
+      <div class="header-badge">🌿 תוסף טבעי חיוני</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- SECTION 1 -->
+    <div>
+      <div class="section-title">מה זה אומגה-3? <span class="en">What is Omega-3?</span></div>
+      <div class="omega-types">
+        <div class="omega-card fish">
+          <div class="type-icon">🐟</div>
+          <div class="type-name">EPA</div>
+          <div class="type-full">Eicosapentaenoic acid</div>
+          <div class="type-desc">נגד דלקת — עיקרי!</div>
+          <span class="omega-badge badge-best">✅ הכי חשוב!</span>
+        </div>
+        <div class="omega-card fish">
+          <div class="type-icon">🐟</div>
+          <div class="type-name">DHA</div>
+          <div class="type-full">Docosahexaenoic acid</div>
+          <div class="type-desc">מוח ועיניים</div>
+          <span class="omega-badge badge-good">✅ חשוב!</span>
+        </div>
+        <div class="omega-card plant">
+          <div class="type-icon">🌱</div>
+          <div class="type-name">ALA</div>
+          <div class="type-full">Alpha-linolenic acid</div>
+          <div class="type-desc">ממקור צמחי (פשתן) — המרה נמוכה</div>
+          <span class="omega-badge badge-warn">⚠️ פחות יעיל</span>
+        </div>
+      </div>
+      <div class="highlight-box">
+        <div class="hl-icon">⚡</div>
+        <div class="hl-text">מקור <span>דגים / שמן דגים</span> = יעיל פי 10 ממקור צמחי!<br>
+        <span style="font-size:11px; font-weight:500; color:rgba(255,255,255,0.8);">EPA ו-DHA זמינים מיידית — ללא צורך בהמרה בגוף</span></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 2 -->
+    <div>
+      <div class="section-title">מה אומגה-3 עושה לעור? <span class="en">Skin & Coat Benefits</span></div>
+      <div class="benefits-grid">
+        <div class="benefit-card">
+          <div class="b-icon">🛡️</div>
+          <div class="b-title">מחזקת מחסום העור</div>
+          <div class="b-desc">שיפור תפקוד הלחות הטבעית של העור</div>
+          <div class="b-arrow">↓ פחות חדירת אלרגנים</div>
+        </div>
+        <div class="benefit-card">
+          <div class="b-icon">🔥</div>
+          <div class="b-title">מפחיתה דלקת</div>
+          <div class="b-desc">חוסמת מסלולי דלקת פרו-דלקתיים</div>
+          <div class="b-arrow">↓ פחות גרד ואדמומיות</div>
+        </div>
+        <div class="benefit-card">
+          <div class="b-icon">✨</div>
+          <div class="b-title">פרווה מבריקה ולחה</div>
+          <div class="b-desc">שמן טבעי בשיער — מרקם עשיר וחלק</div>
+          <div class="b-arrow">↓ פחות נשירת שיער</div>
+        </div>
+        <div class="benefit-card">
+          <div class="b-icon">💪</div>
+          <div class="b-title">בונוס: מפרקים ולב</div>
+          <div class="b-desc">תמיכה קרדיווסקולרית ובריאות מפרקים</div>
+          <div class="b-arrow">↓ שיפור כללי בבריאות</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 3 -->
+    <div>
+      <div class="section-title">מינון לפי משקל <span class="en">Dosage by Weight</span></div>
+      <div class="dosage-section">
+        <div class="dosage-table-wrap">
+          <div class="dosage-dog-label">🐕 כלבים — EPA+DHA יומי</div>
+          <table class="dosage">
+            <thead>
+              <tr>
+                <th>משקל כלב</th>
+                <th>EPA+DHA יומי</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>עד 10 ק"ג</td>
+                <td>500–1,000 מ"ג</td>
+              </tr>
+              <tr>
+                <td>10–25 ק"ג</td>
+                <td>1,000–2,000 מ"ג</td>
+              </tr>
+              <tr>
+                <td>25–40 ק"ג</td>
+                <td>2,000–3,000 מ"ג</td>
+              </tr>
+              <tr>
+                <td>מעל 40 ק"ג</td>
+                <td>3,000–4,000 מ"ג</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="dosage-side">
+          <div class="cat-box">
+            <div class="cat-label">🐈 חתולים</div>
+            200–500 מ"ג EPA+DHA ליום<br>
+            <span style="font-size:10.5px; font-weight:500; color:#2E7D32;">בהתאם למשקל ולמצב הבריאות</span>
+          </div>
+          <div class="warning-box">
+            <div class="w-icon">⚠️</div>
+            <div>
+              <strong>לא לתת יותר מדי!</strong><br>
+              מינון גבוה מדלל קרישת דם ועלול לגרום לדימום. יש להיוועץ ברופא הוטרינר.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 4 -->
+    <div>
+      <div class="section-title">מקורות אומגה-3 <span class="en">Best Omega-3 Sources</span></div>
+      <div class="sources-list">
+        <div class="source-card gold">
+          <div class="s-rank">🥇</div>
+          <div class="s-info">
+            <div class="s-name">שמן סלמון / סרדינים</div>
+            <div class="s-desc">ריכוז EPA+DHA גבוה במיוחד — ספיגה מעולה, טעם שאוהבים</div>
+          </div>
+          <div class="s-stars">⭐⭐⭐⭐⭐</div>
+        </div>
+        <div class="source-card silver">
+          <div class="s-rank">🥈</div>
+          <div class="s-info">
+            <div class="s-name">שמן כבד בקלה (Cod Liver Oil)</div>
+            <div class="s-desc">מצוין + ויטמין D טבעי — לשים לב לא לעודף ויטמין A</div>
+          </div>
+          <div class="s-stars">⭐⭐⭐⭐</div>
+        </div>
+        <div class="source-card bronze">
+          <div class="s-rank">🥉</div>
+          <div class="s-info">
+            <div class="s-name">כמוסות שמן דגים (לבני אדם)</div>
+            <div class="s-desc">עובד היטב — פחות נוח, בדיקת ריכוז EPA/DHA על התווית</div>
+          </div>
+          <div class="s-stars">⭐⭐⭐</div>
+        </div>
+        <div class="source-card plant">
+          <div class="s-rank">🔶</div>
+          <div class="s-info">
+            <div class="s-name">פשתן / צ'יה (ALA בלבד)</div>
+            <div class="s-desc">מכיל ALA בלבד — המרה נמוכה לEPA/DHA, לא מספיק לבד לחיות</div>
+          </div>
+          <div class="s-stars">⭐⭐</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 5 -->
+    <div>
+      <div class="section-title">ציפיות ריאליות — ציר הזמן <span class="en">Realistic Timeline</span></div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot d1">⏱️</div>
+          <div class="tl-weeks">שבועות 1–2</div>
+          <div class="tl-desc">אין שינוי גלוי — זה תקין לחלוטין!</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot d2">✨</div>
+          <div class="tl-weeks">שבועות 4–6</div>
+          <div class="tl-desc">הפרווה מתחילה להבריק ולהיראות טוב</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot d3">🌟</div>
+          <div class="tl-weeks">שבועות 8–12</div>
+          <div class="tl-desc">שיפור מלא בעור ובגרד — תוצאה מרבית</div>
+        </div>
+      </div>
+
+      <div class="big-message">
+        <span class="bm-highlight">אומגה-3 היא תוסף — לא תחליף לטיפול!</span>
+        משלימה ולא מחליפה טיפול וטרינרי מקצועי בבעיות עור ואלרגיות
+        <div class="bm-sub">Omega-3 is a supplement — not a replacement for veterinary treatment</div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">Pet Care 🐾</div>
+    <div class="footer-info">ד"ר גיל קרן | בת ים</div>
+    <div class="footer-phone">03-5513649</div>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>

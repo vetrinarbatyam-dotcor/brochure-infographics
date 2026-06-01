@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>דרמטופיטים (גזזת) | Dermatophytes (Ringworm)</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Arial Hebrew', 'David', Arial, sans-serif;
+    background: #D7CCC8;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #EFEBE9;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(62, 39, 35, 0.25);
+    border-radius: 4px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #3E2723 0%, #6D4C41 55%, #795548 100%);
+    padding: 34px 40px 28px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50px; left: -50px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -70px; right: -40px;
+    width: 240px; height: 240px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .header-icon {
+    font-size: 52px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+  }
+
+  .header-titles {
+    flex: 1;
+    padding-right: 16px;
+  }
+
+  .main-title {
+    font-size: 36px;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+
+  .main-title-en {
+    font-size: 14px;
+    font-weight: 400;
+    color: #D7CCC8;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .category-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #FFCCBC;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* Zoonotic Warning Banner */
+  .zoonotic-banner {
+    background: linear-gradient(135deg, #B71C1C, #C62828);
+    margin: 0 40px 0 40px;
+    border-radius: 0 0 12px 12px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(183, 28, 28, 0.4);
+    position: relative;
+    z-index: 2;
+  }
+
+  .zoonotic-banner .warn-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .zoonotic-text-he {
+    font-size: 15px;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1.2;
+  }
+
+  .zoonotic-text-en {
+    font-size: 11px;
+    color: #FFCDD2;
+    font-weight: 500;
+    margin-top: 1px;
+  }
+
+  /* ── CONTENT AREA ── */
+  .content {
+    padding: 20px 28px 20px 28px;
+  }
+
+  /* ── SECTION CARD ── */
+  .section-card {
+    background: #FFFFFF;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(62, 39, 35, 0.08);
+  }
+
+  .section-header {
+    background: linear-gradient(135deg, #795548, #8D6E63);
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-header.red {
+    background: linear-gradient(135deg, #C62828, #E53935);
+  }
+
+  .section-header.amber {
+    background: linear-gradient(135deg, #E65100, #EF6C00);
+  }
+
+  .section-header.teal {
+    background: linear-gradient(135deg, #00695C, #00897B);
+  }
+
+  .section-header.blue {
+    background: linear-gradient(135deg, #1565C0, #1976D2);
+  }
+
+  .section-icon {
+    font-size: 20px;
+  }
+
+  .section-title-he {
+    font-size: 17px;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1;
+  }
+
+  .section-title-en {
+    font-size: 10px;
+    color: rgba(255,255,255,0.75);
+    margin-top: 2px;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+  }
+
+  .section-body {
+    padding: 14px 18px;
+  }
+
+  /* ── TWO COLUMN LAYOUT ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  /* ── WHAT IS IT - special layout ── */
+  .what-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  /* ── PATHOGENS LIST ── */
+  .pathogen-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 7px;
+    font-size: 13px;
+    color: #3E2723;
+    line-height: 1.4;
+  }
+
+  .pathogen-dot {
+    width: 8px;
+    height: 8px;
+    background: #795548;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+
+  .pathogen-name {
+    font-style: italic;
+    font-weight: 700;
+    color: #4E342E;
+  }
+
+  .pathogen-note {
+    font-size: 11px;
+    color: #795548;
+  }
+
+  /* ── AFFECTED ANIMALS BOX ── */
+  .animals-box {
+    background: #FBE9E7;
+    border-radius: 10px;
+    padding: 12px 14px;
+    border-right: 4px solid #FF7043;
+    height: 100%;
+  }
+
+  .animals-box-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #BF360C;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .animal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 1.5px solid #FFAB91;
+    border-radius: 20px;
+    padding: 5px 10px;
+    margin-bottom: 6px;
+    margin-left: 4px;
+    font-size: 13px;
+    color: #BF360C;
+    font-weight: 600;
+    width: 100%;
+  }
+
+  /* ── CLINICAL SIGNS ── */
+  .sign-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid #EFEBE9;
+  }
+
+  .sign-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .sign-emoji {
+    font-size: 18px;
+    flex-shrink: 0;
+    width: 26px;
+    text-align: center;
+  }
+
+  .sign-text-he {
+    font-size: 13px;
+    font-weight: 700;
+    color: #3E2723;
+    line-height: 1.3;
+  }
+
+  .sign-text-en {
+    font-size: 11px;
+    color: #795548;
+    font-weight: 400;
+    margin-top: 1px;
+  }
+
+  /* ── SUBCLINICAL ALERT ── */
+  .subclinical-alert {
+    background: #FFF3E0;
+    border: 1.5px solid #FFB74D;
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #E65100;
+    font-weight: 700;
+  }
+
+  /* ── AREAS TAGS ── */
+  .areas-row {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .areas-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #795548;
+  }
+
+  .area-tag {
+    background: #EFEBE9;
+    color: #4E342E;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    border: 1px solid #BCAAA4;
+  }
+
+  /* ── TRANSMISSION ── */
+  .transmission-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .trans-item {
+    background: rgba(255,255,255,0.15);
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 12.5px;
+    color: #FFFFFF;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .trans-emoji {
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .human-risk-box {
+    background: rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .human-risk-text {
+    font-size: 12.5px;
+    color: #FFFFFF;
+    line-height: 1.4;
+  }
+
+  .human-risk-highlight {
+    font-weight: 900;
+    font-size: 13px;
+    color: #FFCDD2;
+  }
+
+  /* Section body for red (transmission) */
+  .section-body.dark-red {
+    background: linear-gradient(135deg, #C62828, #D32F2F);
+    padding: 14px 18px;
+  }
+
+  /* ── DIAGNOSIS ── */
+  .diag-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed #D7CCC8;
+  }
+
+  .diag-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .diag-emoji {
+    font-size: 20px;
+    flex-shrink: 0;
+    width: 28px;
+    text-align: center;
+  }
+
+  .diag-text-he {
+    font-size: 13px;
+    font-weight: 700;
+    color: #3E2723;
+    line-height: 1.3;
+  }
+
+  .diag-text-en {
+    font-size: 11px;
+    color: #795548;
+    margin-top: 1px;
+  }
+
+  .diag-note {
+    display: inline-block;
+    background: #FFF8E1;
+    border: 1px solid #FFD54F;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: #E65100;
+    font-weight: 700;
+    margin-top: 3px;
+  }
+
+  /* ── TREATMENT ── */
+  .treat-section-title {
+    font-size: 12px;
+    font-weight: 900;
+    color: #795548;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    margin-top: 12px;
+    padding-bottom: 4px;
+    border-bottom: 2px solid #D7CCC8;
+  }
+
+  .treat-section-title:first-child {
+    margin-top: 0;
+  }
+
+  .treat-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    color: #3E2723;
+    line-height: 1.4;
+  }
+
+  .treat-emoji {
+    font-size: 15px;
+    flex-shrink: 0;
+  }
+
+  .treat-name {
+    font-weight: 700;
+  }
+
+  .treat-detail {
+    font-size: 11px;
+    color: #795548;
+    font-weight: 400;
+  }
+
+  /* Environmental treatment highlight */
+  .env-treat-box {
+    background: #E8F5E9;
+    border-radius: 8px;
+    padding: 10px 14px;
+    border-right: 4px solid #43A047;
+    margin-top: 10px;
+  }
+
+  .env-treat-title {
+    font-size: 12px;
+    font-weight: 900;
+    color: #2E7D32;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── MONITORING ── */
+  .monitor-box {
+    background: linear-gradient(135deg, #FFF8E1, #FFF3CD);
+    border: 2px solid #FFD54F;
+    border-radius: 10px;
+    padding: 14px 18px;
+    text-align: center;
+  }
+
+  .monitor-main {
+    font-size: 15px;
+    font-weight: 900;
+    color: #E65100;
+    line-height: 1.4;
+    margin-bottom: 6px;
+  }
+
+  .monitor-sub {
+    font-size: 12px;
+    color: #795548;
+    font-weight: 600;
+  }
+
+  .monitor-duration {
+    display: inline-block;
+    background: #795548;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 900;
+    padding: 6px 20px;
+    border-radius: 20px;
+    margin-top: 8px;
+  }
+
+  /* ── BOTTOM FOOTER ── */
+  .footer {
+    background: linear-gradient(135deg, #3E2723, #4E342E);
+    padding: 14px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: auto;
+  }
+
+  .footer-clinic {
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.4;
+  }
+
+  .footer-phone {
+    font-size: 16px;
+    font-weight: 900;
+    color: #FFCCBC;
+    letter-spacing: 1px;
+  }
+
+  .footer-icon {
+    font-size: 36px;
+    opacity: 0.7;
+  }
+
+  .footer-tagline {
+    font-size: 11px;
+    color: #A1887F;
+    margin-top: 2px;
+    font-weight: 400;
+  }
+
+  /* ── THREE COLUMN TREATMENT ── */
+  .treat-three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .treat-col-card {
+    background: #FFFFFF;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(62,39,35,0.08);
+  }
+
+  .treat-col-header {
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 900;
+    color: #FFFFFF;
+    text-align: center;
+  }
+
+  .treat-col-header.systemic { background: #795548; }
+  .treat-col-header.topical { background: #8D6E63; }
+  .treat-col-header.env { background: #2E7D32; }
+
+  .treat-col-body {
+    padding: 10px 12px;
+  }
+
+  .treat-col-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: #3E2723;
+    line-height: 1.4;
+  }
+
+  .treat-col-item:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body {
+      background: white;
+      padding: 0;
+    }
+    .page {
+      box-shadow: none;
+      border-radius: 0;
+      width: 794px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top">
+      <div class="header-titles">
+        <div class="main-title">דרמטופיטים (גזזת)</div>
+        <div class="main-title-en">Dermatophytes (Ringworm) — Fungal Skin Infection in Pets</div>
+      </div>
+      <div class="header-icon">🍄</div>
+    </div>
+    <div style="margin-top: 6px;">
+      <span class="category-badge">פטרייה עורית | Fungal</span>
+    </div>
+  </div>
+
+  <!-- ZOONOTIC BANNER -->
+  <div class="zoonotic-banner">
+    <span class="warn-icon">⚠️</span>
+    <div>
+      <div class="zoonotic-text-he">זואונוטי — יכול להדבק לבני אדם!</div>
+      <div class="zoonotic-text-en">ZOONOTIC — Can spread to humans, especially children and elderly</div>
+    </div>
+    <span class="warn-icon" style="margin-right: auto;">⚠️</span>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- ROW 1: What is it + Clinical -->
+    <div class="what-grid">
+
+      <!-- Section 1: מה זה? -->
+      <div class="section-card">
+        <div class="section-header">
+          <span class="section-icon">🔍</span>
+          <div>
+            <div class="section-title-he">מה זה?</div>
+            <div class="section-title-en">What is it?</div>
+          </div>
+        </div>
+        <div class="section-body">
+          <div style="background:#FFF3E0; border-radius:8px; padding:8px 12px; margin-bottom:12px; font-size:13px; color:#E65100; font-weight:700; border-right:3px solid #FF6D00;">
+            ❌ לא תולעת! — פטרייה שמדביקה שיער ועור
+            <div style="font-size:11px; color:#795548; font-weight:400; margin-top:2px;">Not a worm — a fungus infecting hair follicles and skin</div>
+          </div>
+
+          <div style="font-size:11px; font-weight:800; color:#795548; margin-bottom:6px; letter-spacing:0.5px;">גורמים נפוצים | Common Pathogens</div>
+
+          <div class="pathogen-item">
+            <div class="pathogen-dot" style="background:#3E2723;"></div>
+            <div>
+              <span class="pathogen-name">Microsporum canis</span>
+              <span class="pathogen-note"> — הנפוץ ביותר (Most common)</span>
+            </div>
+          </div>
+          <div class="pathogen-item">
+            <div class="pathogen-dot"></div>
+            <div>
+              <span class="pathogen-name">Trichophyton mentagrophytes</span>
+            </div>
+          </div>
+          <div class="pathogen-item">
+            <div class="pathogen-dot"></div>
+            <div>
+              <span class="pathogen-name">Microsporum gypseum</span>
+              <span class="pathogen-note"> — מהקרקע (Soil-borne)</span>
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div class="animals-box-title">🐾 נפוץ ב:</div>
+            <div class="animal-badge">🐱 חתולים צעירים (Young cats)</div>
+            <div class="animal-badge">🐶 כלבים (Dogs)</div>
+            <div class="animal-badge">🐰 ארנבות (Rabbits)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: מראה קליני -->
+      <div class="section-card">
+        <div class="section-header amber">
+          <span class="section-icon">👁️</span>
+          <div>
+            <div class="section-title-he">מראה קליני</div>
+            <div class="section-title-en">Clinical Appearance</div>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="sign-item">
+            <span class="sign-emoji">⭕</span>
+            <div>
+              <div class="sign-text-he">טבעות עגולות של נשירת שיער</div>
+              <div class="sign-text-en">Circular patches of hair loss</div>
+            </div>
+          </div>
+          <div class="sign-item">
+            <span class="sign-emoji">📍</span>
+            <div>
+              <div class="sign-text-he">קצוות עם קשקשים</div>
+              <div class="sign-text-en">Scaly, crusty borders</div>
+            </div>
+          </div>
+          <div class="sign-item">
+            <span class="sign-emoji">🔴</span>
+            <div>
+              <div class="sign-text-he">אדמומיות קלה במרכז</div>
+              <div class="sign-text-en">Mild erythema at center</div>
+            </div>
+          </div>
+          <div class="sign-item">
+            <span class="sign-emoji">🐱</span>
+            <div>
+              <div class="sign-text-he">חתולים: לעיתים ללא סימנים!</div>
+              <div class="sign-text-en">Cats may be subclinical carriers</div>
+            </div>
+          </div>
+
+          <div class="subclinical-alert">
+            ⚡ נשאים סמויים — חתולים ללא סימנים יכולים להדביק!
+          </div>
+
+          <div class="areas-row">
+            <span class="areas-label">אזורים נפוצים:</span>
+            <span class="area-tag">🧠 ראש</span>
+            <span class="area-tag">👂 אוזניים</span>
+            <span class="area-tag">🐾 כפות</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: הדבקה (Transmission) - full width red -->
+    <div class="section-card" style="margin-bottom:14px;">
+      <div class="section-header red">
+        <span class="section-icon">⚠️</span>
+        <div>
+          <div class="section-title-he">הדבקה</div>
+          <div class="section-title-en">Transmission Routes</div>
+        </div>
+      </div>
+      <div class="section-body dark-red">
+        <div class="transmission-grid">
+          <div class="trans-item">
+            <span class="trans-emoji">🐾</span>
+            <div>מחיה לחיה — מגע ישיר<br><span style="font-size:10.5px; opacity:0.8;">Animal to animal (direct contact)</span></div>
+          </div>
+          <div class="trans-item">
+            <span class="trans-emoji">🤝</span>
+            <div>מחיה לאדם — מגע ישיר<br><span style="font-size:10.5px; opacity:0.8;">Animal to human (zoonotic)</span></div>
+          </div>
+          <div class="trans-item">
+            <span class="trans-emoji">🪮</span>
+            <div>מחפצים/כלים<br><span style="font-size:10.5px; opacity:0.8;">Fomites: brush, bedding, blanket</span></div>
+          </div>
+          <div class="trans-item">
+            <span class="trans-emoji">🌱</span>
+            <div>מהסביבה — ספורים בעפר<br><span style="font-size:10.5px; opacity:0.8;">Environment (soil-borne spores)</span></div>
+          </div>
+        </div>
+        <div class="human-risk-box">
+          <span style="font-size:24px;">👨‍👩‍👧</span>
+          <div class="human-risk-text">
+            <span class="human-risk-highlight">בבני אדם: </span>טבעות אדומות על עור, קרקפת (tinea capitis), ציפורניים<br>
+            <span class="human-risk-highlight">⚠️ ילדים ומבוגרים מבוגרים — בסיכון גבוה במיוחד!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2: Diagnosis + Treatment -->
+    <div class="two-col">
+
+      <!-- Section 4: אבחנה -->
+      <div class="section-card">
+        <div class="section-header teal">
+          <span class="section-icon">🔬</span>
+          <div>
+            <div class="section-title-he">אבחנה</div>
+            <div class="section-title-en">Diagnosis</div>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="diag-item">
+            <span class="diag-emoji">🔦</span>
+            <div>
+              <div class="diag-text-he">מנורת וודס</div>
+              <div class="diag-text-en">Wood's Lamp — green-yellow fluorescence</div>
+              <span class="diag-note">רק M. canis | ≈50% sensitivity</span>
+            </div>
+          </div>
+          <div class="diag-item">
+            <span class="diag-emoji">🔬</span>
+            <div>
+              <div class="diag-text-he">בדיקה מיקרוסקופית</div>
+              <div class="diag-text-en">Microscopic exam of hair/scales</div>
+              <div class="diag-text-en">KOH prep — macroconidia/microconidia</div>
+            </div>
+          </div>
+          <div class="diag-item">
+            <span class="diag-emoji">🧫</span>
+            <div>
+              <div class="diag-text-he">תרבית פטרייתית</div>
+              <div class="diag-text-en">Fungal culture — 2–4 weeks</div>
+              <span class="diag-note">⭐ Gold Standard</span>
+            </div>
+          </div>
+          <div class="diag-item">
+            <span class="diag-emoji">🟥</span>
+            <div>
+              <div class="diag-text-he">DTM — אדום = חיובי</div>
+              <div class="diag-text-en">Dermatophyte Test Medium</div>
+              <div class="diag-text-en">Color change red = positive (within 14 days)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: טיפול -->
+      <div class="section-card">
+        <div class="section-header blue">
+          <span class="section-icon">💊</span>
+          <div>
+            <div class="section-title-he">טיפול</div>
+            <div class="section-title-en">Treatment</div>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="treat-section-title">💊 מערכתי | Systemic</div>
+          <div class="treat-item">
+            <span class="treat-emoji">💊</span>
+            <div>
+              <span class="treat-name">איטרקונאזול / פלואוקונאזול</span>
+              <div class="treat-detail">Itraconazole / Fluconazole — 6–8 שבועות</div>
+            </div>
+          </div>
+          <div class="treat-item">
+            <span class="treat-emoji">💊</span>
+            <div>
+              <span class="treat-name">גריזאופולווין</span>
+              <div class="treat-detail">Griseofulvin — פחות נפוץ, טרטוגני</div>
+            </div>
+          </div>
+
+          <div class="treat-section-title">🧴 מקומי | Topical</div>
+          <div class="treat-item">
+            <span class="treat-emoji">🧴</span>
+            <div>
+              <span class="treat-name">שמפו Miconazole / Chlorhexidine</span>
+              <div class="treat-detail">פעמיים בשבוע — כל הגוף</div>
+            </div>
+          </div>
+          <div class="treat-item">
+            <span class="treat-emoji">🧴</span>
+            <div>
+              <span class="treat-name">מיקונאזול קרם</span>
+              <div class="treat-detail">לנגעים מקומיים קטנים בלבד</div>
+            </div>
+          </div>
+
+          <div class="env-treat-box">
+            <div class="env-treat-title">🧹 טיפול סביבתי — חשוב מאוד!</div>
+            <div class="treat-item" style="margin-bottom:3px;">
+              <span class="treat-emoji">🧹</span>
+              <div style="font-size:12px; color:#1B5E20; font-weight:600;">שאיבת אבק + סחלוף יסודי</div>
+            </div>
+            <div class="treat-item" style="margin-bottom:0;">
+              <span class="treat-emoji">🫧</span>
+              <div style="font-size:12px; color:#1B5E20; font-weight:600;">חיטוי: מי אקסיגן מדולל / Enilconazole</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 6: ניטור -->
+    <div class="monitor-box" style="margin-bottom:14px;">
+      <div style="font-size:13px; font-weight:800; color:#795548; margin-bottom:8px;">📊 ניטור טיפול | Treatment Monitoring</div>
+      <div class="monitor-main">⛔ לא להפסיק טיפול עד קבלת 2 תרביות שליליות ברצף!</div>
+      <div class="monitor-sub">Do NOT stop treatment until 2 consecutive negative cultures</div>
+      <div class="monitor-duration">⏱ ממוצע: 6–12 שבועות טיפול</div>
+    </div>
+
+  </div><!-- /content -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <div class="footer-clinic">Pet Care | ד״ר גיל קרן</div>
+      <div class="footer-tagline">בת ים | Veterinary Dermatology</div>
+    </div>
+    <div style="text-align:center;">
+      <div class="footer-phone">📞 03-5513649</div>
+    </div>
+    <div class="footer-icon">🐾</div>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>

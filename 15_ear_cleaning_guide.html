@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מדריך ניקוי אוזניים בבית | Home Ear Cleaning Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+    background: #E1F5FE;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(2, 119, 189, 0.20);
+    border-radius: 4px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #01579B 0%, #0277BD 55%, #0288D1 100%);
+    padding: 34px 40px 28px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -50px; right: -40px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .header-icon {
+    font-size: 64px;
+    line-height: 1;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.25));
+  }
+
+  .header-text { flex: 1; }
+
+  .header-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #B3E5FC;
+    margin-bottom: 4px;
+  }
+
+  .header-title-he {
+    font-size: 34px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  }
+
+  .header-title-en {
+    font-size: 14px;
+    font-weight: 400;
+    color: #B3E5FC;
+    margin-top: 5px;
+    letter-spacing: 0.5px;
+    direction: ltr;
+    text-align: right;
+  }
+
+  .header-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 20px;
+    padding: 6px 16px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* ── BODY ── */
+  .body { padding: 22px 32px 20px 32px; }
+
+  /* ── WARNING BOX ── */
+  .warning-box {
+    background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+    border: 2.5px solid #F57C00;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .warning-icon {
+    font-size: 30px;
+    flex-shrink: 0;
+  }
+
+  .warning-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: #BF360C;
+    line-height: 1.4;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    margin-top: 20px;
+  }
+
+  .section-bar {
+    width: 5px;
+    height: 28px;
+    background: linear-gradient(180deg, #0277BD, #0288D1);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .section-title-he {
+    font-size: 18px;
+    font-weight: 800;
+    color: #01579B;
+  }
+
+  .section-title-en {
+    font-size: 11px;
+    font-weight: 400;
+    color: #78909C;
+    margin-right: 6px;
+  }
+
+  /* ── SECTION 1: TOOLKIT ── */
+  .toolkit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .toolkit-card {
+    background: #E1F5FE;
+    border: 1.5px solid #B3E5FC;
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .toolkit-check {
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .toolkit-text {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #014975;
+    line-height: 1.45;
+  }
+
+  .toolkit-sub {
+    font-size: 10.5px;
+    font-weight: 400;
+    color: #5B7FA5;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ── NO-DO GRID ── */
+  .nodo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 4px;
+  }
+
+  .nodo-card {
+    background: #FFF5F5;
+    border: 1.5px solid #FFCDD2;
+    border-radius: 10px;
+    padding: 11px 13px;
+    text-align: center;
+  }
+
+  .nodo-x {
+    font-size: 20px;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .nodo-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #C62828;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .nodo-reason {
+    font-size: 10.5px;
+    font-weight: 400;
+    color: #B71C1C;
+    line-height: 1.4;
+  }
+
+  /* ── SECTION 2: STEPS ── */
+  .steps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .step-card {
+    background: linear-gradient(135deg, #F8FBFF, #E1F5FE);
+    border: 1.5px solid #B3E5FC;
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .step-circle {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #0277BD, #0288D1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 900;
+    color: white;
+    flex-shrink: 0;
+    box-shadow: 0 3px 8px rgba(2, 119, 189, 0.30);
+    line-height: 1;
+  }
+
+  .step-content {}
+
+  .step-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #01579B;
+    line-height: 1.3;
+    margin-bottom: 2px;
+  }
+
+  .step-desc {
+    font-size: 11px;
+    font-weight: 400;
+    color: #37627A;
+    line-height: 1.45;
+  }
+
+  .step-tip {
+    display: inline-block;
+    background: #0277BD;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 8px;
+    margin-top: 4px;
+  }
+
+  /* ── SECTION 3: TABLE ── */
+  .freq-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(2,119,189,0.10);
+  }
+
+  .freq-table thead tr {
+    background: linear-gradient(135deg, #0277BD, #0288D1);
+    color: white;
+  }
+
+  .freq-table thead th {
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .freq-table tbody tr:nth-child(odd) {
+    background: #F0F8FF;
+  }
+
+  .freq-table tbody tr:nth-child(even) {
+    background: #E1F5FE;
+  }
+
+  .freq-table tbody td {
+    padding: 9px 16px;
+    font-size: 12.5px;
+    color: #1A3A4A;
+    border-bottom: 1px solid #B3E5FC;
+  }
+
+  .freq-table tbody td:first-child {
+    font-weight: 700;
+    color: #0277BD;
+  }
+
+  .freq-badge {
+    display: inline-block;
+    background: #0277BD;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+  }
+
+  .freq-badge.urgent {
+    background: #E53935;
+  }
+
+  .freq-badge.doc {
+    background: #7B1FA2;
+  }
+
+  /* ── SECTION 4: TIP CARDS ── */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .tip-card {
+    background: linear-gradient(135deg, #F0F8FF, #E1F5FE);
+    border: 1.5px solid #B3E5FC;
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .tip-icon {
+    font-size: 30px;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .tip-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #01579B;
+    margin-bottom: 3px;
+  }
+
+  .tip-desc {
+    font-size: 11.5px;
+    color: #37627A;
+    line-height: 1.45;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #B3E5FC, transparent);
+    margin: 18px 0;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: linear-gradient(135deg, #01579B, #0277BD);
+    padding: 14px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .footer-sub {
+    font-size: 11px;
+    color: #B3E5FC;
+    margin-top: 2px;
+  }
+
+  .footer-phone {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.30);
+    border-radius: 16px;
+    padding: 6px 16px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    direction: ltr;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body { background: white; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; width: 794px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-icon">🧴</div>
+      <div class="header-text">
+        <div class="header-tag">Pet Care Guide · ד״ר גיל קרן</div>
+        <div class="header-title-he">מדריך ניקוי אוזניים בבית</div>
+        <div class="header-title-en">Home Ear Cleaning — Step by Step</div>
+      </div>
+      <div class="header-badge">🐾 מדריך הורים</div>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- WARNING -->
+    <div class="warning-box">
+      <div class="warning-icon">⚠️</div>
+      <div class="warning-text">
+        אם יש אדמומיות / כאב / ריח חזק — לא לנקות! ללכת לרופא.
+        <span style="font-size:12px; font-weight:400; display:block; margin-top:3px; color:#E65100;">
+          Redness / pain / strong odor = stop and see a vet first
+        </span>
+      </div>
+    </div>
+
+    <!-- SECTION 1 -->
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <div>
+        <span class="section-title-he">מה צריך</span>
+        <span class="section-title-en">What You Need</span>
+      </div>
+    </div>
+
+    <div class="toolkit-grid">
+      <div class="toolkit-card">
+        <div class="toolkit-check">✅</div>
+        <div class="toolkit-text">
+          תמיסת ניקוי אוזניים וטרינרית
+          <span class="toolkit-sub">לא מים! לא חומץ! לא אלכוהול!</span>
+        </div>
+      </div>
+      <div class="toolkit-card">
+        <div class="toolkit-check">✅</div>
+        <div class="toolkit-text">
+          פדים / כותנה
+          <span class="toolkit-sub">לא מקלוני אוזניים!</span>
+        </div>
+      </div>
+      <div class="toolkit-card">
+        <div class="toolkit-check">✅</div>
+        <div class="toolkit-text">
+          חטיפים לחיזוק חיובי
+          <span class="toolkit-sub">Treats for positive reinforcement</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="nodo-grid">
+      <div class="nodo-card">
+        <span class="nodo-x">❌</span>
+        <span class="nodo-title">מים רגילים</span>
+        <span class="nodo-reason">גורמים לזיהום פטרייתי לחות בתעלה</span>
+      </div>
+      <div class="nodo-card">
+        <span class="nodo-x">❌</span>
+        <span class="nodo-title">מקלוני אוזניים</span>
+        <span class="nodo-reason">דוחפים לכלוך עמוק פנימה — מסוכן!</span>
+      </div>
+      <div class="nodo-card">
+        <span class="nodo-x">❌</span>
+        <span class="nodo-title">חומץ / אלכוהול</span>
+        <span class="nodo-reason">פוגעים ברקמה ומגרים את התעלה</span>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 2 -->
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <div>
+        <span class="section-title-he">איך מנקים — 6 שלבים</span>
+        <span class="section-title-en">How to Clean — 6 Steps</span>
+      </div>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-circle">1</div>
+        <div class="step-content">
+          <div class="step-title">שב/שבי בנוח עם החיה לצידך</div>
+          <div class="step-desc">סביבה רגועה, ללא הסחות דעת</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-circle">2</div>
+        <div class="step-content">
+          <div class="step-title">הרם את פנת האוזן החיצונית</div>
+          <div class="step-desc">חשוף את פתח תעלת האוזן</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-circle">3</div>
+        <div class="step-content">
+          <div class="step-title">הכנס קצה הבקבוק לפתח התעלה</div>
+          <div class="step-desc">לא עמוק! רק בפתח</div>
+          <span class="step-tip">⚠️ לא לדחוף</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-circle">4</div>
+        <div class="step-content">
+          <div class="step-title">מלא את התעלה בתמיסה</div>
+          <div class="step-desc">עד שמתחילה לזרום החוצה</div>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-circle">5</div>
+        <div class="step-content">
+          <div class="step-title">עסה בעדינות את בסיס האוזן</div>
+          <div class="step-desc">20–30 שניות</div>
+          <span class="step-tip">👂 שומעים קול "שלפוחית"!</span>
+        </div>
+      </div>
+      <div class="step-card">
+        <div class="step-circle">6</div>
+        <div class="step-content">
+          <div class="step-title">שחרר → הכלב ינער → נגב</div>
+          <div class="step-desc">נגב את הפתח עם פד — לא פנימה</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 3 -->
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <div>
+        <span class="section-title-he">כמה פעמים?</span>
+        <span class="section-title-en">How Often?</span>
+      </div>
+    </div>
+
+    <table class="freq-table">
+      <thead>
+        <tr>
+          <th>מצב</th>
+          <th>תדירות מומלצת</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>אוזניים בריאות, זקופות</td>
+          <td><span class="freq-badge">פעם בחודש</span></td>
+        </tr>
+        <tr>
+          <td>אוזניים תלויות (קוקר, בסט)</td>
+          <td><span class="freq-badge">פעם–פעמיים בשבוע</span></td>
+        </tr>
+        <tr>
+          <td>אחרי שחייה</td>
+          <td><span class="freq-badge urgent">תמיד לאחר!</span></td>
+        </tr>
+        <tr>
+          <td>בזמן אוטיטיס</td>
+          <td><span class="freq-badge doc">לפי הוראת הרופא</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="divider"></div>
+
+    <!-- SECTION 4 -->
+    <div class="section-header">
+      <div class="section-bar"></div>
+      <div>
+        <span class="section-title-he">טיפים להצלחה</span>
+        <span class="section-title-en">Tips for Success</span>
+      </div>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🏆</div>
+        <div>
+          <div class="tip-title">להתחיל מגיל צעיר</div>
+          <div class="tip-desc">ליצור הרגל חיובי מההתחלה — הרבה יותר קל לאורך זמן</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">🍖</div>
+        <div>
+          <div class="tip-title">חטיף מיידי אחרי כל ניקוי</div>
+          <div class="tip-desc">חיזוק חיובי — הכלב ילמד שניקוי = טוב</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">😌</div>
+        <div>
+          <div class="tip-title">לא להיאבק</div>
+          <div class="tip-desc">אם הכלב מתנגד מאוד — לא לכפות. פנה לרופא לניקוי ראשון</div>
+        </div>
+      </div>
+      <div class="tip-card">
+        <div class="tip-icon">📅</div>
+        <div>
+          <div class="tip-title">לסמן בלוח שנה</div>
+          <div class="tip-desc">הזכורה קבועה — כך לא שוכחים ומונעים בעיות</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div>
+      <div class="footer-brand">🐾 Pet Care — ד״ר גיל קרן</div>
+      <div class="footer-sub">בת ים | רפואה וטרינרית</div>
+    </div>
+    <div class="footer-phone">📞 03-5513649</div>
+  </div>
+
+</div><!-- /page -->
+</body>
+</html>

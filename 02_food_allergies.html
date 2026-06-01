@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אלרגיות למזון בכלבים וחתולים</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  body {
+    width: 794px;
+    min-height: 1123px;
+    font-family: 'Segoe UI', 'Arial Hebrew', Arial, sans-serif;
+    background: #FFFFFF;
+    color: #2D1B00;
+    direction: rtl;
+    margin: 0 auto;
+    overflow-x: hidden;
+  }
+
+  /* ===== HEADER ===== */
+  .header {
+    background: linear-gradient(135deg, #E65100 0%, #FF9800 60%, #FFB74D 100%);
+    padding: 32px 36px 24px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px;
+    left: -40px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px;
+    right: -30px;
+    width: 250px;
+    height: 250px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .header-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .header-icon {
+    font-size: 56px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .header-text {
+    flex: 1;
+  }
+
+  .header-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-size: 34px;
+    font-weight: 800;
+    color: #FFFFFF;
+    line-height: 1.15;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    margin-bottom: 6px;
+  }
+
+  .header .subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.82);
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+
+  .header-badge {
+    background: rgba(255,255,255,0.18);
+    border: 2px solid rgba(255,255,255,0.4);
+    border-radius: 12px;
+    padding: 10px 16px;
+    text-align: center;
+    flex-shrink: 0;
+    color: #fff;
+  }
+
+  .header-badge .num {
+    font-size: 28px;
+    font-weight: 900;
+    display: block;
+    line-height: 1;
+  }
+
+  .header-badge .lbl {
+    font-size: 10px;
+    opacity: 0.85;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ===== BODY ===== */
+  .page-body {
+    padding: 22px 30px 20px 30px;
+    background: #FFFBF5;
+  }
+
+  /* ===== SECTION HEADER ===== */
+  .section {
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .section-title-bar {
+    width: 5px;
+    height: 32px;
+    background: linear-gradient(180deg, #FF9800, #E65100);
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .section-title-text {
+    flex: 1;
+  }
+
+  .section-title-text h2 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #E65100;
+    line-height: 1.2;
+  }
+
+  .section-title-text .en {
+    font-size: 10.5px;
+    color: #BF6900;
+    font-style: italic;
+    letter-spacing: 0.3px;
+  }
+
+  .section-icon {
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  /* ===== FOOD GRID ===== */
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .food-card {
+    background: #FFFFFF;
+    border: 2px solid #FFE0B2;
+    border-radius: 14px;
+    padding: 14px 8px 12px 8px;
+    text-align: center;
+    position: relative;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(255,152,0,0.1);
+  }
+
+  .food-card.top-allergen {
+    border-color: #FF9800;
+    background: linear-gradient(160deg, #FFF8F0 0%, #FFF3E0 100%);
+    box-shadow: 0 3px 10px rgba(255,152,0,0.18);
+  }
+
+  .food-card .rank {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #E65100;
+    color: #fff;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+
+  .food-card .rank.rank2 {
+    background: #FF9800;
+  }
+
+  .food-card .emoji {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 6px;
+    line-height: 1.2;
+  }
+
+  .food-card .he {
+    font-size: 13px;
+    font-weight: 700;
+    color: #3E2000;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .food-card .en-small {
+    font-size: 10px;
+    color: #BF6900;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ===== TWO COLUMN LAYOUT ===== */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* ===== SYMPTOM LIST ===== */
+  .symptom-box {
+    background: #FFFFFF;
+    border: 2px solid #FFE0B2;
+    border-radius: 16px;
+    padding: 18px 16px;
+    box-shadow: 0 2px 8px rgba(255,152,0,0.08);
+  }
+
+  .symptom-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dashed #FFE0B2;
+  }
+
+  .symptom-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .symptom-dot {
+    width: 10px;
+    height: 10px;
+    background: #FF9800;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  .symptom-dot.warning {
+    background: #E65100;
+  }
+
+  .symptom-text {
+    flex: 1;
+  }
+
+  .symptom-text .main {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #2D1B00;
+    display: block;
+    line-height: 1.3;
+  }
+
+  .symptom-text .detail {
+    font-size: 11px;
+    color: #8D5E00;
+    display: block;
+    margin-top: 1px;
+  }
+
+  .warning-banner {
+    background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+    border: 2px solid #FF9800;
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .warning-banner .warn-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .warning-banner .warn-text {
+    font-size: 13px;
+    font-weight: 800;
+    color: #E65100;
+    line-height: 1.35;
+  }
+
+  .warning-banner .warn-sub {
+    font-size: 10.5px;
+    font-weight: 400;
+    color: #BF6900;
+    display: block;
+    margin-top: 1px;
+  }
+
+  /* ===== DIAGNOSIS STEPS ===== */
+  .diagnosis-box {
+    background: #FFFFFF;
+    border: 2px solid #FFE0B2;
+    border-radius: 16px;
+    padding: 18px 16px;
+    box-shadow: 0 2px 8px rgba(255,152,0,0.08);
+  }
+
+  .step-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    position: relative;
+  }
+
+  .step-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 17px;
+    top: 42px;
+    bottom: -2px;
+    width: 2px;
+    background: linear-gradient(180deg, #FF9800 0%, #FFE0B2 100%);
+  }
+
+  .step-num {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, #FF9800, #E65100);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 900;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(230,81,0,0.3);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-content {
+    flex: 1;
+    padding-top: 4px;
+  }
+
+  .step-content .step-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #2D1B00;
+    display: block;
+    line-height: 1.3;
+  }
+
+  .step-content .step-detail {
+    font-size: 11px;
+    color: #8D5E00;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ===== TREATMENT ===== */
+  .treatment-box {
+    background: linear-gradient(135deg, #FFF3E0 0%, #FFECB3 100%);
+    border: 2px solid #FF9800;
+    border-radius: 16px;
+    padding: 20px 18px;
+    box-shadow: 0 3px 12px rgba(255,152,0,0.15);
+  }
+
+  .treatment-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,152,0,0.25);
+  }
+
+  .treatment-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .treatment-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+    line-height: 1.3;
+  }
+
+  .treatment-text {
+    flex: 1;
+  }
+
+  .treatment-text .main {
+    font-size: 14px;
+    font-weight: 700;
+    color: #2D1B00;
+    display: block;
+    line-height: 1.3;
+  }
+
+  .treatment-text .detail {
+    font-size: 11px;
+    color: #8D5E00;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .treatment-highlight {
+    background: #E65100;
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(230,81,0,0.3);
+  }
+
+  .treatment-highlight .hi-icon {
+    font-size: 24px;
+    flex-shrink: 0;
+  }
+
+  .treatment-highlight .hi-text {
+    font-size: 13.5px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .treatment-highlight .hi-sub {
+    font-size: 10.5px;
+    font-weight: 400;
+    opacity: 0.88;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ===== DIVIDER ===== */
+  .divider {
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #FFE0B2, #FF9800, #FFE0B2, transparent);
+    margin: 4px 0 20px 0;
+    border-radius: 1px;
+  }
+
+  /* ===== STATS ROW ===== */
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .stat-card {
+    background: #FFFFFF;
+    border: 2px solid #FFE0B2;
+    border-radius: 12px;
+    padding: 14px 10px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(255,152,0,0.08);
+  }
+
+  .stat-card .stat-num {
+    font-size: 28px;
+    font-weight: 900;
+    color: #E65100;
+    display: block;
+    line-height: 1;
+  }
+
+  .stat-card .stat-unit {
+    font-size: 13px;
+    font-weight: 700;
+    color: #FF9800;
+    display: block;
+  }
+
+  .stat-card .stat-label {
+    font-size: 11px;
+    color: #8D5E00;
+    display: block;
+    margin-top: 4px;
+    line-height: 1.3;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    background: linear-gradient(135deg, #2D1B00 0%, #4E2E00 100%);
+    padding: 14px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-logo .paw {
+    font-size: 28px;
+    filter: brightness(1.5);
+  }
+
+  .footer-logo-text {
+    color: #fff;
+  }
+
+  .footer-logo-text .clinic {
+    font-size: 16px;
+    font-weight: 800;
+    color: #FFB74D;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .footer-logo-text .doctor {
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    display: block;
+  }
+
+  .footer-contact {
+    text-align: left;
+  }
+
+  .footer-contact .phone {
+    font-size: 16px;
+    font-weight: 800;
+    color: #FFB74D;
+    direction: ltr;
+    display: block;
+  }
+
+  .footer-contact .city {
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    display: block;
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  .footer-note {
+    font-size: 10px;
+    color: rgba(255,255,255,0.45);
+    text-align: center;
+    padding: 6px 30px;
+    background: #1A0E00;
+    letter-spacing: 0.3px;
+  }
+
+  /* ===== PRINT ===== */
+  @media print {
+    body {
+      width: 794px;
+      margin: 0;
+    }
+    .page-body {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-icon">🤧</div>
+    <div class="header-text">
+      <span class="header-tag">Veterinary Guide</span>
+      <h1>אלרגיות למזון בכלבים וחתולים</h1>
+      <div class="subtitle">Food Allergies in Pets — Causes, Symptoms & Diagnosis</div>
+    </div>
+    <div class="header-badge">
+      <span class="num">~10%</span>
+      <span class="lbl">מכלל אלרגיות<br>בחיות מחמד</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE BODY -->
+<div class="page-body">
+
+  <!-- STATS ROW -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <span class="stat-num">8–12</span>
+      <span class="stat-unit">שבועות</span>
+      <span class="stat-label">משך דיאטת הניכוח לאבחנה</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">30%</span>
+      <span class="stat-unit">מהמקרים</span>
+      <span class="stat-label">כוללים סימפטומים במערכת העיכול</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num">כל</span>
+      <span class="stat-unit">השנה</span>
+      <span class="stat-label">אלרגיה למזון אינה עונתית</span>
+    </div>
+  </div>
+
+  <!-- SECTION 1: ALLERGENS -->
+  <div class="section">
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <div class="section-title-text">
+        <h2>הגורמים הנפוצים ביותר</h2>
+        <span class="en">Most Common Food Allergens</span>
+      </div>
+      <span class="section-icon">🍽️</span>
+    </div>
+
+    <div class="food-grid">
+      <div class="food-card top-allergen">
+        <div class="rank">#1 אלרגן</div>
+        <span class="emoji">🥩</span>
+        <span class="he">בקר</span>
+        <span class="en-small">Beef</span>
+      </div>
+      <div class="food-card top-allergen">
+        <div class="rank rank2">#2 אלרגן</div>
+        <span class="emoji">🍗</span>
+        <span class="he">עוף</span>
+        <span class="en-small">Chicken</span>
+      </div>
+      <div class="food-card">
+        <span class="emoji">🐟</span>
+        <span class="he">דגים</span>
+        <span class="en-small">Fish</span>
+      </div>
+      <div class="food-card">
+        <span class="emoji">🥛</span>
+        <span class="he">מוצרי חלב</span>
+        <span class="en-small">Dairy</span>
+      </div>
+      <div class="food-card">
+        <span class="emoji">🌾</span>
+        <span class="he">חיטה</span>
+        <span class="en-small">Wheat</span>
+      </div>
+      <div class="food-card">
+        <span class="emoji">🥚</span>
+        <span class="he">ביצים</span>
+        <span class="en-small">Eggs</span>
+      </div>
+      <div class="food-card">
+        <span class="emoji">🌱</span>
+        <span class="he">סויה</span>
+        <span class="en-small">Soy</span>
+      </div>
+      <div class="food-card">
+        <span class="emoji">🐖</span>
+        <span class="he">חזיר</span>
+        <span class="en-small">Pork</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTIONS 2 + 3 side by side -->
+  <div class="two-col">
+
+    <!-- SECTION 2: SYMPTOMS -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <div class="section-title-text">
+          <h2>סימנים לאלרגיה</h2>
+          <span class="en">Clinical Signs</span>
+        </div>
+        <span class="section-icon">🔍</span>
+      </div>
+
+      <div class="symptom-box">
+        <div class="symptom-item">
+          <div class="symptom-dot"></div>
+          <div class="symptom-text">
+            <span class="main">גרד עז ומתמשך</span>
+            <span class="detail">פנים, כפות, בטן ואוזניים</span>
+          </div>
+        </div>
+        <div class="symptom-item">
+          <div class="symptom-dot"></div>
+          <div class="symptom-text">
+            <span class="main">שלשול / הקאות</span>
+            <span class="detail">סימפטומי מערכת עיכול ב-30% מהמקרים</span>
+          </div>
+        </div>
+        <div class="symptom-item">
+          <div class="symptom-dot"></div>
+          <div class="symptom-text">
+            <span class="main">זיהומי עור חוזרים</span>
+            <span class="detail">פיודרמה חיידקית ו/או שמרים</span>
+          </div>
+        </div>
+        <div class="symptom-item">
+          <div class="symptom-dot"></div>
+          <div class="symptom-text">
+            <span class="main">זיהומי אוזן חוזרים</span>
+            <span class="detail">אוטיטיס חיצוני כרוני</span>
+          </div>
+        </div>
+        <div class="symptom-item">
+          <div class="symptom-dot"></div>
+          <div class="symptom-text">
+            <span class="main">הסתכלות ולקיקת כפות</span>
+            <span class="detail">גרד מקומי ממושך</span>
+          </div>
+        </div>
+
+        <div class="warning-banner">
+          <span class="warn-icon">⚠️</span>
+          <div>
+            <span class="warn-text">אינו עונתי!</span>
+            <span class="warn-sub">הסימנים מופיעים כל השנה, לא רק בעונה מסוימת</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: DIAGNOSIS -->
+    <div class="section">
+      <div class="section-title">
+        <div class="section-title-bar"></div>
+        <div class="section-title-text">
+          <h2>אבחנה — דיאטת ניכוח</h2>
+          <span class="en">Elimination Diet Protocol</span>
+        </div>
+        <span class="section-icon">📋</span>
+      </div>
+
+      <div class="diagnosis-box">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div class="step-content">
+            <span class="step-title">מזון היפואלרגני בלבד</span>
+            <span class="step-detail">8–12 שבועות, חלבון חדש לגמרי לחיה</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-content">
+            <span class="step-title">אסור: חטיפים / מזון אחר</span>
+            <span class="step-detail">אפילו כמות קטנה עלולה לבטל את הבדיקה</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-content">
+            <span class="step-title">אתגר מחדש עם המזון הישן</span>
+            <span class="step-detail">חזרת הסימנים מאשרת את האלרגיה</span>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-content">
+            <span class="step-title">אישור האבחנה</span>
+            <span class="step-detail">זיהוי האלרגן הספציפי ומעבר לתזונה קבועה</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 4: TREATMENT -->
+  <div class="section">
+    <div class="section-title">
+      <div class="section-title-bar"></div>
+      <div class="section-title-text">
+        <h2>טיפול</h2>
+        <span class="en">Treatment</span>
+      </div>
+      <span class="section-icon">💊</span>
+    </div>
+
+    <div class="treatment-box">
+      <div class="treatment-item">
+        <span class="treatment-icon">🍲</span>
+        <div class="treatment-text">
+          <span class="main">מזון היפואלרגני לכל החיים</span>
+          <span class="detail">אין תרופה — רק ניהול דיאטה קפדני ומתמיד</span>
+        </div>
+      </div>
+      <div class="treatment-item">
+        <span class="treatment-icon">🧪</span>
+        <div class="treatment-text">
+          <span class="main">חלבון הידרוליזי</span>
+          <span class="detail">המולקולות קטנות מדי לגרום לתגובה אלרגית</span>
+        </div>
+      </div>
+      <div class="treatment-item">
+        <span class="treatment-icon">🐟</span>
+        <div class="treatment-text">
+          <span class="main">חלבון חדש (Novel Protein)</span>
+          <span class="detail">מרכיב שהחיה לא נחשפה אליו קודם — למשל כנגורו, חרסינה, ברווז</span>
+        </div>
+      </div>
+
+      <div class="treatment-highlight">
+        <span class="hi-icon">✅</span>
+        <div>
+          <span class="hi-text">הנבדק היחיד שעובד: שינוי תזונה</span>
+          <span class="hi-sub">אין בדיקת דם אמינה לאלרגיית מזון — דיאטת הניכוח היא "סטנדרט הזהב"</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end page-body -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-logo">
+    <span class="paw">🐾</span>
+    <div class="footer-logo-text">
+      <span class="clinic">Pet Care</span>
+      <span class="doctor">ד״ר גיל קרן — רפואה ווטרינרית</span>
+    </div>
+  </div>
+  <div class="footer-contact">
+    <span class="phone">03-5513649</span>
+    <span class="city">בת ים</span>
+  </div>
+</div>
+<div class="footer-note">מסמך זה הינו חומר הסברתי בלבד ואינו מהווה ייעוץ וטרינרי. לכל שאלה ובעיה פנה לרופא הווטרינר שלך.</div>
+
+</body>
+</html>

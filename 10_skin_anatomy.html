@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מבנה העור של חיית המחמד | Your Pet's Skin Anatomy</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+    background: #EFEBE9;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(93,64,55,0.22);
+    border-radius: 4px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #3E2723 0%, #5D4037 50%, #8D6E63 100%);
+    padding: 34px 40px 28px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50px; left: -50px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -35px; right: -35px;
+    width: 150px; height: 150px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    position: relative;
+    z-index: 2;
+  }
+  .header-icon {
+    font-size: 52px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.3));
+  }
+  .header-text { flex: 1; }
+  .header-title {
+    font-size: 30px;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+  .header-subtitle {
+    font-size: 14px;
+    font-weight: 400;
+    color: #EFEBE9;
+    margin-top: 4px;
+    opacity: 0.88;
+    letter-spacing: 0.3px;
+  }
+  .header-badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #FFF8E1;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+    backdrop-filter: blur(4px);
+  }
+
+  /* ── BODY ── */
+  .body {
+    padding: 22px 36px 20px 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #3E2723;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to left, transparent, #BCAAA4);
+    border-radius: 2px;
+    margin-right: 8px;
+  }
+
+  /* ── SECTION 1: SKIN LAYERS (cross-section) ── */
+  .skin-layers {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(93,64,55,0.14);
+  }
+  .skin-layer {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    position: relative;
+    transition: all 0.2s;
+  }
+  .skin-layer:last-child { border-bottom: none; }
+  .layer-epidermis {
+    background: linear-gradient(135deg, #FFF9C4 0%, #FFF176 100%);
+  }
+  .layer-dermis {
+    background: linear-gradient(135deg, #FFE0B2 0%, #FFCC80 100%);
+  }
+  .layer-hypodermis {
+    background: linear-gradient(135deg, #BBDEFB 0%, #90CAF9 100%);
+  }
+  .layer-icon {
+    font-size: 28px;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 38px;
+    text-align: center;
+  }
+  .layer-content { flex: 1; }
+  .layer-name-he {
+    font-size: 15px;
+    font-weight: 800;
+    color: #1A1A1A;
+  }
+  .layer-name-en {
+    font-size: 11px;
+    font-weight: 500;
+    color: #555;
+    margin-right: 6px;
+  }
+  .layer-desc {
+    font-size: 12px;
+    font-weight: 400;
+    color: #333;
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+  .layer-tag {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: rgba(255,255,255,0.55);
+    color: #3E2723;
+    white-space: nowrap;
+    flex-shrink: 0;
+    border: 1px solid rgba(93,64,55,0.2);
+  }
+
+  /* depth indicator */
+  .depth-bar {
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 5px;
+  }
+  .depth-bar-ep { background: #F9A825; }
+  .depth-bar-de { background: #EF6C00; }
+  .depth-bar-hy { background: #1565C0; }
+
+  /* ── SECTION 2: DERMIS CARDS ── */
+  .cards-row {
+    display: flex;
+    gap: 12px;
+  }
+  .derm-card {
+    flex: 1;
+    background: #FFF8E1;
+    border: 1.5px solid #D7CCC8;
+    border-radius: 12px;
+    padding: 14px 14px 12px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    box-shadow: 0 2px 10px rgba(93,64,55,0.07);
+    position: relative;
+    overflow: hidden;
+  }
+  .derm-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 60px; height: 60px;
+    background: rgba(93,64,55,0.04);
+    border-radius: 50% 0 0 0;
+  }
+  .derm-card-icon { font-size: 26px; line-height: 1; }
+  .derm-card-name-he {
+    font-size: 13px;
+    font-weight: 800;
+    color: #3E2723;
+    line-height: 1.3;
+  }
+  .derm-card-name-en {
+    font-size: 10px;
+    font-weight: 500;
+    color: #795548;
+  }
+  .derm-card-desc {
+    font-size: 11.5px;
+    font-weight: 400;
+    color: #4E342E;
+    line-height: 1.5;
+  }
+
+  /* ── SECTION 3: COMPARISON TABLE ── */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 14px rgba(93,64,55,0.12);
+    font-size: 12.5px;
+  }
+  .compare-table thead tr {
+    background: linear-gradient(135deg, #5D4037 0%, #8D6E63 100%);
+    color: #fff;
+  }
+  .compare-table thead th {
+    padding: 10px 16px;
+    font-weight: 700;
+    text-align: center;
+    font-size: 13px;
+  }
+  .compare-table tbody tr:nth-child(odd) {
+    background: #FFF8E1;
+  }
+  .compare-table tbody tr:nth-child(even) {
+    background: #EFEBE9;
+  }
+  .compare-table td {
+    padding: 9px 16px;
+    text-align: center;
+    font-weight: 500;
+    color: #3E2723;
+    border-bottom: 1px solid rgba(93,64,55,0.08);
+  }
+  .compare-table td:first-child {
+    font-weight: 700;
+    text-align: right;
+    color: #4E342E;
+  }
+
+  .warning-box {
+    background: linear-gradient(135deg, #FFEBEE 0%, #FFCDD2 100%);
+    border: 2px solid #EF5350;
+    border-radius: 10px;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    box-shadow: 0 3px 10px rgba(239,83,80,0.15);
+  }
+  .warning-icon { font-size: 24px; flex-shrink: 0; }
+  .warning-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: #B71C1C;
+    line-height: 1.4;
+  }
+  .warning-text span {
+    font-weight: 900;
+    font-size: 14px;
+  }
+
+  /* ── SECTION 4: FUNCTIONS ── */
+  .functions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .func-card {
+    background: linear-gradient(135deg, #EFEBE9 0%, #D7CCC8 100%);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1.5px solid #BCAAA4;
+    box-shadow: 0 2px 8px rgba(93,64,55,0.08);
+  }
+  .func-icon {
+    font-size: 28px;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 36px;
+    text-align: center;
+  }
+  .func-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: #3E2723;
+    line-height: 1.45;
+  }
+
+  /* ── FACT BOX ── */
+  .fact-box {
+    background: linear-gradient(135deg, #5D4037 0%, #4E342E 100%);
+    border-radius: 12px;
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 4px 16px rgba(93,64,55,0.25);
+  }
+  .fact-star { font-size: 30px; flex-shrink: 0; }
+  .fact-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: #FFFFFF;
+    line-height: 1.45;
+  }
+  .fact-text strong {
+    font-size: 16px;
+    color: #FFCC80;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #3E2723;
+    padding: 12px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+  .footer-text {
+    font-size: 12px;
+    font-weight: 600;
+    color: #EFEBE9;
+    letter-spacing: 0.3px;
+  }
+  .footer-dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+  .footer-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #8D6E63;
+  }
+  .footer-dot:first-child { background: #BCAAA4; }
+  .footer-dot:last-child { background: #6D4C41; }
+
+  @media print {
+    body { background: none; padding: 0; }
+    .page { box-shadow: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-icon">🔬</div>
+      <div class="header-text">
+        <div class="header-title">מבנה העור של חיית המחמד</div>
+        <div class="header-subtitle">Your Pet's Skin Anatomy — כל מה שצריך לדעת על שכבות העור, תפקידיו וההבדלים מעור אנושי</div>
+      </div>
+      <div class="header-badge">דרמטולוגיה וטרינרית</div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- SECTION 1: LAYERS -->
+    <div>
+      <div class="section-title">
+        📐 3 שכבות העור — חתך רוחב
+      </div>
+
+      <div class="skin-layers">
+
+        <!-- EPIDERMIS -->
+        <div class="skin-layer layer-epidermis">
+          <div class="depth-bar depth-bar-ep"></div>
+          <div class="layer-icon">🟡</div>
+          <div class="layer-content">
+            <div>
+              <span class="layer-name-he">אפידרמיס</span>
+              <span class="layer-name-en">Epidermis</span>
+            </div>
+            <div class="layer-desc">
+              השכבה החיצונית — מחסום מפני חיידקים, אלרגנים ורעלנים. מכילה מלנוציטים לספיגת UV.
+            </div>
+          </div>
+          <div class="layer-tag">pH ≈ 7 — בסיסי יותר מאדם!</div>
+        </div>
+
+        <!-- DERMIS -->
+        <div class="skin-layer layer-dermis">
+          <div class="depth-bar depth-bar-de"></div>
+          <div class="layer-icon">🟠</div>
+          <div class="layer-content">
+            <div>
+              <span class="layer-name-he">דרמיס</span>
+              <span class="layer-name-en">Dermis</span>
+            </div>
+            <div class="layer-desc">
+              שכבת התמיכה: זקיקי שיער, בלוטות חֵלב, כלי דם, עצבים וקולגן. השכבה הפעילה ביותר.
+            </div>
+          </div>
+          <div class="layer-tag">שכבת תמיכה</div>
+        </div>
+
+        <!-- HYPODERMIS -->
+        <div class="skin-layer layer-hypodermis">
+          <div class="depth-bar depth-bar-hy"></div>
+          <div class="layer-icon">🔵</div>
+          <div class="layer-content">
+            <div>
+              <span class="layer-name-he">היפודרמיס</span>
+              <span class="layer-name-en">Hypodermis</span>
+            </div>
+            <div class="layer-desc">
+              שכבת השומן המגנה: בולמת מכות, מבודדת חום, מספקת אנרגיה לשעת צורך.
+            </div>
+          </div>
+          <div class="layer-tag">ויסות חום</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SECTION 2: DERMIS COMPONENTS -->
+    <div>
+      <div class="section-title">
+        🧩 רכיבים חשובים בדרמיס
+      </div>
+
+      <div class="cards-row">
+
+        <div class="derm-card">
+          <div class="derm-card-icon">🧴</div>
+          <div class="derm-card-name-he">בלוטות חֵלֶב</div>
+          <div class="derm-card-name-en">Sebaceous Glands</div>
+          <div class="derm-card-desc">
+            מייצרות סֵבּוּם — שמן טבעי שמגן על העור ועל הפרווה, ויוצר את מחסום הלחות.
+          </div>
+        </div>
+
+        <div class="derm-card">
+          <div class="derm-card-icon">💧</div>
+          <div class="derm-card-name-he">בלוטות זיעה</div>
+          <div class="derm-card-name-en">Sweat Glands</div>
+          <div class="derm-card-desc">
+            קיימות <strong>רק בכריות הרגליים!</strong> כלבים וחתולים לא מזיעים דרך גוף — מצננים בנשימה.
+          </div>
+        </div>
+
+        <div class="derm-card">
+          <div class="derm-card-icon">🌀</div>
+          <div class="derm-card-name-he">זקיק שיערה</div>
+          <div class="derm-card-name-en">Hair Follicle</div>
+          <div class="derm-card-desc">
+            מחזור: <strong>Anagen</strong> (גדילה) ← <strong>Catagen</strong> (מעבר) ← <strong>Telogen</strong> (מנוחה). שליטה על נשירה עונתית.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SECTION 3: COMPARISON -->
+    <div>
+      <div class="section-title">
+        🔁 השוואה: עור כלב/חתול מול עור אדם
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th style="text-align:right;">מאפיין</th>
+            <th>🐕 כלב / חתול</th>
+            <th>👤 אדם</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>עובי עור</td>
+            <td>דק פי 3–5!</td>
+            <td>עבה יחסית</td>
+          </tr>
+          <tr>
+            <td>pH עור</td>
+            <td>6.5–7.5 (בסיסי)</td>
+            <td>4.5–5.5 (חומצי)</td>
+          </tr>
+          <tr>
+            <td>שכבות תאים</td>
+            <td>3–5 שכבות</td>
+            <td>10–15 שכבות</td>
+          </tr>
+          <tr>
+            <td>הזעה</td>
+            <td>כריות רגליים בלבד</td>
+            <td>כל הגוף</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warning-box">
+        <div class="warning-icon">⛔</div>
+        <div class="warning-text">
+          <span>לכן אסור שמפו / סבון אנושי!</span><br>
+          pH חומצי של מוצרי אדם מפר את המחסום הבסיסי של העור — גורם לגירויים, דלקות ופריחות.
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4: FUNCTIONS -->
+    <div>
+      <div class="section-title">
+        ⚡ 4 תפקידי העור
+      </div>
+
+      <div class="functions-grid">
+
+        <div class="func-card">
+          <div class="func-icon">🛡️</div>
+          <div class="func-text">
+            <strong>הגנה</strong><br>
+            מחסום מפני חיידקים, אלרגנים ונזקי UV
+          </div>
+        </div>
+
+        <div class="func-card">
+          <div class="func-icon">🌡️</div>
+          <div class="func-text">
+            <strong>ויסות חום גוף</strong><br>
+            שומן + פרווה + נשימה שומרים על טמפרטורה תקינה
+          </div>
+        </div>
+
+        <div class="func-card">
+          <div class="func-icon">👁️</div>
+          <div class="func-text">
+            <strong>חישה</strong><br>
+            כאב, לחץ, טמפרטורה — עצבי העור מעבירים מידע לחוט השדרה
+          </div>
+        </div>
+
+        <div class="func-card">
+          <div class="func-icon">💧</div>
+          <div class="func-text">
+            <strong>שמירת לחות</strong><br>
+            ניאד לחות — מונע התייבשות של רקמות פנימיות
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FACT BOX -->
+    <div class="fact-box">
+      <div class="fact-star">🏆</div>
+      <div class="fact-text">
+        <strong>עובדה מדהימה:</strong> העור הוא האיבר הגדול ביותר בגוף —
+        <strong>כ־15% ממשקל הגוף!</strong> הוא מתחדש כל 2–4 שבועות.
+      </div>
+    </div>
+
+  </div><!-- /body -->
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-text">Pet Care &nbsp;|&nbsp; ד״ר גיל קרן &nbsp;|&nbsp; בת ים &nbsp;|&nbsp; 03-5513649</div>
+    <div class="footer-dots">
+      <div class="footer-dot"></div>
+      <div class="footer-dot"></div>
+      <div class="footer-dot"></div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+</body>
+</html>

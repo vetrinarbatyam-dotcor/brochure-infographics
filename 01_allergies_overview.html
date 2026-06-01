@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>סוגי אלרגיות בחיות מחמד | Pet Allergies Overview</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&display=swap');
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: 'Heebo', 'Arial Hebrew', Arial, sans-serif;
+    background: #f5f0ff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .page {
+    width: 794px;
+    min-height: 1123px;
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(107, 79, 187, 0.18);
+    border-radius: 4px;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #6B4FBB 0%, #9B7FEB 60%, #b89ef5 100%);
+    padding: 36px 40px 30px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .header-title {
+    color: #ffffff;
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    margin-bottom: 6px;
+  }
+
+  .header-subtitle {
+    color: rgba(255,255,255,0.75);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+    direction: ltr;
+    text-align: right;
+  }
+
+  .header-paw {
+    position: absolute;
+    left: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 90px;
+    opacity: 0.18;
+    line-height: 1;
+  }
+
+  /* ── INTRO STRIP ── */
+  .intro-strip {
+    background: #F0ECFF;
+    border-right: 5px solid #6B4FBB;
+    margin: 24px 40px 0 40px;
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .intro-strip p {
+    color: #4a3580;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #6B4FBB;
+    margin: 28px 40px 16px 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(to left, transparent, #9B7FEB);
+    border-radius: 2px;
+  }
+
+  /* ── ALLERGY CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 0 40px;
+  }
+
+  .allergy-card {
+    border-radius: 14px;
+    padding: 22px 20px 20px 20px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 3px 16px rgba(0,0,0,0.09);
+    transition: transform 0.2s;
+  }
+
+  .allergy-card::before {
+    content: '';
+    position: absolute;
+    top: -30px; left: -30px;
+    width: 100px; height: 100px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+  }
+
+  /* Card 1 — Environmental */
+  .card-env {
+    background: linear-gradient(135deg, #43a047 0%, #66bb6a 100%);
+  }
+
+  /* Card 2 — Food */
+  .card-food {
+    background: linear-gradient(135deg, #e65100 0%, #FF9800 100%);
+  }
+
+  /* Card 3 — Flea */
+  .card-flea {
+    background: linear-gradient(135deg, #c62828 0%, #ef5350 100%);
+  }
+
+  /* Card 4 — Contact */
+  .card-contact {
+    background: linear-gradient(135deg, #1565C0 0%, #2196F3 100%);
+  }
+
+  .card-icon {
+    font-size: 36px;
+    margin-bottom: 10px;
+    display: block;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+  }
+
+  .card-number {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    font-size: 42px;
+    font-weight: 900;
+    color: rgba(255,255,255,0.12);
+    line-height: 1;
+  }
+
+  .card-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.22);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .card-title {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 4px;
+    line-height: 1.2;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+
+  .card-title-en {
+    color: rgba(255,255,255,0.7);
+    font-size: 11px;
+    font-weight: 400;
+    direction: ltr;
+    text-align: right;
+    margin-bottom: 14px;
+  }
+
+  .card-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.25);
+    margin-bottom: 12px;
+  }
+
+  .card-triggers {
+    list-style: none;
+    margin-bottom: 10px;
+  }
+
+  .card-triggers li {
+    color: rgba(255,255,255,0.92);
+    font-size: 13px;
+    font-weight: 400;
+    padding: 3px 0;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .card-triggers li::before {
+    content: '◆';
+    font-size: 7px;
+    color: rgba(255,255,255,0.55);
+    flex-shrink: 0;
+  }
+
+  .card-note {
+    background: rgba(0,0,0,0.18);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .card-note .note-icon {
+    margin-left: 5px;
+  }
+
+  /* ── BADGE HIGHLIGHT ── */
+  .popular-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: #FFF9C4;
+    color: #c62828;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    letter-spacing: 0.3px;
+  }
+
+  /* ── SYMPTOMS SECTION ── */
+  .symptoms-section {
+    margin: 28px 40px 0 40px;
+    background: #F0ECFF;
+    border-radius: 14px;
+    padding: 22px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .symptoms-section::before {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: -20px;
+    width: 120px; height: 120px;
+    background: rgba(107, 79, 187, 0.07);
+    border-radius: 50%;
+  }
+
+  .symptoms-title {
+    color: #6B4FBB;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .symptoms-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+
+  .symptom-item {
+    background: #ffffff;
+    border-radius: 10px;
+    padding: 14px 8px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(107, 79, 187, 0.1);
+    border: 1.5px solid #e0d9ff;
+    transition: transform 0.2s;
+  }
+
+  .symptom-icon {
+    font-size: 26px;
+    display: block;
+    margin-bottom: 6px;
+  }
+
+  .symptom-name {
+    color: #4a3580;
+    font-size: 12px;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .symptom-name-en {
+    color: #9B7FEB;
+    font-size: 10px;
+    font-weight: 400;
+    display: block;
+    direction: ltr;
+  }
+
+  /* ── WARNING SECTION ── */
+  .warning-section {
+    margin: 20px 40px 0 40px;
+    background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+    border-radius: 14px;
+    padding: 20px 24px;
+    border-right: 5px solid #FF9800;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .warning-section::after {
+    content: '⚠️';
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 50px;
+    opacity: 0.15;
+  }
+
+  .warning-title {
+    color: #e65100;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .warning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .warning-item {
+    background: rgba(255,255,255,0.7);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    border: 1.5px solid rgba(230, 81, 0, 0.15);
+  }
+
+  .warning-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #FF9800;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  .warning-text {
+    color: #bf360c;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* ── DIAGNOSIS TIP ── */
+  .tip-strip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 18px 40px 0 40px;
+    background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 100%);
+    border-radius: 12px;
+    padding: 16px 20px;
+    border: 1.5px solid #a5d6a7;
+  }
+
+  .tip-icon {
+    font-size: 30px;
+    flex-shrink: 0;
+  }
+
+  .tip-text {
+    color: #2e7d32;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .tip-text strong {
+    font-weight: 800;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin: 22px 40px 0 40px;
+    padding: 18px 24px;
+    background: linear-gradient(135deg, #6B4FBB 0%, #9B7FEB 100%);
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+  }
+
+  .footer-logo {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+
+  .footer-logo span {
+    color: rgba(255,255,255,0.65);
+    font-weight: 400;
+    font-size: 13px;
+    display: block;
+    margin-top: 2px;
+  }
+
+  .footer-paw-row {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .footer-paw-row span {
+    font-size: 20px;
+    opacity: 0.7;
+  }
+
+  .footer-tagline {
+    color: rgba(255,255,255,0.75);
+    font-size: 12px;
+    font-weight: 400;
+    text-align: left;
+    direction: ltr;
+  }
+
+  .footer-tagline strong {
+    color: #fff;
+    font-weight: 700;
+    display: block;
+    font-size: 13px;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    body {
+      background: white;
+      padding: 0;
+    }
+    .page {
+      box-shadow: none;
+      border-radius: 0;
+      width: 794px;
+      min-height: 1123px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">מדריך וטרינרי · Veterinary Guide</div>
+    <div class="header-title">סוגי אלרגיות בחיות מחמד</div>
+    <div class="header-subtitle">Pet Allergies Overview — Dogs & Cats</div>
+    <div class="header-paw">🐾</div>
+  </div>
+
+  <!-- INTRO STRIP -->
+  <div class="intro-strip">
+    <p>אלרגיות הן אחת מהסיבות הנפוצות ביותר לביקורי וטרינר. הכרת סוגי האלרגיות השונים מסייעת לזהות את הגורם מוקדם ולהתחיל טיפול יעיל ומהיר.</p>
+  </div>
+
+  <!-- 4 ALLERGY CARDS -->
+  <div class="section-title">4 סוגי האלרגיות העיקריות</div>
+
+  <div class="cards-grid">
+
+    <!-- CARD 1: Environmental -->
+    <div class="allergy-card card-env">
+      <div class="card-number">1</div>
+      <span class="card-icon">🌿</span>
+      <div class="card-tag">ATOPIC / ENVIRONMENTAL</div>
+      <div class="card-title">אלרגיות סביבתיות</div>
+      <div class="card-title-en">Atopic Dermatitis</div>
+      <div class="card-divider"></div>
+      <ul class="card-triggers">
+        <li>אבק ופרדי אבק בית</li>
+        <li>אבקני פרחים ועצים</li>
+        <li>עובש ופטריות אוויר</li>
+        <li>עשב ועשבייה</li>
+      </ul>
+      <div class="card-note">
+        <span class="note-icon">📅</span> יכולה להיות עונתית (אביב/קיץ) או כל השנה — תלוי בגורם המעורר
+      </div>
+    </div>
+
+    <!-- CARD 2: Food -->
+    <div class="allergy-card card-food">
+      <div class="card-number">2</div>
+      <span class="card-icon">🍗</span>
+      <div class="card-tag">FOOD ALLERGY / HYPERSENSITIVITY</div>
+      <div class="card-title">אלרגיות למזון</div>
+      <div class="card-title-en">Food Allergies</div>
+      <div class="card-divider"></div>
+      <ul class="card-triggers">
+        <li>בקר, עוף, הודו</li>
+        <li>מוצרי חלב וגבינות</li>
+        <li>חיטה, גלוטן</li>
+        <li>ביצים ופירות ים</li>
+      </ul>
+      <div class="card-note">
+        <span class="note-icon">🔬</span> אבחנה: ניכוח תזונתי של 8–12 שבועות עם מזון הידרוליזה או נובל-פרוטאין
+      </div>
+    </div>
+
+    <!-- CARD 3: Flea -->
+    <div class="allergy-card card-flea">
+      <div class="popular-badge">🔥 הנפוצה ביותר!</div>
+      <div class="card-number">3</div>
+      <span class="card-icon">🦟</span>
+      <div class="card-tag">FLEA ALLERGY DERMATITIS · FAD</div>
+      <div class="card-title">אלרגיית פרעושים</div>
+      <div class="card-title-en">Flea Allergy Dermatitis</div>
+      <div class="card-divider"></div>
+      <ul class="card-triggers">
+        <li>עקיצה אחת מספיקה!</li>
+        <li>רגישות לרוק הפרעוש</li>
+        <li>גרד עז באזור הגב-זנב</li>
+        <li>נפוץ בכלבים וחתולים גם יחד</li>
+      </ul>
+      <div class="card-note">
+        <span class="note-icon">💊</span> מניעה חודשית בטיפות / טבליות — הפתרון הטוב ביותר
+      </div>
+    </div>
+
+    <!-- CARD 4: Contact -->
+    <div class="allergy-card card-contact">
+      <div class="card-number">4</div>
+      <span class="card-icon">✋</span>
+      <div class="card-tag">CONTACT ALLERGY</div>
+      <div class="card-title">אלרגיות מגע</div>
+      <div class="card-title-en">Contact Allergy</div>
+      <div class="card-divider"></div>
+      <ul class="card-triggers">
+        <li>שטיחים וחומרי ניקוי</li>
+        <li>מוצרי טיפוח ואמבטיה</li>
+        <li>צמחים וחשיפה לגינה</li>
+        <li>מתכות ופלסטיק (קערות)</li>
+      </ul>
+      <div class="card-note">
+        <span class="note-icon">🔍</span> גרד מקומי באזורי מגע — בטן, כפות רגליים, פנים
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SYMPTOMS SECTION -->
+  <div class="symptoms-section">
+    <div class="symptoms-title">
+      🐾 תסמינים נפוצים לכל סוגי האלרגיות
+    </div>
+    <div class="symptoms-grid">
+      <div class="symptom-item">
+        <span class="symptom-icon">😣</span>
+        <span class="symptom-name">גרד עז</span>
+        <span class="symptom-name-en">Itching</span>
+      </div>
+      <div class="symptom-item">
+        <span class="symptom-icon">🔴</span>
+        <span class="symptom-name">אדמומיות</span>
+        <span class="symptom-name-en">Redness</span>
+      </div>
+      <div class="symptom-item">
+        <span class="symptom-icon">🪮</span>
+        <span class="symptom-name">נשירת שיער</span>
+        <span class="symptom-name-en">Hair Loss</span>
+      </div>
+      <div class="symptom-item">
+        <span class="symptom-icon">👂</span>
+        <span class="symptom-name">זיהומי אוזן</span>
+        <span class="symptom-name-en">Ear Infections</span>
+      </div>
+      <div class="symptom-item">
+        <span class="symptom-icon">🐕</span>
+        <span class="symptom-name">ליקוק כפות</span>
+        <span class="symptom-name-en">Paw Licking</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WARNING SECTION -->
+  <div class="warning-section">
+    <div class="warning-title">
+      ⚠️ מתי לפנות לוטרינר מיד?
+    </div>
+    <div class="warning-grid">
+      <div class="warning-item">
+        <div class="warning-dot"></div>
+        <div class="warning-text">גרד חמור המונע שינה ומנוחה</div>
+      </div>
+      <div class="warning-item">
+        <div class="warning-dot"></div>
+        <div class="warning-text">פצעים פתוחים או דימום מהעור</div>
+      </div>
+      <div class="warning-item">
+        <div class="warning-dot"></div>
+        <div class="warning-text">ריח רע מהעור, אוזניים או פה</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TIP STRIP -->
+  <div class="tip-strip">
+    <span class="tip-icon">💡</span>
+    <div class="tip-text">
+      <strong>טיפ אבחנתי:</strong> שמרו יומן תסמינים עם תאריכים ומה האחד אכל — זה יחסוך זמן יקר בתהליך האבחנה. צילומי סמארטפון של הגרד/פריחה מאוד מועילים לוטרינר.
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">
+      🐾 Pet Care
+      <span>ד״ר גיל קרן | וטרינר | בת ים</span>
+    </div>
+    <div class="footer-paw-row">
+      <span>🐕</span>
+      <span>🐈</span>
+      <span>🐾</span>
+    </div>
+    <div class="footer-tagline">
+      <strong>Veterinary Care You Can Trust</strong>
+      pet-care.co.il
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
